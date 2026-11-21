@@ -1,21 +1,22 @@
 // ============================================================
 // 战士 ｜ 电属性 · 连锁伤害 · 吸血(内容设计 PDF 第 7-8 页)
-// 面板 100/50/100;武器长剑「弧光」:轻击 7 近战,
-// 重击(占位:潜行+攻击)半径 3 格半圆 12 点 + 重伤。
+// 面板 100/50/100;武器长剑「弧光」(自定义物品 snd5:warrior_weapon):
+// - 轻击:7 点近战(handleAttack 路由);
+// - 重击:weapon_heavy 伪技能(长按右键蓄力 0.7 秒,半径 3 格半圆
+//   12 点 + 重伤,见 skills/warrior.ts);
+// - 技能物品为自定义物品(snd5:warrior_skill_1/2),释放走
+//   ItemCustomComponent 组件回调;球状闪电为原版风弹占位实体。
 // ============================================================
 import { professionRegistry } from "./registry";
-import { skillItemBindings } from "../../framework";
 import type { MatchSession } from "../../framework";
 import {
   STATUS_CURRENT_BURST,
   STATUS_CURRENT_SURGE,
-  STATUS_GRIEVOUS_WOUND,
   STATUS_ZERO_FIRE,
 } from "../statuses/warrior";
+import { WARRIOR_SKILL_ITEMS, WARRIOR_WEAPON_ITEM } from "../skills/warrior";
 
 const WEAPON_LIGHT_DAMAGE = 7;
-const WEAPON_HEAVY_DAMAGE = 12;
-const WEAPON_HEAVY_RADIUS = 3;
 /** 近战触达保险距离(格) */
 const MELEE_MAX_DISTANCE_SQ = 25;
 
@@ -37,26 +38,6 @@ function lightAttack(session: MatchSession, attackerId: string, victimId: string
   }
 }
 
-/** 重击:半径 3 格半圆 12 点(所有敌方),并施加重伤 */
-function heavyAttack(session: MatchSession, attackerId: string): void {
-  const attacker = session.players.get(attackerId);
-  if (!attacker?.player.isValid) return;
-  const location = attacker.player.location;
-  const myTeam = session.teams.getTeam(attackerId);
-  const outcome = session.primitives.dealSectorDamage(
-    attackerId,
-    { x: location.x, y: location.y, z: location.z },
-    attacker.player.getViewDirection(),
-    WEAPON_HEAVY_RADIUS,
-    180,
-    { hp: WEAPON_HEAVY_DAMAGE, element: "physical", tags: ["weapon", "melee", "sweep"] },
-    (state) => state.id !== attackerId && session.teams.getTeam(state.id) !== myTeam,
-  );
-  for (const targetId of outcome.targets) {
-    session.status.apply(targetId, STATUS_GRIEVOUS_WOUND, attackerId);
-  }
-}
-
 export const warriorProfession = professionRegistry.register({
   id: "snd5:warrior",
   displayName: "战士",
@@ -64,20 +45,23 @@ export const warriorProfession = professionRegistry.register({
   base: { hp: 100, armor: 50, mana: 100 },
   available: true,
   weapon: {
-    itemTypeId: "minecraft:iron_sword",
+    itemTypeId: WARRIOR_WEAPON_ITEM,
     name: "§b长剑·弧光§r",
     lore: [
       "§7轻击: 7 点近战伤害",
-      "§7重击(占位: 潜行+攻击): 半径3格半圆 12 点 + 重伤",
+      "§7重击(长按右键蓄力 0.7 秒): 半径3格半圆 12 点 + 重伤",
     ],
   },
   skills: [
-    { slot: "innate_1", skillId: "snd5:warrior_leap_slash", itemTypeId: "minecraft:carrot_on_a_stick" },
-    { slot: "innate_2", skillId: "snd5:warrior_ball_lightning", itemTypeId: "minecraft:warped_fungus_on_a_stick" },
+    { slot: "innate_1", skillId: "snd5:warrior_leap_slash", itemTypeId: WARRIOR_SKILL_ITEMS.innate_1 },
+    { slot: "innate_2", skillId: "snd5:warrior_ball_lightning", itemTypeId: WARRIOR_SKILL_ITEMS.innate_2 },
+    // 重击绑定武器自身:game.ts 发放套装时不再重复发放物品
+    { slot: "weapon_heavy", skillId: "snd5:warrior_heavy", itemTypeId: WARRIOR_WEAPON_ITEM },
   ],
   passiveIds: ["snd5:warrior_storm_passive"],
 
-  handleAttack(session, attackerId, victimId, isSneaking) {
+  // 重击为 weapon_heavy 伪技能(武器右键蓄力),近战路由只处理轻击
+  handleAttack(session, attackerId, victimId, _isSneaking) {
     const attacker = session.players.get(attackerId);
     const victim = session.players.get(victimId);
     if (!attacker?.alive || !victim?.alive) return;
@@ -86,12 +70,6 @@ export const warriorProfession = professionRegistry.register({
     const dy = attacker.player.location.y - victim.player.location.y;
     const dz = attacker.player.location.z - victim.player.location.z;
     if (dx * dx + dy * dy + dz * dz > MELEE_MAX_DISTANCE_SQ) return;
-    if (isSneaking) heavyAttack(session, attackerId);
-    else lightAttack(session, attackerId, victimId);
+    lightAttack(session, attackerId, victimId);
   },
 });
-
-// 占位物品 → 技能绑定(右键路由)
-for (const entry of warriorProfession.skills) {
-  skillItemBindings.set(entry.itemTypeId, entry.skillId);
-}

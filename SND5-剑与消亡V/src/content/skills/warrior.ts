@@ -1,5 +1,9 @@
 // ============================================================
 // 战士技能(内容设计 PDF 第 7-8 页)
+// - 武器「长剑·弧光」(自定义物品):
+//   轻击 7 点近战(professions/warrior.ts handleAttack);
+//   重击 = weapon_heavy 伪技能(长按右键蓄力 0.7 秒,蓄满才施放,
+//   见 skills/warrior.ts):半径 3 格半圆 12 点 + 重伤。
 // - 固有Ⅰ 突进: 13s CD / 魔力 0~5 / 突进 3 格 + 半径 5 格劈砍
 //   20 点电伤,吸取总伤害 10% 回血;未命中退还 5 魔力;
 //   潜行施放不突进(castSneaking 变体,技能内不写 if)。
@@ -10,14 +14,23 @@
 // - 固有Ⅲ 雷魂(被动): 击杀缓慢回 10 血 + 电流涌动
 //   (已有迸发则刷新迸发,不降阶)。
 // ============================================================
-import { skillRegistry } from "../../framework";
+import { customItemBindings, skillRegistry } from "../../framework";
 import type { MatchSession, PlayerState } from "../../framework";
 import type { Vec3 } from "../../../../shared/minigame-core/types";
 import {
   STATUS_CURRENT_BURST,
   STATUS_CURRENT_SURGE,
+  STATUS_GRIEVOUS_WOUND,
   STATUS_ZERO_FIRE,
 } from "../statuses/warrior";
+
+// ── 自定义物品 ──────────────────────────────────────────────────
+
+export const WARRIOR_WEAPON_ITEM = "snd5:warrior_weapon";
+export const WARRIOR_SKILL_ITEMS: Record<"innate_1" | "innate_2", string> = {
+  innate_1: "snd5:warrior_skill_1",
+  innate_2: "snd5:warrior_skill_2",
+};
 
 // ── 固有Ⅰ 突进 ─────────────────────────────────────────────────
 const LEAP_MANA = 5;
@@ -168,6 +181,67 @@ skillRegistry.register({
   },
 });
 
+// ── 重击(weapon_heavy,武器右键蓄力伪技能) ──────────────────────
+
+const HEAVY_CHARGE_TICKS = 14; // 蓄力 0.7 秒(会话 5t 网格量化)
+const HEAVY_RADIUS = 3;
+const HEAVY_ANGLE = 180; // 半圆
+const HEAVY_DAMAGE = 12;
+
+skillRegistry.register({
+  id: "snd5:warrior_heavy",
+  displayName: "弧光·重击",
+  slot: "weapon_heavy",
+  cooldown: 0, // 无冷却,由蓄力时长自然限频
+  castMode: "charge",
+  // 蓄满才施放:提前松手继续蓄(minTicks = maxTicks)
+  chargeConfig: {
+    minTicks: HEAVY_CHARGE_TICKS,
+    maxTicks: HEAVY_CHARGE_TICKS,
+    tickIntervalTicks: 5,
+  },
+  // 蓄力期间半圆指示器跟随视角
+  indicator(ctx) {
+    return {
+      kind: "sector",
+      origin: ctx.player.location,
+      direction: { x: ctx.direction.x, z: ctx.direction.z },
+      radius: HEAVY_RADIUS,
+      angleDegrees: HEAVY_ANGLE,
+    };
+  },
+
+  cast(ctx) {
+    const session = ctx.session;
+    const center = { x: ctx.player.location.x, y: ctx.player.location.y, z: ctx.player.location.z };
+    // 半径 3 格半圆 12 点(所有敌方),并施加重伤
+    const outcome = session.primitives.dealSectorDamage(
+      ctx.casterId,
+      center,
+      ctx.direction,
+      HEAVY_RADIUS,
+      HEAVY_ANGLE,
+      { hp: HEAVY_DAMAGE, element: "physical", tags: ["weapon", "melee", "sweep"] },
+      enemyOf(session, ctx.casterId),
+    );
+    for (const targetId of outcome.targets) {
+      session.status.apply(targetId, STATUS_GRIEVOUS_WOUND, ctx.casterId);
+    }
+    session.primitives.showIndicator(
+      ctx.casterId,
+      {
+        kind: "sector",
+        origin: center,
+        direction: { x: ctx.direction.x, z: ctx.direction.z },
+        radius: HEAVY_RADIUS,
+        angleDegrees: HEAVY_ANGLE,
+      },
+      { durationTicks: 6 },
+    );
+    return true;
+  },
+});
+
 // ── 固有Ⅲ 雷魂(被动) ───────────────────────────────────────────
 const PASSIVE_MANA_COST = 10;
 /** 缓慢回复:每 4 tick(0.2 秒)回 1 点 × 10 次 = 2 秒共 10 点 */
@@ -207,3 +281,10 @@ skillRegistry.register({
     }
   },
 });
+
+// ── 自定义物品绑定(组件回调路由) ────────────────────────────────
+
+customItemBindings.set(WARRIOR_SKILL_ITEMS.innate_1, { skillId: "snd5:warrior_leap_slash" });
+customItemBindings.set(WARRIOR_SKILL_ITEMS.innate_2, { skillId: "snd5:warrior_ball_lightning" });
+// 武器:长按右键蓄力(重击),蓄满自动施放
+customItemBindings.set(WARRIOR_WEAPON_ITEM, { skillId: "snd5:warrior_heavy" });

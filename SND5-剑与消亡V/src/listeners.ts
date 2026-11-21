@@ -87,7 +87,7 @@ function sessionOfDimension(dimensionId: string): MatchSession | undefined {
  * 物品 → skillId:自定义技能物品按 typeId 绑定表直查(组件回调的
  * 双保险路径用);先按 nameTag 匹配秘典物品(可用态/耗尽态两种名称
  * 都已注册),未命中回退 typeId 绑定(固有技能)。
- * 秘典占位物品与战士技能复用同一原版 typeId,名称匹配必须先行。
+ * 秘典占位物品之间复用同一原版 typeId,名称匹配必须先行。
  */
 function resolveSkillIdFromItem(itemStack: ItemStack): string | undefined {
   const custom = customItemSkillId(itemStack.typeId);

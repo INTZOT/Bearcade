@@ -255,7 +255,7 @@ function buildInjects(_runtime: MinigameRuntime, roomId: number): Snd5Injects {
         if (!prof) continue;
         grantProfessionKit(session, player, prof);
       }
-      session.announce("§7提示: 潜行+攻击为重击;准备阶段右键山羊角选择职业");
+      session.announce("§7提示: 长按右键为重击;准备阶段右键山羊角选择职业");
     },
 
     // 重生:全量重发套装(架构 §6.3「复活时同样全量重发」)

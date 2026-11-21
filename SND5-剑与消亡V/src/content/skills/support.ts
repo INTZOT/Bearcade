@@ -1,6 +1,6 @@
 // ============================================================
 // 增益技能(内容设计 PDF 第 11-14 页)
-// - weapon_heavy 重击(伪技能,spyglass 蓄力 0.8s):视准心圈内敌方
+// - weapon_heavy 重击(伪技能,武器右键蓄力 0.8s):视准心圈内敌方
 //   12 点水伤 + 圈内友方清流;潜行蓄力 → 晨露对光的独白(半径+3、
 //   正面层数加伤均摊、负面层数回魔 12s 一次、无法施加清流);
 //   两个变体都统计友方命中数驱动固有Ⅲ。
@@ -10,7 +10,7 @@
 //   (含自己)水仙初临,低血(<30% 最大生命)额外尝试清流。
 // - 固有Ⅲ 水仙之约(被动):触发点在重击结算内,此处仅注册供装载。
 // ============================================================
-import { skillRegistry } from "../../framework";
+import { customItemBindings, skillRegistry } from "../../framework";
 import type { CastContext, CastResult, MatchSession, PlayerState } from "../../framework";
 import type { Vec3 } from "../../../../shared/minigame-core/types";
 import {
@@ -18,6 +18,14 @@ import {
   STATUS_NARCISSUS_ARRIVAL,
   STATUS_PURE_RAIN,
 } from "../statuses/support";
+
+// ── 自定义物品 ──────────────────────────────────────────────────
+
+export const SUPPORT_WEAPON_ITEM = "snd5:support_weapon";
+export const SUPPORT_SKILL_ITEMS: Record<"innate_1" | "innate_2", string> = {
+  innate_1: "snd5:support_skill_1",
+  innate_2: "snd5:support_skill_2",
+};
 
 // ── 公共工具 ─────────────────────────────────────────────────
 
@@ -62,7 +70,7 @@ function sumStacksByKind(
   return total;
 }
 
-// ── weapon_heavy 重击(spyglass 蓄力伪技能) ────────────────────
+// ── weapon_heavy 重击(武器右键蓄力伪技能) ──────────────────────
 
 const HEAVY_CENTER_MAX = 5; // 指示器圆心最远 5 格
 const HEAVY_CHARGE_TICKS = 15; // 蓄满 0.75~1.0s(会话 5t 网格量化)
@@ -170,7 +178,7 @@ skillRegistry.register({
   },
 });
 
-// ── 固有Ⅰ 涤雨(fishing_rod,右键即放) ─────────────────────────
+// ── 固有Ⅰ 涤雨(右键即放) ───────────────────────────────────────
 
 const REFRESH_MANA = 25;
 const REFRESH_COOLDOWN_TICKS = 380; // 19 秒
@@ -225,7 +233,7 @@ skillRegistry.register({
   },
 });
 
-// ── 固有Ⅱ 水仙庇护(shield,按住 1.2s 前摇) ────────────────────
+// ── 固有Ⅱ 水仙庇护(按住 1.2s 前摇) ────────────────────────────
 
 const BLESSING_MANA = 35;
 const BLESSING_COOLDOWN_TICKS = 500; // 25 秒
@@ -300,3 +308,11 @@ skillRegistry.register({
   slot: "passive",
   cooldown: 0,
 });
+
+// ── 自定义物品绑定(组件回调路由) ────────────────────────────────
+
+// 固有Ⅰ:右键即时施放;固有Ⅱ:按住前摇(itemStartUse 路由)
+customItemBindings.set(SUPPORT_SKILL_ITEMS.innate_1, { skillId: "snd5:gain_refresh" });
+customItemBindings.set(SUPPORT_SKILL_ITEMS.innate_2, { skillId: "snd5:gain_blessing" });
+// 武器:长按右键蓄力(重击),潜行蓄力走 castSneaking(晨露变体)
+customItemBindings.set(SUPPORT_WEAPON_ITEM, { skillId: "snd5:gain_heavy_attack" });
