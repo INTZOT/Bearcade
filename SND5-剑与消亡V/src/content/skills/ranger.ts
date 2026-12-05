@@ -496,6 +496,10 @@ skillRegistry.register({
 
     // 死亡:原地放置信标(永驻,不可破坏)并弹部署选择表单
     if (event.name === "player.death") {
+      // PassiveManager 按「载荷任一 *Id 命中」路由,player.death 载荷含 killerId:
+      // 单法击杀敌人时事件同样投递给其被动,必须限定「阵亡的是自己」
+      const payload = event.payload as { playerId?: string };
+      if (payload.playerId !== ctx.playerId) return;
       const state = session.players.get(ctx.playerId);
       if (!state?.player.isValid) return;
       // 兜底:原版路径死亡(/kill)与纯真实伤害击杀(管线捷径分支)都
