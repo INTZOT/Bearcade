@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bearcade:atlantis_shark_fin",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/atlantis/shark_fin"
+      },
+      "geometry": {
+        "default": "geometry.atlantis_shark_fin"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

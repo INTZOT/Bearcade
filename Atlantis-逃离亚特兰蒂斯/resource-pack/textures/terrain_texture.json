@@ -1,0 +1,68 @@
+{
+  "resource_pack_name": "bearcade_atlantis",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "atlantis_base_nw": {
+      "textures": "textures/blocks/atlantis_base_nw"
+    },
+    "atlantis_base_ne": {
+      "textures": "textures/blocks/atlantis_base_ne"
+    },
+    "atlantis_base_sw": {
+      "textures": "textures/blocks/atlantis_base_sw"
+    },
+    "atlantis_base_se": {
+      "textures": "textures/blocks/atlantis_base_se"
+    },
+    "atlantis_plate_beach_nw": {
+      "textures": "textures/blocks/atlantis_plate_beach_nw"
+    },
+    "atlantis_plate_beach_ne": {
+      "textures": "textures/blocks/atlantis_plate_beach_ne"
+    },
+    "atlantis_plate_beach_sw": {
+      "textures": "textures/blocks/atlantis_plate_beach_sw"
+    },
+    "atlantis_plate_beach_se": {
+      "textures": "textures/blocks/atlantis_plate_beach_se"
+    },
+    "atlantis_plate_forest_nw": {
+      "textures": "textures/blocks/atlantis_plate_forest_nw"
+    },
+    "atlantis_plate_forest_ne": {
+      "textures": "textures/blocks/atlantis_plate_forest_ne"
+    },
+    "atlantis_plate_forest_sw": {
+      "textures": "textures/blocks/atlantis_plate_forest_sw"
+    },
+    "atlantis_plate_forest_se": {
+      "textures": "textures/blocks/atlantis_plate_forest_se"
+    },
+    "atlantis_plate_mountain_nw": {
+      "textures": "textures/blocks/atlantis_plate_mountain_nw"
+    },
+    "atlantis_plate_mountain_ne": {
+      "textures": "textures/blocks/atlantis_plate_mountain_ne"
+    },
+    "atlantis_plate_mountain_sw": {
+      "textures": "textures/blocks/atlantis_plate_mountain_sw"
+    },
+    "atlantis_plate_mountain_se": {
+      "textures": "textures/blocks/atlantis_plate_mountain_se"
+    },
+    "atlantis_plate_safe_nw": {
+      "textures": "textures/blocks/atlantis_plate_safe_nw"
+    },
+    "atlantis_plate_safe_ne": {
+      "textures": "textures/blocks/atlantis_plate_safe_ne"
+    },
+    "atlantis_plate_safe_sw": {
+      "textures": "textures/blocks/atlantis_plate_safe_sw"
+    },
+    "atlantis_plate_safe_se": {
+      "textures": "textures/blocks/atlantis_plate_safe_se"
+    }
+  }
+}

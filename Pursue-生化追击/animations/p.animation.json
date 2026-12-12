@@ -1,0 +1,93 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.p_open": {
+			"loop": false,
+			"animation_length": 0.6,
+			"timeline": {
+				"0.0": [
+					"/playanimation @s animation.p_open"
+				],
+				"0.05":[
+					"/event entity @s bearcade:pursue_p",
+					"/playsound open @s ~~~"
+				]
+			}
+		},
+		"animation.p_close": {
+			"loop": false,
+			"animation_length": 0.9,
+			"timeline": {
+				"0.0": [
+					"/playanimation @s animation.p_close",
+					"/playsound close @s ~~~"
+				],
+				"0.8":[
+					"/event entity @s bearcade:pursue_nogun"
+				]
+			}
+		},
+		"animation.p": {
+			"loop": true,
+			"animation_length": 0.1,
+			"timeline": {
+				"0.0": [
+					"/event entity @s bearcade:pursue_p",
+					"/tag @s[tag=!p0,tag=!p1,tag=!p2,tag=!p3,tag=!p4,tag=!p5] add p0",
+					"/playanimation @s[tag=p0] animation.p0",
+					"/playanimation @s[tag=p1] animation.p1",
+					"/playanimation @s[tag=p2] animation.p2",
+					"/playanimation @s[tag=p3] animation.p3",
+					"/playanimation @s[tag=p4] animation.p4",
+					"/playanimation @s[tag=p5] animation.p5"
+				]
+			}
+		},
+		"animation.p_u": {
+			"loop": false,
+			"animation_length": 0.6,
+			"timeline": {
+				"0.0": [
+					"/event entity @s bearcade:pursue_p",
+					"/playanimation @s animation.p_transition",
+					"/playsound click @s ~~~ 0.3"
+				],
+				"0.5": [
+					"/tag @s[tag=p1] add p0",
+					"/tag @s remove p1",
+					"/tag @s[tag=p2] add p1",
+					"/tag @s remove p2",
+					"/tag @s[tag=p3] add p2",
+					"/tag @s remove p3",
+					"/tag @s[tag=p4] add p3",
+					"/tag @s remove p4",
+					"/tag @s[tag=p5] add p4",
+					"/tag @s remove p5"
+				]
+			}
+		},
+		"animation.p_d": {
+			"loop": false,
+			"animation_length": 0.6,
+			"timeline": {
+				"0.0": [
+					"/event entity @s bearcade:pursue_p",
+					"/playanimation @s animation.p_transition",
+					"/playsound click @s ~~~ 0.3"
+				],
+				"0.5": [
+					"/tag @s[tag=p4] add p5",
+					"/tag @s remove p4",
+					"/tag @s[tag=p3] add p4",
+					"/tag @s remove p3",
+					"/tag @s[tag=p2] add p3",
+					"/tag @s remove p2",
+					"/tag @s[tag=p1] add p2",
+					"/tag @s remove p1",
+					"/tag @s[tag=p0] add p1",
+					"/tag @s remove p0"
+				]
+			}
+		}
+	}
+}

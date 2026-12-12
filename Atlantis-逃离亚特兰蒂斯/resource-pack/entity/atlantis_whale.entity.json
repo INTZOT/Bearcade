@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bearcade:atlantis_whale",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/atlantis/whale"
+      },
+      "geometry": {
+        "default": "geometry.atlantis_whale"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

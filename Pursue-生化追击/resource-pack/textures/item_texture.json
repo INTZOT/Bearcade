@@ -1,0 +1,43 @@
+{
+	"texture_data": {
+		"mp5": {
+			"textures": "textures/items/mp5.png"
+		},
+		"hk416": {
+			"textures": "textures/items/hk416.png"
+		},
+		"m249": {
+			"textures": "textures/items/m249.png"
+		},
+		"m590": {
+			"textures": "textures/items/m590.png"
+		},
+		"cxs": {
+			"textures": "textures/items/cxs.png"
+		},
+		"556mm": {
+			"textures": "textures/items/556mm.png"
+		},
+		"9mm": {
+			"textures": "textures/items/9mm.png"
+		},
+		"12n": {
+			"textures": "textures/items/12.png"
+		},
+		"fast": {
+			"textures": "textures/items/fast.png"
+		},
+		"sight": {
+			"textures": "textures/items/sight.png"
+		},
+		"nosight": {
+			"textures": "textures/items/nosight.png"
+		},
+		"p": {
+			"textures": "textures/items/p.png"
+		},
+		"n": {
+			"textures": "textures/items/n.png"
+		}
+	}
+}

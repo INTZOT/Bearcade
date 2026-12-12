@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.join": {
+      "initial_state": "n",
+      "states": {
+        "n": {
+          "animations":[
+            "n"
+          ],
+          "transitions": [
+            {
+              "in": "query.all_animations_finished"
+            }
+          ]
+        },
+        "in": {
+          "animations": [
+            "in"
+          ],
+          "transitions": [
+            {
+              "l": "query.all_animations_finished"
+            }
+          ]
+        },
+         "l": {
+          "animations": [
+            "l"
+          ]
+        }
+      }
+    }
+  }
+}

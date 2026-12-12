@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sneak": {
+      "initial_state": "nosneak",
+      "states": {
+        "nosneak": {
+          "animations":[
+            "nosneak"
+          ],
+          "transitions": [
+            {
+              "sneak": "query.is_sneaking"
+            }
+          ]
+        },
+        "sneak": {
+          "animations": [
+            "sneak"
+          ],
+          "transitions": [
+            {
+              "nosneak": "!query.is_sneaking"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

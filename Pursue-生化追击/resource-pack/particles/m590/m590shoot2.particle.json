@@ -1,0 +1,51 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "bearcade:pursue_m590shoot2",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particle/particle"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 12
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.2
+			},
+			"minecraft:emitter_shape_point": {
+				"direction": ["math.random(-1,1)", "math.random(-1,1)", 20]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.1,0.4)"
+			},
+			"minecraft:particle_expire_if_not_in_blocks": ["minecraft:air", "minecraft:water"],
+			"minecraft:particle_initial_speed": "math.random(10,80)",
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 5
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["0.2/(variable.particle_age+0.41)", 0.02],
+				"facing_camera_mode": "lookat_direction",
+				"uv": {
+					"texture_width": 3480,
+					"texture_height": 2160,
+					"uv": [1204, 433],
+					"uv_size": [80, 80]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age / v.particle_lifetime",
+					"gradient": {
+						"0.14": "#FFFFD17B",
+						"0.51": "#FFFF1F1F",
+						"1.0": "#00000000"
+					}
+				}
+			}
+		}
+	}
+}

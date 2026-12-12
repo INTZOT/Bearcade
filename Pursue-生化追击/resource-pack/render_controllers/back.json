@@ -1,0 +1,82 @@
+{
+    "format_version": "1.8.0",
+    "render_controllers": {
+        "controller.render.b_mp5": {
+            "geometry": "Geometry.b_mp5",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Texture.guns"
+            ]
+        },
+        "controller.render.b_hk416": {
+            "geometry": "Geometry.b_hk416",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Texture.guns"
+            ]
+        },
+        "controller.render.b_m590": {
+            "geometry": "Geometry.b_m590",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Texture.guns"
+            ]
+        },
+        "controller.render.b_hk416_mp5": {
+            "geometry": "Geometry.b_hk416_mp5",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Texture.guns"
+            ]
+        },
+        "controller.render.b_hk416_m590": {
+            "geometry": "Geometry.b_hk416_m590",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Texture.guns"
+            ]
+        },
+        "controller.render.b_m590_mp5": {
+            "geometry": "Geometry.b_m590_mp5",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Texture.guns"
+            ]
+        },
+        "controller.render.b": {
+            "geometry": "Geometry.b",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Texture.guns"
+            ]
+        }
+    }
+}

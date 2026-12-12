@@ -1,0 +1,83 @@
+{
+  "format_version": "1.19.0",
+  "bearcade:atlantis_base_nw": {
+    "textures": "atlantis_base_nw",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_base_ne": {
+    "textures": "atlantis_base_ne",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_base_sw": {
+    "textures": "atlantis_base_sw",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_base_se": {
+    "textures": "atlantis_base_se",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_plate_beach_nw": {
+    "textures": "atlantis_plate_beach_nw",
+    "sound": "sand"
+  },
+  "bearcade:atlantis_plate_beach_ne": {
+    "textures": "atlantis_plate_beach_ne",
+    "sound": "sand"
+  },
+  "bearcade:atlantis_plate_beach_sw": {
+    "textures": "atlantis_plate_beach_sw",
+    "sound": "sand"
+  },
+  "bearcade:atlantis_plate_beach_se": {
+    "textures": "atlantis_plate_beach_se",
+    "sound": "sand"
+  },
+  "bearcade:atlantis_plate_forest_nw": {
+    "textures": "atlantis_plate_forest_nw",
+    "sound": "grass"
+  },
+  "bearcade:atlantis_plate_forest_ne": {
+    "textures": "atlantis_plate_forest_ne",
+    "sound": "grass"
+  },
+  "bearcade:atlantis_plate_forest_sw": {
+    "textures": "atlantis_plate_forest_sw",
+    "sound": "grass"
+  },
+  "bearcade:atlantis_plate_forest_se": {
+    "textures": "atlantis_plate_forest_se",
+    "sound": "grass"
+  },
+  "bearcade:atlantis_plate_mountain_nw": {
+    "textures": "atlantis_plate_mountain_nw",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_plate_mountain_ne": {
+    "textures": "atlantis_plate_mountain_ne",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_plate_mountain_sw": {
+    "textures": "atlantis_plate_mountain_sw",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_plate_mountain_se": {
+    "textures": "atlantis_plate_mountain_se",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_plate_safe_nw": {
+    "textures": "atlantis_plate_safe_nw",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_plate_safe_ne": {
+    "textures": "atlantis_plate_safe_ne",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_plate_safe_sw": {
+    "textures": "atlantis_plate_safe_sw",
+    "sound": "stone"
+  },
+  "bearcade:atlantis_plate_safe_se": {
+    "textures": "atlantis_plate_safe_se",
+    "sound": "stone"
+  }
+}

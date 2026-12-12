@@ -1,0 +1,49 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "bearcade:atlantis_plate_forest_nw",
+      "register_to_creative_inventory": false
+    },
+    "components": {
+      "minecraft:geometry": "geometry.atlantis_plate_forest",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "atlantis_plate_forest_nw",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          4,
+          16
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          4,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 999
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 100
+      },
+      "minecraft:map_color": "#4E7438"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+    "format_version": "1.8.0",
+    "render_controllers": {
+        "controller.render.p": {
+            "geometry": "Geometry.p",
+            "materials": [
+                {
+                    "pb":"material.emmisive_alpha",
+                    "p0":"material.emmisive_alpha",
+                    "p1":"material.emmisive_alpha",
+                    "p2":"material.emmisive_alpha",
+                    "p3":"material.emmisive_alpha",
+                    "p4":"material.emmisive_alpha",
+                    "p5":"material.emmisive_alpha",
+                    "*":"material.default"
+                }
+            ],
+            "textures": [
+                "Texture.p"
+            ]
+        }
+    }
+}

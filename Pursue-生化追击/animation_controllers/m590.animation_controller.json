@@ -1,0 +1,191 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.m590": {
+      "initial_state": "m590_",
+      "states": {
+        "m590_": {
+          "animations": [
+            "m590_"
+          ],
+          "transitions": [
+            {
+              "m590": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+        "m590": {
+          "animations": [
+            "m590"
+          ],
+          "transitions": [
+            {
+              "default": "query.all_animations_finished"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+        "default": {
+          "transitions": [
+            {
+              "reload": "(query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&v.attack_time)&&!query.is_item_name_any('slot.hotbar',8,'bearcade:pursue_fast')"
+            },
+            {
+              "fast": "(query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&v.attack_time)&&query.is_item_name_any('slot.hotbar',8,'bearcade:pursue_fast')"
+            },
+            {
+              "shoot": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&query.is_using_item"
+            },
+            {
+              "emp": "(query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx'))&&query.is_using_item"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            },
+            {
+              "aim": "(query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx'))&&query.is_sneaking"
+            }
+          ]
+        },
+        "fast": {
+          "animations": [
+            "m590fast"
+          ],
+          "transitions": [
+            {
+              "default": "query.all_animations_finished"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+        "reload": {
+          "animations": [
+            "m590reload1"
+          ],
+          "transitions": [
+            {
+              "reload2": "query.all_animations_finished"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+         "reload2": {
+          "animations": [
+            "m590reload2"
+          ],
+          "transitions": [
+            {
+              "reload3": "query.all_animations_finished&&query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+         "reload3": {
+          "animations": [
+            "m590reload3"
+          ],
+          "transitions": [
+            {
+              "default": "query.all_animations_finished"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+        "shoot": {
+          "animations": [
+            "m590shoot"
+          ],
+          "transitions": [
+            {
+              "default": "(query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx'))&&query.all_animations_finished"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+        "emp": {
+          "animations": [
+            "m590emp"
+          ],
+          "transitions": [
+            {
+              "default": "query.all_animations_finished"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+        "aim": {
+          "animations": [
+            "m590aim"
+          ],
+          "transitions": [
+            {
+              "aiming": "query.all_animations_finished"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+        "aiming": {
+          "animations": [
+            "m590aiming"
+          ],
+          "transitions": [
+            {
+              "aimdone": "(query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx'))&&!query.is_sneaking"
+            },
+            {
+              "aimshoot": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&query.is_sneaking&&query.is_using_item"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+        "aimshoot": {
+          "animations": [
+            "m590aimshoot"
+          ],
+          "transitions": [
+            {
+              "aiming": "((query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&query.all_animations_finished)||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx'))&&query.is_sneaking"
+            },
+            {
+              "aimdone": "!query.is_sneaking&&query.all_animations_finished"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        },
+        "aimdone": {
+          "animations": [
+            "m590aimdone"
+          ],
+          "transitions": [
+            {
+              "default": "query.all_animations_finished"
+            },
+            {
+              "m590_": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590emp')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m590xxx')"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

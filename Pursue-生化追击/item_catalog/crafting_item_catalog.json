@@ -1,0 +1,53 @@
+{
+   "format_version" : "1.21.60",
+   "minecraft:crafting_items_catalog" : {
+      "categories" : [
+         {
+            "category_name" : "equipment",
+            "groups" : [
+               {
+                  "group_identifier" : {
+                     "icon" : "bearcade:pursue_hk416",
+                     "name" : "bearcade:pursue_item_group_name1"
+                  },
+                  "items" : [
+                     "bearcade:pursue_mp5emp",
+                     "bearcade:pursue_hk416emp",
+                     "bearcade:pursue_m249emp",
+                     "bearcade:pursue_m590emp",
+                     "bearcade:pursue_cxsemp",
+                     "bearcade:pursue_sight",
+                     "bearcade:pursue_nosight",
+                     "bearcade:pursue_p",
+                     "bearcade:pursue_fast"
+                  ]
+               }
+            ]
+         },
+         {
+            "category_name" : "nature",
+            "groups" : [
+               {
+                  "group_identifier" : {
+                     "icon" : "bearcade:pursue_n",
+                     "name" : "bearcade:pursue_item_group_name2"
+                  },
+                  "items" : [
+                     "bearcade:pursue_n",
+                     "bearcade:pursue_mp5",
+                     "bearcade:pursue_hk416",
+                     "bearcade:pursue_m249",
+                     "bearcade:pursue_m590",
+                     "bearcade:pursue_cxs",
+                     "bearcade:pursue_mp5xxx",
+                     "bearcade:pursue_hk416xxx",
+                     "bearcade:pursue_m249xxx",
+                     "bearcade:pursue_m590xxx",
+                     "bearcade:pursue_cxsxxx"
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+}

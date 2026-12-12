@@ -811,6 +811,155 @@
         "core"
       ],
       "type": "behavior"
+    },
+    {
+      "id": "atlantis",
+      "dir": "Atlantis-逃离亚特兰蒂斯",
+      "name": "Bearcade 逃离亚特兰蒂斯",
+      "description": "Bearcade 逃离亚特兰蒂斯小游戏包(骨架阶段,玩法待定)",
+      "headerUuid": "1b84495c-db61-40f3-a052-72c20992771b",
+      "moduleUuid": "fdfcfe49-67e6-4f38-8c71-b42b643d12b8",
+      "minEngineVersion": [
+        1,
+        26,
+        40
+      ],
+      "dependencies": [
+        {
+          "module_name": "@minecraft/server",
+          "version": "2.10.0-beta"
+        },
+        {
+          "module_name": "@minecraft/server-ui",
+          "version": "2.2.0-beta"
+        }
+      ],
+      "packDependencies": [
+        "core"
+      ],
+      "type": "behavior",
+      "version": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "atlantis_hud",
+      "type": "resource",
+      "dir": "Atlantis-逃离亚特兰蒂斯/resource-pack",
+      "name": "Bearcade 逃离亚特兰蒂斯 HUD",
+      "description": "Bearcade 逃离亚特兰蒂斯 HUD:与对应行为包一对一分布的 JSON UI 记分板资源包",
+      "headerUuid": "16a99e8f-8661-4b1d-95b9-bb359181f006",
+      "moduleUuid": "c0a0dd5e-9925-402f-800e-78a6acbaec42",
+      "minEngineVersion": [
+        1,
+        26,
+        40
+      ],
+      "dependencies": [],
+      "packDependencies": [],
+      "version": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "numclash",
+      "dir": "NumberClash-数战数决",
+      "name": "Bearcade 数战数决",
+      "description": "Bearcade 数战数决小游戏包(数字炸弹淘汰赛 + 数字拔河/数字定值团队竞速,三种模式)",
+      "headerUuid": "cce93bfd-8c92-4af5-b403-70578c62c0f8",
+      "moduleUuid": "c4b321b9-5349-4017-9cb1-36e86657514c",
+      "minEngineVersion": [
+        1,
+        26,
+        40
+      ],
+      "dependencies": [
+        {
+          "module_name": "@minecraft/server",
+          "version": "2.10.0-beta"
+        },
+        {
+          "module_name": "@minecraft/server-ui",
+          "version": "2.2.0-beta"
+        }
+      ],
+      "packDependencies": [
+        "core"
+      ],
+      "type": "behavior"
+    },
+    {
+      "id": "numclash_hud",
+      "type": "resource",
+      "dir": "NumberClash-数战数决/resource-pack",
+      "name": "Bearcade 数战数决 HUD",
+      "description": "Bearcade 数战数决 HUD:JSON UI 记分板 + 道具图标与物品贴图",
+      "headerUuid": "0a001602-7173-4493-869e-b83cab87bd17",
+      "moduleUuid": "80190a3e-3b7e-4193-b934-86c04134ab8a",
+      "minEngineVersion": [
+        1,
+        26,
+        40
+      ],
+      "dependencies": [],
+      "packDependencies": []
+    },
+    {
+      "id": "pursue",
+      "dir": "Pursue-生化追击",
+      "version": [
+        0,
+        0,
+        4
+      ],
+      "name": "Bearcade 生化追击",
+      "description": "Bearcade 生化追击小游戏包(灯塔镇地图迁移、感染逃生、五职业枪械、阶段门禁与完整结算)",
+      "headerUuid": "9a37e29b-e827-4822-9b85-692757f074b3",
+      "moduleUuid": "fedd7693-6065-45fd-951b-1b0bc32b0623",
+      "minEngineVersion": [
+        1,
+        26,
+        40
+      ],
+      "dependencies": [
+        {
+          "module_name": "@minecraft/server",
+          "version": "2.10.0-beta"
+        },
+        {
+          "module_name": "@minecraft/server-ui",
+          "version": "2.2.0-beta"
+        }
+      ],
+      "packDependencies": [
+        "core"
+      ],
+      "type": "behavior"
+    },
+    {
+      "id": "pursue_hud",
+      "type": "resource",
+      "dir": "Pursue-生化追击/resource-pack",
+      "version": [
+        0,
+        0,
+        4
+      ],
+      "name": "Bearcade 生化追击资源包",
+      "description": "Bearcade 生化追击 HUD 与灯塔镇枪械模型/动画/粒子/音效资源包",
+      "headerUuid": "e2fcce5e-ebdd-4d23-8829-9e21d60e63eb",
+      "moduleUuid": "e08da76f-83ca-40e7-b6bb-5643a8c11906",
+      "minEngineVersion": [
+        1,
+        26,
+        40
+      ],
+      "dependencies": [],
+      "packDependencies": []
     }
   ]
 }

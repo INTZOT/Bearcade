@@ -1,0 +1,17 @@
+{
+    "format_version": "1.8.0",
+    "render_controllers": {
+        "controller.render.hk416": {
+            "geometry": "Geometry.hk416",
+            "materials": [
+                {
+                    "*": "Material.default",
+                    "hk416_glow":"material.emmisive_alpha"
+                }
+            ],
+            "textures": [
+                "Texture.guns"
+            ]
+        }
+    }
+}

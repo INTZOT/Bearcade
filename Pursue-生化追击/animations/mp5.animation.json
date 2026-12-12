@@ -1,0 +1,134 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.mp5default": {
+			"loop": false,
+			"animation_length": 0.1,
+			"timeline": {
+				"0": [
+				]
+			}
+		},
+		"animation.mp5aiming": {
+			"loop": false,
+			"animation_length": 0.1,
+			"timeline": {
+				"0": [
+				]
+			}
+		},
+		"animation.mp5_": {
+			"loop": false,
+			"animation_length": 0.5,
+			"timeline": {
+				"0": [
+					"/playsound back @s ~~~",
+					"/event entity @s bearcade:pursue_nogun"
+				]
+			}
+		},
+		"animation.mp5": {
+			"loop": false,
+			"animation_length": 0.5,
+			"timeline": {
+				"0": [
+					"/playsound gun @a ~~~",
+					"/event entity @s bearcade:pursue_mp5"
+				]
+			}
+		},
+		"animation.mp5reload": {
+			"loop": false,
+			"animation_length": 3.5,
+			"timeline": {
+				"0": [
+					"/replaceitem entity @s[scores={bearcade:pursue_mp5xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_mp5xxx",
+					"/replaceitem entity @s[scores={bearcade:pursue_mp5xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_mp5emp",
+					"/scoreboard players operation @s bearcade:pursue_mp5xxx += @s bearcade:pursue_mp5",
+					"/scoreboard players set @s bearcade:pursue_mp5 0"
+				],
+				"3.4": [
+					"/scoreboard players operation @s[scores={bearcade:pursue_mp5xxx=1..24}] bearcade:pursue_mp5 = @s bearcade:pursue_mp5xxx",
+					"/scoreboard players set @s[scores={bearcade:pursue_mp5xxx=1..24}] bearcade:pursue_mp5xxx 0",
+					"/scoreboard players set @s[scores={bearcade:pursue_mp5xxx=25..}] bearcade:pursue_mp5 25",
+					"/scoreboard players add @s[scores={bearcade:pursue_mp5xxx=25..}] bearcade:pursue_mp5xxx -25",
+					"/replaceitem entity @s[scores={bearcade:pursue_mp5=1..}] slot.weapon.mainhand 0 bearcade:pursue_mp5"
+				]
+			}
+		},
+		"animation.mp5reload2": {
+			"loop": false,
+			"animation_length": 2.4,
+			"timeline": {
+				"0": [
+					"/replaceitem entity @s[scores={bearcade:pursue_mp5xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_mp5xxx",
+					"/replaceitem entity @s[scores={bearcade:pursue_mp5xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_mp5emp",
+					"/scoreboard players operation @s bearcade:pursue_mp5xxx += @s bearcade:pursue_mp5",
+					"/scoreboard players set @s bearcade:pursue_mp5 0"
+				],
+				"2.3": [
+					"/scoreboard players operation @s[scores={bearcade:pursue_mp5xxx=1..24}] bearcade:pursue_mp5 = @s bearcade:pursue_mp5xxx",
+					"/scoreboard players set @s[scores={bearcade:pursue_mp5xxx=1..24}] bearcade:pursue_mp5xxx 0",
+					"/scoreboard players set @s[scores={bearcade:pursue_mp5xxx=25..}] bearcade:pursue_mp5 25",
+					"/scoreboard players add @s[scores={bearcade:pursue_mp5xxx=25..}] bearcade:pursue_mp5xxx -25",
+					"/replaceitem entity @s[scores={bearcade:pursue_mp5=1..}] slot.weapon.mainhand 0 bearcade:pursue_mp5"
+				]
+			}
+		},
+		"animation.mp5shoot": {
+			"loop": true,
+			"animation_length": 0.08,
+			"timeline": {
+				"0.0": [
+					"/playsound 9mm @s ^-1^^",
+					"/playsound mp5shoot @a[r=32] ~~~",
+					"/playsound mp5shoot2 @s",
+					"/event entity @s[scores={bearcade:pursue_mp5=1..}] bearcade:pursue_mp5shoot",
+					"/scoreboard players add @s[scores={bearcade:pursue_mp5=1..}] bearcade:pursue_mp5 -1",
+					"/replaceitem entity @s[scores={bearcade:pursue_mp5=0,bearcade:pursue_mp5xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_mp5xxx",
+					"/replaceitem entity @s[scores={bearcade:pursue_mp5=0,bearcade:pursue_mp5xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_mp5emp"
+				]
+			}
+		},
+		"animation.mp5emp": {
+			"loop": false,
+			"animation_length": 0.1,
+			"timeline": {
+				"0.0": [
+					"/title @s actionbar §7空的 ！"
+				]
+			}
+		},
+		"animation.mp5aim": {
+			"loop": false,
+			"animation_length": 0.21,
+			"timeline": {
+				"0.0": [
+				]
+			}
+		},
+		"animation.mp5aimdone": {
+			"loop": false,
+			"animation_length": 0.21,
+			"timeline": {
+				"0.0": [
+				]
+			}
+		},
+		"animation.mp5aimshoot": {
+			"loop": true,
+			"animation_length": 0.08,
+			"timeline": {
+				"0.0": [
+					"/playsound 9mm @s ^-1^^",
+					"/playsound mp5shoot @a[r=32] ~~~",
+					"/playsound mp5shoot2 @s",
+					"/event entity @s[scores={bearcade:pursue_mp5=1..}] bearcade:pursue_mp5shoot",
+					"/scoreboard players add @s[scores={bearcade:pursue_mp5=1..}] bearcade:pursue_mp5 -1",
+					"/replaceitem entity @s[scores={bearcade:pursue_mp5=0,bearcade:pursue_mp5xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_mp5xxx",
+					"/replaceitem entity @s[scores={bearcade:pursue_mp5=0,bearcade:pursue_mp5xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_mp5emp"
+				]
+			}
+		}
+	}
+}

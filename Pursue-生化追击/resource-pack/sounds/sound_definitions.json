@@ -1,0 +1,303 @@
+{
+  "format_version": "1.16.100",
+  "sound_definitions": {
+    "9mm": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/ground/9mm1",
+        "sounds/ground/9mm2"
+      ]
+    },
+    "12plastic": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/ground/12plastic1",
+        "sounds/ground/12plastic2"
+      ]
+    },
+    "12steel": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/ground/12steel1",
+        "sounds/ground/12steel2"
+      ]
+    },
+    "556mm": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/ground/556mm1",
+        "sounds/ground/556mm2"
+      ]
+    },
+    "back": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/back"
+      ]
+    },
+    "cxsreload1": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/cxsreload1"
+      ]
+    },
+    "cxsreload2": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/cxsreload2"
+      ]
+    },
+    "cxsreload3": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/cxsreload3"
+      ]
+    },
+    "fast1": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/fast1"
+      ]
+    },
+    "fast2": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/fast2"
+      ]
+    },
+    "gun": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/gun"
+      ]
+    },
+    "hk416reload1": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/hk416reload1"
+      ]
+    },
+    "hk416reload2": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/hk416reload2"
+      ]
+    },
+    "hk416reload3": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/hk416reload3"
+      ]
+    },
+    "hk416reload4": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/hk416reload4"
+      ]
+    },
+    "hk416shoot": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/shoot/hk416shoot"
+      ]
+    },
+    "hk416shoot2": {
+      "category": "ui",
+      "sounds": [
+        "sounds/shoot/hk416shoot"
+      ]
+    },
+    "m249reload1": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/m249reload1"
+      ]
+    },
+    "m249reload2": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/m249reload2"
+      ]
+    },
+    "m249reload3": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/m249reload3"
+      ]
+    },
+    "m249reload4": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/m249reload4"
+      ]
+    },
+    "m249reload5": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/m249reload5"
+      ]
+    },
+    "m249shoot": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/shoot/m249shoot"
+      ]
+    },
+     "m249shoot2": {
+      "category": "ui",
+      "sounds": [
+        "sounds/shoot/m249shoot"
+      ]
+    },
+    "m590reload1": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/m590reload1"
+      ]
+    },
+    "m590reload2": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/m590reload2"
+      ]
+    },
+    "m590reload3": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/m590reload3"
+      ]
+    },
+    "m590shoot": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/shoot/m590shoot"
+      ]
+    },
+    "m590shoot2": {
+      "category": "ui",
+      "sounds": [
+        "sounds/shoot/m590shoot"
+      ]
+    },
+    "mp5reload1": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/mp5reload1"
+      ]
+    },
+    "mp5reload2": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/mp5reload2"
+      ]
+    },
+    "mp5reload3": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/mp5reload3"
+      ]
+    },
+    "mp5reload4": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/reload/mp5reload4"
+      ]
+    },
+    "mp5shoot": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/shoot/mp5shoot"
+      ]
+    },
+    "mp5shoot2": {
+      "category": "ui",
+      "sounds": [
+        "sounds/shoot/mp5shoot"
+      ]
+    },
+    "9mmpassby": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/passby/9mmpassby1",
+        "sounds/passby/9mmpassby2",
+        "sounds/passby/9mmpassby3"
+      ]
+    },
+    "556mmpassby": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/passby/556mmpassby1",
+        "sounds/passby/556mmpassby2",
+        "sounds/passby/556mmpassby3"
+      ]
+    },
+    "556faster": {
+      "category": "ui",
+      "sounds": [
+        "sounds/passby/556faster1",
+        "sounds/passby/556faster2",
+        "sounds/passby/556faster3"
+      ]
+    },
+
+    "open": {
+      "category": "ui",
+      "sounds": [
+        "sounds/open"
+      ]
+    },
+    "click": {
+      "category": "ui",
+      "sounds": [
+        "sounds/click"
+      ]
+    },
+    "close": {
+      "category": "ui",
+      "sounds": [
+        "sounds/close"
+      ]
+    },
+    "ready": {
+      "category": "ui",
+      "sounds": [
+        "sounds/game/ready"
+      ]
+    },
+    "start": {
+      "category": "ui",
+      "sounds": [
+        "sounds/game/start"
+      ]
+    },
+    "pursuring1": {
+      "category": "ui",
+      "sounds": [
+        "sounds/game/pursuring1"
+      ]
+    },
+    "pursuring2": {
+      "category": "ui",
+      "sounds": [
+        "sounds/game/pursuring2"
+      ]
+    },
+    "alarm": {
+      "category": "ui",
+      "sounds": [
+        "sounds/game/alarm"
+      ]
+    },
+    "z": {
+      "category": "ui",
+      "sounds": [
+        "sounds/z/z1",
+        "sounds/z/z2",
+        "sounds/z/z3",
+        "sounds/z/z4",
+        "sounds/z/z5",
+        "sounds/z/z6"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.d",
+				"texture_width": 112,
+				"texture_height": 112,
+				"visible_bounds_width": 8,
+				"visible_bounds_height": 5,
+				"visible_bounds_offset": [0, 2.5, 0]
+			},
+			"bones": [
+				{
+					"name": "head",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "d",
+					"parent": "head",
+					"pivot": [0.007, 27.525, -0.775],
+					"cubes": [
+						{
+							"origin": [-1.998, 25.495, -0.775],
+							"size": [4.27, 4.3, 0],
+							"pivot": [0.132, 27.52, -0.775],
+							"rotation": [0, 0, -90],
+							"uv": {
+								"north": {"uv": [112, 112], "uv_size": [-0.5, -0.5], "uv_rotation": 90},
+								"east": {"uv": [112, 112], "uv_size": [-0.5, -0.5], "uv_rotation": 90},
+								"south": {"uv": [112, 112], "uv_size": [-0.5, -0.5], "uv_rotation": 90},
+								"west": {"uv": [112, 112], "uv_size": [-0.5, -0.5], "uv_rotation": 90},
+								"up": {"uv": [111.5, 111.5], "uv_size": [0.5, 0.5], "uv_rotation": 90},
+								"down": {"uv": [111.5, 111.5], "uv_size": [0.5, 0.5], "uv_rotation": 90}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}
