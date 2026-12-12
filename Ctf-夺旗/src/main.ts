@@ -40,6 +40,11 @@ runtime = new MinigameRuntime(
     roomCopyOrigin: ROOM_COPY_ORIGIN,
     tickingFrom: TICKING_FROM,
     tickingTo: TICKING_TO,
+    // 房间场地已预铺在存档内,加载时不再捕获模板/重置房间;
+    // 若以后需要重置,按 32×32 窗口化分块捕获/放置,降低内存峰值。
+    tileSize: 32,
+    tileWindowed: true,
+    resetRoomsOnLoad: false,
     structureId: STRUCTURE_ID,
     templateSpawn: TEMPLATE_SPAWN,
     lobbyDimensionId: LOBBY_DIMENSION_ID,
