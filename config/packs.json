@@ -648,7 +648,7 @@
       "id": "newyearpig",
       "dir": "NewYearPig-杀年猪",
       "name": "Bearcade NewYearPig",
-      "description": "Bearcade 杀年猪小游戏包(45×45 草场限时杀动物得分,含钻石剑与特殊生物事件)",
+      "description": "Bearcade 杀年猪小游戏包(40×40 栅栏场地限时杀动物得分,含钻石剑与特殊生物事件)",
       "headerUuid": "3d4dbe7a-189c-432d-bebb-747d99163ede",
       "moduleUuid": "721e75d6-6da3-4cb1-81a1-d7504a936c27",
       "minEngineVersion": [

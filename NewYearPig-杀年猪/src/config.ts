@@ -1,6 +1,6 @@
 // ============================================================
 // 杀年猪(NewYearPig)配置
-// 玩法:45×45 草方块地皮上持续刷新鸡/猪/羊,玩家限时击杀得分;
+// 玩法:橡木栅栏围出的 40×40 场地内持续刷新鸡/猪/羊,玩家限时击杀得分;
 // 约 20% 动物为红色 -50%(概率可配),击杀后当前总分减半。
 // 特殊事件:随机时间刷新“只剩 3 耐久钻石剑”,以及“牛来”特殊牛。
 // ============================================================
@@ -18,17 +18,18 @@ export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 8;
 export const PARTY_AVAILABLE = true;
 
-// ===== 场地坐标(模板维度建好场地后可按需调整) =====
-// 45×45 草方块地皮:默认中心为 (0,0),一个角在 (-22,64,-22)
-export const MAP_ORIGIN = { x: -22, y: 64, z: -22 };
-export const MAP_SIZE = 45;
+// ===== 场地坐标(模板维度已放置 nianzhu.mcstructure) =====
+// 新地图:整体 52×52(含外围装饰),橡木栅栏围出 40×40 游戏区;
+// 地面顶层 y=64,栅栏在 y=65,游戏区范围 x/z -20~19
+export const MAP_ORIGIN = { x: -20, y: 64, z: -20 };
+export const MAP_SIZE = 40;
 
-export const TEMPLATE_FROM = { x: -22, y: -64, z: -22 };
-export const TEMPLATE_TO = { x: 22, y: 319, z: 22 };
-export const ROOM_COPY_ORIGIN = { x: -22, y: -64, z: -22 };
+export const TEMPLATE_FROM = { x: -29, y: 63, z: -23 };
+export const TEMPLATE_TO = { x: 22, y: 82, z: 28 };
+export const ROOM_COPY_ORIGIN = { x: -29, y: 63, z: -23 };
 export const PREP_SPAWN = { x: 0, y: 65, z: 0 };
-export const TICKING_FROM = { x: -22, y: -1, z: -22 };
-export const TICKING_TO = { x: 22, y: 65, z: 22 };
+export const TICKING_FROM = { x: -29, y: 64, z: -23 };
+export const TICKING_TO = { x: 22, y: 82, z: 28 };
 export const STRUCTURE_ID = "bearcade:newyearpig_room";
 export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
 export const START_POSITIONS = [

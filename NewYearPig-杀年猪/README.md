@@ -1,11 +1,11 @@
 # 杀年猪(NewYearPig)
 
-Bearcade 小游戏包:**45×45 草方块地皮上限时击杀动物得分**。房间管理复用 `shared/minigame-core`,玩法在 [src/game.ts](src/game.ts)。
+Bearcade 小游戏包:**40×40 栅栏场地内限时击杀动物得分**。房间管理复用 `shared/minigame-core`,玩法在 [src/game.ts](src/game.ts)。
 
 ## 玩法规则
 
 - 每房 **2~8 人**,共 **4 个房间**,一局 **90 秒**(可配置),支持**派对模式**;
-- 地图为 **45×45 草方块地皮**,由模板维度指令生成;
+- 地图为导入结构 **nianzhu.mcstructure**:整体 52×52(含外围装饰),**橡木栅栏围出 40×40 游戏区**,地面顶层 y=64;
 - 动物持续刷新:开局先刷一小批,之后每秒按人数生成几只;场上动物有数量上限;
 - 开局每人获得一把**不可破坏的木剑**(锁定快捷栏第 1 格),保留原版攻击/受击表现;
 - 动物类型与分值:
@@ -24,16 +24,16 @@ Bearcade 小游戏包:**45×45 草方块地皮上限时击杀动物得分**。�
 - 右侧 HUD 显示**当前前三名分数**,Actionbar 显示**自己的分数**;
 - 游戏结束公布**前三名**并返回大厅。
 
-## 模板地图生成
+## 模板地图
 
-在模板维度执行(管理员,需要 `op` tag):
+地图为外部结构 `nianzhu.mcstructure`,已放置进 `bearcade:newyearpig_template` 模板维度(坐标见 [src/config.ts](src/config.ts)):
 
-```text
-/bearcade:tmp tp newyearpig
-/bearcade:newyearpig_buildmap
-```
+- 整体范围:52×52(x -29~22,z -23~28),地面顶层 y=64;
+- 游戏区:橡木栅栏内 **40×40**(x/z -20~19);
+- 模板范围 `TEMPLATE_FROM/TO` = (-29,63,-23) ~ (22,82,28),4 个房间按同坐标复制;
+- 常加载范围与模板一致(16 区块)。
 
-生成 45×45 草方块地皮;之后用 `/bearcade:tmp sz newyearpig` 配置模板范围,再 `/bearcade:tmp ap newyearpig` 应用到全部房间。
+不再需要指令生成地图;`/bearcade:newyearpig_buildmap` 现在只用于查看地图/游戏区范围。修改地图后记得同步 `TEMPLATE_FROM/TO`、`MAP_ORIGIN/MAP_SIZE` 与 `TICKING_FROM/TO`。
 
 ## 运行时配置
 
@@ -52,7 +52,7 @@ Bearcade 小游戏包:**45×45 草方块地皮上限时击杀动物得分**。�
 ## 常用命令
 
 - `/bearcade:tmp tp newyearpig` / `sz` / `ap`:模板维度开发;
-- `/bearcade:newyearpig_buildmap`:模板维度生成草方块地皮(管理员);
+- `/bearcade:newyearpig_buildmap`:查看地图/游戏区范围(管理员);
 - `/bearcade:config newyearpig`:运行时配置;
 - `/bearcade:quit`:在房间维度执行,强制中止对局;
 - `/bearcade:debug newyearpig enable|disable`:调试日志。
