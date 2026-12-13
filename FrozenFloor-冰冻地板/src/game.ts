@@ -62,6 +62,11 @@ function radiiAt(cfg: FrozenFloorConfig, stage: number): {
   inner: number;
   outer: number;
 } {
+  if (cfg.stageRadii && cfg.stageRadii.length > 0) {
+    const entry =
+      cfg.stageRadii[Math.min(stage, cfg.stageRadii.length - 1)];
+    return { inner: entry[0], outer: entry[1] };
+  }
   return {
     inner: cfg.innerRadius + stage * cfg.innerExpandPerMelt,
     outer: cfg.outerRadius - stage * cfg.outerShrinkPerMelt,
@@ -365,8 +370,26 @@ function processMelt(
   for (let i = session.meltIndex; i < end; i++) {
     const pos = session.meltQueue[i];
     try {
-      dim.setBlockType({ x: pos.x, y: ringY, z: pos.z }, AIR);
-      dim.setBlockType({ x: pos.x, y: ringY - 1, z: pos.z }, AIR);
+      // 整圈 7 层冰一起清除(对应 icea~iceg 阶段)
+      for (let dy = 0; dy < 7; dy++) {
+        dim.setBlockType({ x: pos.x, y: ringY - dy, z: pos.z }, AIR);
+      }
+      // 清掉冰面上方的雪/冰装饰,避免悬空
+      for (let dy = 1; dy <= 3; dy++) {
+        try {
+          const above = dim.getBlock({ x: pos.x, y: ringY + dy, z: pos.z });
+          if (
+            above &&
+            (above.typeId === "minecraft:snow_layer" ||
+              above.typeId === "minecraft:snow" ||
+              above.typeId === "minecraft:ice")
+          ) {
+            dim.setBlockType({ x: pos.x, y: ringY + dy, z: pos.z }, AIR);
+          }
+        } catch {
+          // 忽略
+        }
+      }
     } catch {
       // 忽略
     }

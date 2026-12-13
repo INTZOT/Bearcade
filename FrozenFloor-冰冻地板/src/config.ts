@@ -19,16 +19,16 @@ export const PARTY_AVAILABLE = true;
 
 // ===== 模板与房间坐标(地图由 /bearcade:ffbuild 生成) =====
 // 模板范围:蓝冰环外半径默认 28,加上装饰保留到 ±31(63×63,单块结构不超限)
-export const TEMPLATE_FROM = { x: -31, y: -10, z: -31 };
-export const TEMPLATE_TO = { x: 31, y: 80, z: 31 };
-export const ROOM_COPY_ORIGIN = { x: -31, y: -10, z: -31 };
+export const TEMPLATE_FROM = { x: -55, y: 52, z: -51 };
+export const TEMPLATE_TO = { x: 60, y: 123, z: 59 };
+export const ROOM_COPY_ORIGIN = { x: -55, y: 52, z: -51 };
 // 准备房间坐标(等待大厅平台上方)
-export const PREP_SPAWN = { x: 0, y: 1, z: 0 };
+export const PREP_SPAWN = { x: 3, y: 122.5, z: 0 };
 // 常加载区域:覆盖准备大厅与蓝冰环场地
-export const TICKING_FROM = { x: -31, y: -1, z: -31 };
-export const TICKING_TO = { x: 31, y: 80, z: 31 };
+export const TICKING_FROM = { x: -56, y: 51, z: -52 };
+export const TICKING_TO = { x: 61, y: 124, z: 60 };
 export const STRUCTURE_ID = "bearcade:frozenfloor_room";
-export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
+export const TEMPLATE_SPAWN = { x: 3, y: 125, z: 0 };
 // 开局站位(实际会按当前内外半径在环上动态生成)
 export const START_POSITIONS = Array.from({ length: MAX_PLAYERS }, (_, index) => {
   const angle = (index / MAX_PLAYERS) * Math.PI * 2;
@@ -58,6 +58,8 @@ export interface FrozenFloorConfig {
   meltAnimationSeconds: number;
   /** 总共融化次数 */
   meltTimes: number;
+  /** 各阶段 [内半径, 外半径] 表(优先于 innerExpand/outerShrink) */
+  stageRadii?: [number, number][];
   /** 每轮外圈向内收缩格数 */
   outerShrinkPerMelt: number;
   /** 每轮内圈向外扩张格数 */
@@ -80,17 +82,19 @@ export const FROZENFLOOR_CONFIG_DEFAULTS: FrozenFloorConfig = {
   prepSpawn: PREP_SPAWN,
   arenaCenter: { x: 0, y: 65, z: 0 },
   ringY: 65,
-  innerRadius: 7,
+  innerRadius: 6,
   outerRadius: 28,
   meltIntervalSeconds: 30,
   meltAnimationSeconds: 3,
   meltTimes: 6,
+  stageRadii: [[6, 28], [8, 25], [9, 23], [10, 21], [11, 19], [12, 17], [14, 17]],
   outerShrinkPerMelt: 2,
   innerExpandPerMelt: 1,
-  voidY: -20,
+  voidY: 57,
   snowballKnockback: 1,
   snowballVerticalKnockback: 0.3,
   snowballStackSize: 16,
-  spectateSpot: { x: 0, y: 72, z: 34 },
+  spectateSpot: { x: 3, y: 125, z: 0 },
   generateDecorations: true,
 };
+
