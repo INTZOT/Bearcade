@@ -8,9 +8,10 @@
 // 无热重连,见 development.md §4.7)。
 // ============================================================
 import type { EntityHealthComponent, Player } from "@minecraft/server";
+import type { DamageKnockback } from "./combat/types";
 import type { MatchSession } from "./session";
 import type { ResourceTriple } from "./types";
-import { applyHurtFeedback } from "./vanilla";
+import { applyExplosionKnockback, applyHurtFeedback } from "./vanilla";
 
 /** 魔力自然回复间隔:每 2 秒(标准规则) */
 const MANA_REGEN_INTERVAL_TICKS = 40;
@@ -120,7 +121,13 @@ export class AttributeSystem {
    */
   applyDamage(
     playerId: string,
-    damage: { hp?: number; armor?: number; trueDamage?: number; sourceId?: string },
+    damage: {
+      hp?: number;
+      armor?: number;
+      trueDamage?: number;
+      sourceId?: string;
+      knockback?: DamageKnockback;
+    },
   ): ApplyDamageResult {
     const state = this.require(playerId);
     const actual = { hp: 0, armor: 0, tempArmor: 0 };
@@ -164,7 +171,7 @@ export class AttributeSystem {
       actual.hp + actual.armor + actual.tempArmor > 0 &&
       this.session.config.hurtFeedback
     ) {
-      this.triggerHurtFeedback(playerId, damage.sourceId);
+      this.triggerHurtFeedback(playerId, damage.sourceId, damage.knockback);
     }
 
     this.syncToCarrier(playerId);
@@ -172,16 +179,29 @@ export class AttributeSystem {
   }
 
   /**
-   * 受击反馈:解析攻击者(entityAttack 原因才有方向击退),
-   * 死亡/旁观状态不反馈。反馈失败不影响数值结算。
+   * 受击反馈:缺省按攻击者方向产生原版击退(非脱手伤害保持原样);
+   * "none" 只保留红闪/音效/动画;爆炸方向由爆炸中心指向受击者。
+   * 死亡/旁观状态不反馈;反馈失败不影响数值结算。
    */
-  private triggerHurtFeedback(playerId: string, sourceId?: string): void {
+  private triggerHurtFeedback(
+    playerId: string,
+    sourceId?: string,
+    knockback?: DamageKnockback,
+  ): void {
     const playerState = this.session.players.get(playerId);
     if (!playerState?.alive) return;
+    const player = playerState.player;
+    if (!player.isValid) return;
+    if (knockback) {
+      // 无方向伤害只留受击表现;爆炸额外按中心→受击者方向手动击退
+      applyHurtFeedback(player, undefined);
+      if (knockback !== "none") applyExplosionKnockback(player, knockback.center);
+      return;
+    }
     const attacker = sourceId
       ? this.session.players.get(sourceId)?.player
       : undefined;
-    applyHurtFeedback(playerState.player, attacker?.isValid ? attacker : undefined);
+    applyHurtFeedback(player, attacker?.isValid ? attacker : undefined);
   }
 
   // ── 治疗与回复写入( CombatPipeline 专用) ──────────────────────

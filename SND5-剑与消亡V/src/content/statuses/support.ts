@@ -83,7 +83,7 @@ statusRegistry.register({
       ctx.targetId,
       { x: loc.x, y: loc.y, z: loc.z },
       2,
-      { hp: 3, element: "water", tags: ["skill"] },
+      { hp: 3, element: "water", tags: ["skill"], knockback: "none" },
       enemyFilter,
     );
   },

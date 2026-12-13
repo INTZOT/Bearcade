@@ -79,6 +79,8 @@ function dropLiquidMana(session: MatchSession, ownerId: string, location: { x: n
           hp: 10,
           element: "physical",
           tags: ["skill"],
+          // 爆炸击退:中心→受击者
+          knockback: { center: location },
         });
       }
       // 友方(含施法者自身)回复 5 点魔力

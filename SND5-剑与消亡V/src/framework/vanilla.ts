@@ -16,9 +16,13 @@ import {
   type EntityHealthComponent,
   type Player,
 } from "@minecraft/server";
+import type { Vec3 } from "../../../shared/minigame-core/types";
 
 /** 反馈伤害量(半颗心);载体已临时抬满,永不致死 */
 const FEEDBACK_DAMAGE = 1;
+/** 爆炸击退力度(水平/垂直),与既有固态火焰手感统一 */
+const EXPLOSION_KNOCKBACK_HORIZONTAL = 0.9;
+const EXPLOSION_KNOCKBACK_VERTICAL = 0.5;
 
 let feedbackBypassActive = false;
 
@@ -48,5 +52,26 @@ export function applyHurtFeedback(player: Player, attacker?: Player): void {
     // 玩家可能已失效(旁观/离场),反馈失败不影响数值结算
   } finally {
     feedbackBypassActive = false;
+  }
+}
+
+/**
+ * 爆炸击退:方向由爆炸中心指向受击者(玩家恰在中心时只给垂直分量)。
+ * 与 applyHurtFeedback 分工:后者负责红闪/音效/动画,本函数只负责位移;
+ * 爆炸伤害在 AttributeSystem 里不再走攻击者方向的默认击退。
+ */
+export function applyExplosionKnockback(player: Player, center: Vec3): void {
+  if (!player.isValid) return;
+  const dx = player.location.x - center.x;
+  const dz = player.location.z - center.z;
+  const length = Math.hypot(dx, dz);
+  const scale = length > 1e-4 ? EXPLOSION_KNOCKBACK_HORIZONTAL / length : 0;
+  try {
+    player.applyKnockback(
+      { x: dx * scale, z: dz * scale },
+      EXPLOSION_KNOCKBACK_VERTICAL,
+    );
+  } catch {
+    // 实体失效/区块未加载:击退失败不影响数值结算
   }
 }

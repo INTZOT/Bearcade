@@ -242,6 +242,8 @@ function spawnMiasmaSpring(session: MatchSession, ownerId: string, location: Vec
           hp: SPRING_DAMAGE,
           element: "water",
           tags: ["skill"],
+          // 驻场创生物周期伤害:无明确来源方向,不击退
+          knockback: "none",
         });
         session.status.apply(state.id, STATUS_TURBID_DEW, ownerId);
       }
@@ -365,6 +367,8 @@ skillRegistry.register({
         hp: NIGHTMARE_PULSE_DAMAGE,
         element: "water",
         tags: ["skill"],
+        // 引导持续区域伤害:无明确来源方向,不击退
+        knockback: "none",
       });
       // 「尝试施加」:已携带者(reapplyable: false)自动跳过
       ctx.session.status.apply(state.id, STATUS_NIGHTMARE_DESCENT, ctx.casterId);

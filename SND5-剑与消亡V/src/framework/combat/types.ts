@@ -4,8 +4,17 @@
 // 「15 点护甲伤害 + 8 点生命伤害」这类规则。
 // ============================================================
 import type { DamageElement, DamageTag } from "../types";
+import type { Vec3 } from "../../../../shared/minigame-core/types";
 
 export type { DamageElement, DamageTag } from "../types";
+
+/**
+ * 受击击退方式(只影响表现层,不影响数值结算):
+ * - 缺省:原版按攻击者位置产生方向击退(武器/瞬发技能等"非脱手"保持原样);
+ * - "none":无击退(DOT/周期创生物/元素反应/引导等无明确来源方向的伤害);
+ * - { center }:爆炸——击退方向由爆炸中心指向受击者。
+ */
+export type DamageKnockback = "none" | { center: Vec3 };
 
 export interface DamagePayload {
   /** 生命值伤害 */
@@ -18,6 +27,8 @@ export interface DamagePayload {
   trueDamage?: number;
   element: DamageElement;
   tags?: DamageTag[];
+  /** 击退方式;缺省按攻击者方向(见 DamageKnockback) */
+  knockback?: DamageKnockback;
   skillId?: string;
 }
 

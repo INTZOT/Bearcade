@@ -152,6 +152,8 @@ function dropSolidSoul(session: MatchSession, victimId: string): void {
         trueDamage: SOUL_MISS_TRUE_DAMAGE,
         element: "physical",
         tags: ["skill"],
+        // 延迟惩罚伤害:无明确来源方向,不击退
+        knockback: "none",
       });
       session.status.apply(victimId, STATUS_NIGHTMARE_DEVOUR, undefined);
     },

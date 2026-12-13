@@ -145,6 +145,8 @@ function spawnThunderCloud(
           hp: 5,
           element: "electric",
           tags: ["skill"],
+          // 驻场创生物周期伤害:无明确来源方向,不击退
+          knockback: "none",
         });
         session.status.apply(state.id, STATUS_IONIZE, ownerId);
       }
@@ -159,6 +161,8 @@ function explodeFlameOrb(session: MatchSession, ownerId: string, blast: { x: num
       hp: 15,
       element: "fire",
       tags: ["skill"],
+      // 本次爆炸的位移表现是「向中心聚拢」,不做向外击退(二者会互相抵消)
+      knockback: "none",
     });
     session.status.apply(state.id, STATUS_ROAST, ownerId);
     // 向爆炸中心聚拢 2 格(2 格/秒 × 1 秒)
@@ -239,6 +243,8 @@ function spawnInvertedCumulus(
           hp: damage,
           element: "water",
           tags: ["skill"],
+          // 驻场创生物周期伤害:无明确来源方向,不击退
+          knockback: "none",
         });
         session.status.apply(state.id, STATUS_SOAK, ownerId);
       }

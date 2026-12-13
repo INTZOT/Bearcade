@@ -134,6 +134,7 @@ function explodeOrb(session: MatchSession, ownerId: string, center: Vec3): void 
       hp: damage,
       element: "electric",
       tags: ["skill", "projectile"],
+      knockback: { center },
     });
     session.status.apply(state.id, STATUS_ZERO_FIRE, ownerId);
   }

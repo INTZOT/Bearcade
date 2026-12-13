@@ -145,6 +145,7 @@ function detonateLava(session: MatchSession, ownerId: string, lavaCenter: Vec3):
       hp: LAVA_DETONATION_DAMAGE,
       element: "fire",
       tags: ["skill"],
+      knockback: { center: lavaCenter },
     });
     session.status.apply(state.id, STATUS_MOLTEN, ownerId);
   }
@@ -191,10 +192,9 @@ function explodeSolidFlame(session: MatchSession, ownerId: string, blast: Vec3):
       hp: FLAME_DAMAGE,
       element: "fire",
       tags: ["skill"],
+      // 爆炸击退:中心→受击者(原手动 knockback 已并入伤害反馈)
+      knockback: { center: blast },
     });
-    const dx = state.player.location.x - blast.x;
-    const dz = state.player.location.z - blast.z;
-    session.primitives.knockback(state.id, { x: dx, z: dz }, 0.9, 0.5);
   }
   spawnSolidifiedLava(session, ownerId, blast);
   try {

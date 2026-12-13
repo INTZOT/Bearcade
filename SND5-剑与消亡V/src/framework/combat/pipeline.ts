@@ -39,11 +39,16 @@ export class CombatPipeline {
     const state = attributes.get(targetId);
     if (!state || this.session.isDead(targetId)) return undefined;
     const tags = payload.tags ?? [];
+    // 无明确来源方向的伤害默认不击退(DOT/反应);爆炸由 payload 显式给 center;
+    // 其余保持原版:按攻击者位置产生方向击退
+    const knockback =
+      payload.knockback ??
+      (tags.includes("dot") || tags.includes("reaction") ? "none" : undefined);
 
     // 真实伤害:不经过任何修饰与反应,直接写入账本
     const trueDamage = Math.max(0, payload.trueDamage ?? 0);
     if (trueDamage > 0 && (payload.hp ?? 0) === 0 && (payload.armor ?? 0) === 0) {
-      const applied = attributes.applyDamage(targetId, { trueDamage, sourceId });
+      const applied = attributes.applyDamage(targetId, { trueDamage, sourceId, knockback });
       this.recordDamage(targetId, sourceId);
       this.emitDamaged(sourceId, targetId, applied, payload, tags, applied.lethal);
       this.finishLethal(sourceId, targetId, applied.lethal, tags, payload.element);
@@ -97,6 +102,7 @@ export class CombatPipeline {
       armor: armorFinal,
       trueDamage: Math.max(0, payload.trueDamage ?? 0),
       sourceId,
+      knockback,
     });
 
     // 反应解析:主伤害结算后进行;reaction 标签不再递归
