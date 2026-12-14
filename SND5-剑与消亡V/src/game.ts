@@ -141,7 +141,10 @@ function grantProfessionKit(session: MatchSession, player: Player, prof: Profess
           : entry.slot === "innate_2"
             ? "固有Ⅱ"
             : "重击(蓄力)";
-      const usage = entry.slot === "weapon_heavy" ? "按住右键蓄力,松手施放" : "右键施放";
+      const usage =
+        entry.slot === "weapon_heavy"
+          ? "按住右键蓄力(蓄满自动施放;中途松手取消)"
+          : "右键施放";
       item.setLore(built?.lore ?? [`§7${slotLabel} · ${usage}`]);
       container.setItem(index + 1, item);
     });

@@ -156,9 +156,8 @@ skillRegistry.register({
   slot: "weapon_heavy",
   cooldown: 0,
   castMode: "charge",
-  // 蓄满才施放:提前松手继续蓄(minTicks = maxTicks)
+  // 默认松手终止:蓄力途中松开右键即取消(蓄满自动施放)
   chargeConfig: {
-    minTicks: HEAVY_CHARGE_TICKS,
     maxTicks: HEAVY_CHARGE_TICKS,
     tickIntervalTicks: HEAVY_CHARGE_INTERVAL,
   },

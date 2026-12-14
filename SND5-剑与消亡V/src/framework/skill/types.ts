@@ -47,17 +47,18 @@ export interface CooldownBranches {
 export type CooldownSpec = number | CooldownBranches;
 
 export interface ChargeConfig {
-  /** 强制继续蓄力的最小 tick(坦克重击 10% 前松手无效) */
+  /** 特殊蓄力的下限(坦克重击 10%):松手未到该 tick 时先补到下限再结算 */
   minTicks?: number;
   /** 蓄满 tick(100%) */
   maxTicks: number;
   /** onChargeTick 调用间隔(默认每 tick) */
   tickIntervalTicks?: number;
   /**
-   * 松手取消型蓄力:蓄满前松手则整个蓄力作废(进度清零、退还预扣、
-   * 不进冷却,打断同款处理),而非强制继续蓄力;蓄满自动施放不受影响。
-   * 与 minTicks 可组合:未到 minTicks 前松手仍强制继续(焚天斩不设
-   * minTicks,任意松手即取消)。
+   * 松手是否终止蓄力。默认 true(2026-12-14 起):蓄力途中松开右键
+   * 即取消 —— 进度清零、退还预扣、不进冷却,只提示「蓄力中断」;
+   * 蓄满触发的自动施放不受影响。
+   * 置 false = 特殊蓄力(坦克重击「征服」,蓄力值即伤害):松手立即
+   * 按当前蓄力值结算,未到 minTicks 时补到下限再施放。
    */
   cancelOnRelease?: boolean;
   onChargeTick?(ctx: CastContext): void;
@@ -172,7 +173,13 @@ export interface CastContext {
    * 判定(蓄力松手/前摇完成时是否潜行,如增益晨露)。
    */
   isSneaking: boolean;
-  /** 施法瞬间视角方向 */
+  /**
+   * 视角方向(施法体与指示器的唯一方向来源):
+   * - instant:施法瞬间采样;
+   * - charge/windup/channel:SkillSystem 每拍重采样,并在结算帧
+   *   (松手/蓄满/前摇完成)再采样一次 —— 即「蓄力进行时方向跟随
+   *   视角」,蓄力中转动视角会同时改变指示器与最终劈砍/光束方向。
+   */
   direction: Vector3;
   // 蓄力(windup/charge 模式由控制器填充)
   chargeTicks: number;

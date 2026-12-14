@@ -2,8 +2,9 @@
 // 坦克技能(内容设计 PDF 第 9-10 页)
 // - 武器「阔剑·征服」(自定义物品):
 //   轻击 8 点近战(professions/tank.ts handleAttack);
-//   重击 = weapon_heavy 伪技能(长按右键蓄力,每 0.1 秒 1%,上限 100%,
-//   蓄力值 10% 之前强制继续蓄力):直线矩形(宽 3 格)劈砍,距离 1~10 格、
+//   重击 = weapon_heavy 伪技能(长按右键蓄力,每 0.1 秒 1%,上限 100%;
+//   特殊蓄力:松手立即按当前蓄力值结算,10% 之前松手补到 10% 再结算):
+//   直线矩形(宽 3 格)劈砍,距离 1~10 格、
 //   伤害 10~30 随蓄力值线性,击飞命中者;携带磐石时转化为火元素伤害;
 //   蓄力结束后清空全部磐石。熔火积攒的蓄力值(状态层写入)加到本次
 //   释放,释放后清零(2026-11-18 确认:加算)。
@@ -336,7 +337,7 @@ skillRegistry.register({
 // ── 武器「征服」重击(weapon_heavy 伪技能,绑定在自定义武器上) ────
 
 const HEAVY_MAX_TICKS = 200; // 蓄力 100% = 10 秒(每 0.1 秒 +1%)
-const HEAVY_MIN_TICKS = 20; // 蓄力值 10% 之前强制继续蓄力(1 秒)
+const HEAVY_MIN_TICKS = 20; // 蓄力值 10% 下限(1 秒):不足时补到下限再结算
 const HEAVY_TICK_INTERVAL = 5; // 会话网格:每 0.25 秒 +2.5%(量化)
 const HEAVY_WIDTH = 3; // 直线矩形宽(格)
 const HEAVY_LAUNCH_HORIZONTAL = 0.8;
@@ -381,7 +382,9 @@ skillRegistry.register({
   cooldown: 0, // 无冷却,由蓄力时长自然限频
   castMode: "charge",
   chargeConfig: {
-    minTicks: HEAVY_MIN_TICKS, // 10% 之前松手无效(强制继续蓄力)
+    // 特殊蓄力:松手立即按当前蓄力值劈砍(不走「松手即取消」)
+    cancelOnRelease: false,
+    minTicks: HEAVY_MIN_TICKS, // 10% 下限:不足时补到下限再结算
     maxTicks: HEAVY_MAX_TICKS,
     tickIntervalTicks: HEAVY_TICK_INTERVAL,
     onChargeTick(ctx) {

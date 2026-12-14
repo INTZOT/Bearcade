@@ -2,7 +2,7 @@
 // 战士技能(内容设计 PDF 第 7-8 页)
 // - 武器「长剑·弧光」(自定义物品):
 //   轻击 7 点近战(professions/warrior.ts handleAttack);
-//   重击 = weapon_heavy 伪技能(长按右键蓄力 0.7 秒,蓄满才施放,
+//   重击 = weapon_heavy 伪技能(长按右键蓄力 0.7 秒,蓄满施放、中途松手取消,
 //   见 skills/warrior.ts):半径 3 格半圆 12 点 + 重伤。
 // - 固有Ⅰ 突进: 13s CD / 魔力 0~5 / 突进 3 格 + 半径 5 格劈砍
 //   20 点电伤,吸取总伤害 10% 回血;未命中退还 5 魔力;
@@ -195,9 +195,8 @@ skillRegistry.register({
   slot: "weapon_heavy",
   cooldown: 0, // 无冷却,由蓄力时长自然限频
   castMode: "charge",
-  // 蓄满才施放:提前松手继续蓄(minTicks = maxTicks)
+  // 默认松手终止:蓄力途中松开右键即取消(蓄满自动施放)
   chargeConfig: {
-    minTicks: HEAVY_CHARGE_TICKS,
     maxTicks: HEAVY_CHARGE_TICKS,
     tickIntervalTicks: 5,
   },

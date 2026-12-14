@@ -3,7 +3,7 @@
 // 五阶段生命周期:路由 → 校验 → 预扣 → 执行 → 结算。
 // 四种 castMode 共享同一套校验与结算,只有施法体的调用时机不同:
 // - instant:按下即结算(抓钩/定锚/秘典法术)
-// - charge:长按积累,松手按累积值结算(坦克重击/大招)
+// - charge:长按积累,松手默认取消;坦克重击等特殊蓄力才松手按累积值结算
 // - windup:按下后固定前摇(坦克固有Ⅱ)
 // - channel:长按持续结算,松手停止(控制固有Ⅱ)
 //
@@ -37,6 +37,8 @@ interface ActiveCast {
   ctx: CastContext;
   startedTick: number;
   lastActionTick: number;
+  /** 特殊蓄力(坦克重击):松手时未到 minTicks,补齐下限后立即结算 */
+  releasePending?: boolean;
 }
 
 /** 进行中施法的只读视图(IndicatorSystem 轮询/调试用;调用方不得修改) */
@@ -151,7 +153,7 @@ export class SkillSystem {
     }
   }
 
-  /** 松手(itemReleaseUse):蓄力释放 / 吟唱停止 */
+  /** 松手(itemReleaseUse):蓄力取消/结算 / 吟唱停止 */
   releaseUse(player: Player): void {
     const cast = this.activeCasts.get(player.id);
     if (!cast) return;
@@ -465,6 +467,8 @@ export class SkillSystem {
     for (const [playerId, cast] of [...this.activeCasts]) {
       // 真实经过 tick(指示器移动/蓄力进度以这里为准,chargeTicks 是回调计数)
       cast.ctx.castElapsedTicks = nowTick - cast.startedTick;
+      // 蓄力跟随视角:每拍重采样朝向(指示器与结算都读这一帧的视角)
+      this.refreshCastDirection(cast);
       // 潜行按结算时点判定(蓄力松手/前摇完成时的潜行变体分发依据)
       if (cast.ctx.player.isValid) cast.ctx.isSneaking = cast.ctx.player.isSneaking;
       if (cast.kind === "charge") this.tickCharge(cast, nowTick);
@@ -510,33 +514,63 @@ export class SkillSystem {
     } catch (error) {
       console.warn(`[SND5] 蓄力回调异常 ${cast.def.id}`, error);
     }
+    // 特殊蓄力:松手时未到最小蓄力值 → 补齐到下限立即结算(坦克重击)
+    if (cast.releasePending && cast.ctx.chargeTicks >= (config.minTicks ?? 0)) {
+      this.finishCharge(cast, false);
+      return;
+    }
     // 蓄满自动释放
     if (cast.ctx.chargeTicks >= config.maxTicks) this.finishCharge(cast, true);
   }
 
   /**
-   * 蓄力释放;未蓄满时松手:
-   * - 未到 minTicks:强制继续蓄力(坦克重击 10% 前松手无效);
-   * - 已到 minTicks 且声明 cancelOnRelease:整个蓄力作废(进度清零、
-   *   退还预扣、不进冷却,打断同款处理);
-   * - 其余(如群法重击 min = max):强制继续蓄力,直到蓄满自动施放。
+   * 蓄力结束(松手 / 蓄满自动施放)。松手语义由 cancelOnRelease 决定:
+   * - 默认(true)松手即终止:未蓄满时松开右键 = 取消蓄力(进度清零、
+   *   退还预扣、不进冷却),只发「蓄力中断」提示;
+   * - cancelOnRelease: false = 特殊蓄力(坦克重击「征服」):松手立即
+   *   按当前蓄力值结算;未到 minTicks 时先记下松手,补到下限再施放。
    */
   private finishCharge(cast: ActiveCast, forced: boolean): void {
+    // 松手/蓄满帧再采样一次:结算方向以松手那一刻的视角为准
+    // (release 事件可能落在两次会话 tick 之间,不能沿用上一拍缓存)
+    this.refreshCastDirection(cast);
     const config = cast.def.chargeConfig;
-    const minTicks = config?.minTicks ?? 0;
-    if (!forced && cast.ctx.chargeTicks < minTicks) return; // 强制继续蓄力
-    if (!forced && config?.cancelOnRelease) {
-      // 松手取消:蓄力清零,退还预扣资源,不进冷却
-      this.activeCasts.delete(cast.ctx.casterId);
-      this.refundPrededucted(cast.ctx);
-      const player = cast.ctx.player;
-      if (player.isValid) {
-        this.session.hud.toast(player, "§7蓄力中断");
+    if (!forced) {
+      // 默认松手终止蓄力;蓄满瞬间的松手按已蓄满处理(施放而非取消)
+      if ((config?.cancelOnRelease ?? true) && cast.ctx.chargeTicks < (config?.maxTicks ?? 0)) {
+        this.cancelCharge(cast);
+        return;
       }
-      return;
+      // 特殊蓄力:10% 之前松手不能低于下限结算,记下松手继续蓄到下限
+      if (!(config?.cancelOnRelease ?? true) && cast.ctx.chargeTicks < (config?.minTicks ?? 0)) {
+        cast.releasePending = true;
+        return;
+      }
     }
     this.activeCasts.delete(cast.ctx.casterId);
     this.executeCast(cast.def, cast.ctx);
+  }
+
+  /** 终止蓄力:进度清零、退还预扣、不进冷却(与打断同款清理) */
+  private cancelCharge(cast: ActiveCast): void {
+    this.activeCasts.delete(cast.ctx.casterId);
+    this.refundPrededucted(cast.ctx);
+    const player = cast.ctx.player;
+    if (player.isValid) {
+      this.session.hud.toast(player, "§7蓄力中断");
+    }
+  }
+
+  /**
+   * 重采样视角方向(「蓄力跟随视角」).
+   * CastContext.direction 若只在 buildContext 取一次,蓄力期间转动视角
+   * 不会改变方向 —— 指示器冻结在起手朝向,劈砍/光束也打在旧方向。
+   * 由会话 tick 每拍 + 结算帧各调一次,内容层只读 ctx.direction 即可,
+   * 不需要自己调 getViewDirection(避免 7 把武器各写一遍)。
+   */
+  private refreshCastDirection(cast: ActiveCast): void {
+    if (!cast.ctx.player.isValid) return;
+    cast.ctx.direction = cast.ctx.player.getViewDirection();
   }
 
   private tickChannel(cast: ActiveCast, nowTick: number): void {
