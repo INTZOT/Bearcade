@@ -37,7 +37,10 @@ export interface ResourceTriple {
 export interface TeamProvider {
   readonly teamIds: readonly TeamId[];
   getTeam(playerId: string): TeamId | undefined;
+  /** 队伍展示名(含颜色码,如「§c红队」) */
   teamDisplayName(teamId: TeamId): string;
+  /** 队伍颜色码(如「§c」),用于给玩家名染色(架构 §6.2 名 Tag / 聊天前缀) */
+  teamColor(teamId: TeamId): string;
 }
 
 /**

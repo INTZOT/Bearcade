@@ -181,6 +181,7 @@ export class MatchSession {
     this.bus.emit("match.start", { playerIds: [...this.players.keys()] });
     this.captureVisual.start(); // 占点浮空字 + 粒子环
     this.hud.renderAll();
+    this.hud.startOverhead(); // 头顶浮空字(三资源/冷却/状态,仅其他玩家可见)
   }
 
   /** 会话周期推进;由游戏层单一 interval 驱动(5 tick) */
@@ -289,6 +290,7 @@ export class MatchSession {
     for (const state of this.players.values()) {
       clearHudTitle(state.player);
     }
+    this.hud.clearOverhead();
     // 唯一的结束出口:runtime 状态机 → 结算回大厅 → 整房模板重建
     this.runtime.endGame(this.roomId, reason, winnerName ? `${winnerName} 获胜` : "平局");
   }
@@ -299,6 +301,7 @@ export class MatchSession {
     this.status.clearAll(playerId, false);
     this.attributes.remove(playerId);
     this.skills.detachPlayer(playerId);
+    this.hud.removeOverhead(playerId);
     this.players.delete(playerId);
     this.bus.emit("player.left", { playerId });
   }

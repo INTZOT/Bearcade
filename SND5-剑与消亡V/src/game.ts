@@ -9,6 +9,7 @@ import type { MinigameHooks } from "../../shared/minigame-core/types";
 import type { MinigameRuntime } from "../../shared/minigame-core/runtime";
 import { clearHudTitle } from "../../shared/minigame-core/scoreboardHud";
 import { clearAllPlayerItems } from "../../shared/minigame-core/playerItems";
+import { stripSectionCodes } from "../../shared/minigame-core/text";
 import {
   CapturePointDef,
   MatchSession,
@@ -42,6 +43,17 @@ import { SND5_CAPTURE_POINTS, SND5_SUPPLY_STATION_POINTS, START_POSITIONS } from
 
 const TEAM_IDS: readonly TeamId[] = ["red", "blue"];
 
+/** 队伍展示名与颜色(架构 §6.2:队伍名与颜色前缀随名 Tag / 聊天前缀) */
+const TEAM_STYLES: Record<TeamId, { readonly name: string; readonly color: string }> = {
+  red: { name: "红队", color: "§c" },
+  blue: { name: "蓝队", color: "§9" },
+  neutral: { name: "中立", color: "§7" },
+};
+
+function teamStyleOf(teamId: TeamId): { readonly name: string; readonly color: string } {
+  return TEAM_STYLES[teamId] ?? TEAM_STYLES.neutral;
+}
+
 class DefaultTeamProvider implements TeamProvider {
   private readonly assignment = new Map<string, TeamId>();
 
@@ -64,7 +76,12 @@ class DefaultTeamProvider implements TeamProvider {
   }
 
   teamDisplayName(teamId: TeamId): string {
-    return teamId === "red" ? "§c红队" : teamId === "blue" ? "§9蓝队" : "§7中立";
+    const style = teamStyleOf(teamId);
+    return `${style.color}${style.name}`;
+  }
+
+  teamColor(teamId: TeamId): string {
+    return teamStyleOf(teamId).color;
   }
 }
 
@@ -78,7 +95,28 @@ function resolveProfession(playerId: string): ProfessionDefinition {
   return professionRegistry.require("snd5:warrior");
 }
 
-/** 开局发放职业套装:清背包 → 武器/技能物品 → 秘典物品 → 命名牌前缀。
+/**
+ * 玩家名展示:队伍名显示在玩家名称前,玩家名染队伍色(名 Tag / 聊天名)。
+ * 例:红队战士 → 名 Tag「§6[战士]§r §c[红队]§r §c玩家名§r」。
+ */
+function playerNameStyle(
+  session: MatchSession,
+  playerId: string,
+): { readonly prefix: string; readonly color: string } {
+  const teamId = session.teams.getTeam(playerId);
+  const color = teamId ? session.teams.teamColor(teamId) : "§7";
+  const name = teamId ? stripSectionCodes(session.teams.teamDisplayName(teamId)) : "中立";
+  return { prefix: `${color}[${name}]§r`, color };
+}
+
+/** 还原玩家名展示(Core 回大厅另有最终兜底,这里提前还原避免残留) */
+function clearPlayerNameStyle(player: Player): void {
+  player.nameTag = player.name;
+  player.chatNamePrefix = undefined;
+  player.chatNameSuffix = undefined;
+}
+
+/** 开局发放职业套装:清背包 → 武器/技能物品 → 秘典物品 → 队伍名/职业名 Tag。
  * 占位职业用原版物品 + 默认命名;自定义物品职业(群法)的技能物品
  * 名称由 profession.buildSkillItem 构建(随会话内状态变化,如群法定律)。
  */
@@ -120,7 +158,11 @@ function grantProfessionKit(session: MatchSession, player: Player, prof: Profess
       if (!meta) continue;
       container.setItem(slot === "codex_1" ? 5 : 6, makeCodexItemStack(meta, false));
     }
-    player.nameTag = `§6[${prof.displayName}]§r ${player.name}`;
+    // 队伍名显示在玩家名称前,玩家名用队伍颜色(架构 §6.2)
+    const nameStyle = playerNameStyle(session, player.id);
+    player.nameTag = `§6[${prof.displayName}]§r ${nameStyle.prefix} ${nameStyle.color}${stripSectionCodes(player.name)}§r`;
+    player.chatNamePrefix = `${nameStyle.prefix} ${nameStyle.color}`;
+    player.chatNameSuffix = "§r";
     player.onScreenDisplay.setActionBar(`§a你已化身 ${prof.displayName}!`);
   } catch (error) {
     console.warn("[SND5] 职业套装发放失败", error);
@@ -335,11 +377,13 @@ export function makeSnd5Hooks(getRuntime: () => MinigameRuntime): MinigameHooks 
 
     // todo 房间重置前回调与tickSnd5Sessions存在竞争条件
     onBeforeReset(roomId) {
-      // 引擎层会重建场地;会话与 HUD 在此全量回收
+      // 引擎层会重建场地;会话、HUD 与名 Tag/聊天染色在此全量回收
       const session = sessions.get(roomId);
       if (!session) return;
       for (const state of session.players.values()) {
-        if (state.player.isValid) clearHudTitle(state.player);
+        if (!state.player.isValid) continue;
+        clearHudTitle(state.player);
+        clearPlayerNameStyle(state.player);
       }
       session.dispose();
       sessions.delete(roomId);
