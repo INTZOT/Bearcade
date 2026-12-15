@@ -1,14 +1,13 @@
 // ============================================================
-// 杀年猪 · 模板地图生成指令
-// /bearcade:newyearpig_buildmap —— 在模板维度生成 32×32 草方块地皮。
-// 仅管理员(op tag)且必须在模板维度执行;不要在游玩过程中调用。
+// 杀年猪 · 地图信息指令
+// /bearcade:newyearpig_buildmap —— 输出当前地图/游戏区范围。
+// 地图为导入的 nianzhu.mcstructure(整体 52×52,橡木栅栏内 40×40 游戏区),
+// 不再由指令生成方块;保留指令便于管理员核对坐标。
 // ============================================================
 import {
-  BlockVolume,
   CommandPermissionLevel,
   CustomCommandStatus,
   system,
-  world,
   type Player,
 } from "@minecraft/server";
 import type { MinigameRuntime } from "../../shared/minigame-core/runtime";
@@ -24,7 +23,7 @@ export function registerNewYearPigBuildCommand(
       event.customCommandRegistry.registerCommand(
         {
           name: BUILD_MAP_COMMAND,
-          description: "在模板维度生成杀年猪草方块地皮(管理员)",
+          description: "查看杀年猪地图与游戏区范围(管理员)",
           permissionLevel: CommandPermissionLevel.Any,
           cheatsRequired: false,
         },
@@ -53,29 +52,21 @@ export function registerNewYearPigBuildCommand(
           system.run(() => {
             try {
               const cfg = getNewYearPigConfig();
-              const from = {
-                x: cfg.mapOrigin.x,
-                y: cfg.mapOrigin.y,
-                z: cfg.mapOrigin.z,
-              };
+              const from = cfg.mapOrigin;
               const to = {
-                x: cfg.mapOrigin.x + cfg.mapSize - 1,
-                y: cfg.mapOrigin.y,
-                z: cfg.mapOrigin.z + cfg.mapSize - 1,
+                x: from.x + cfg.mapSize - 1,
+                y: from.y,
+                z: from.z + cfg.mapSize - 1,
               };
-              player.dimension.fillBlocks(
-                new BlockVolume(from, to),
-                "minecraft:grass_block",
-              );
               player.sendMessage(
-                `§a已生成 ${cfg.mapSize}×${cfg.mapSize} 草方块地皮(原点 ${from.x},${from.y},${from.z})`,
+                `§a杀年猪地图为导入结构(整体 52×52);游戏区 ${cfg.mapSize}×${cfg.mapSize}:x ${from.x}~${to.x}, y ${from.y}, z ${from.z}~${to.z}`,
               );
               console.warn(
-                `[Bearcade newyearpig] 已生成地图:${cfg.mapSize}×${cfg.mapSize} @ (${from.x},${from.y},${from.z})`,
+                `[Bearcade newyearpig] 地图信息:游戏区 ${cfg.mapSize}×${cfg.mapSize} @ (${from.x},${from.y},${from.z})`,
               );
             } catch (error) {
-              player.sendMessage("§c地图生成失败,详情见内容日志");
-              console.warn("[Bearcade newyearpig] 地图生成失败", error);
+              player.sendMessage("§c读取地图信息失败,详情见内容日志");
+              console.warn("[Bearcade newyearpig] 读取地图信息失败", error);
             }
           });
           return { status: CustomCommandStatus.Success };
@@ -87,26 +78,7 @@ export function registerNewYearPigBuildCommand(
   });
 }
 
-/** 供其他模块直接调用(如初始化时兜底) */
+/** 地图为预置结构,无需运行时生成;保留接口以兼容旧调用。 */
 export function generateNewYearPigMap(): boolean {
-  try {
-    const runtimeDimId = `bearcade:newyearpig_template`;
-    const dimension = world.getDimension(runtimeDimId);
-    const cfg = getNewYearPigConfig();
-    const from = {
-      x: cfg.mapOrigin.x,
-      y: cfg.mapOrigin.y,
-      z: cfg.mapOrigin.z,
-    };
-    const to = {
-      x: cfg.mapOrigin.x + cfg.mapSize - 1,
-      y: cfg.mapOrigin.y,
-      z: cfg.mapOrigin.z + cfg.mapSize - 1,
-    };
-    dimension.fillBlocks(new BlockVolume(from, to), "minecraft:grass_block");
-    return true;
-  } catch (error) {
-    console.warn("[Bearcade newyearpig] 直接生成地图失败", error);
-    return false;
-  }
+  return true;
 }
