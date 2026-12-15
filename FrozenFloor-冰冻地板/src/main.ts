@@ -54,6 +54,8 @@ runtime = new MinigameRuntime(
     roomCopyOrigin: ROOM_COPY_ORIGIN,
     tickingFrom: TICKING_FROM,
     tickingTo: TICKING_TO,
+    // 房间场地已预铺,加载时不做模板捕获/重置
+    resetRoomsOnLoad: false,
     structureId: STRUCTURE_ID,
     templateSpawn: TEMPLATE_SPAWN,
     lobbyDimensionId: LOBBY_DIMENSION_ID,
@@ -119,3 +121,4 @@ world.afterEvents.worldLoad.subscribe(() => {
   runtime.initEvents();
   initFrozenFloor(getRuntime);
 });
+
