@@ -848,8 +848,8 @@
       "id": "atlantis_hud",
       "type": "resource",
       "dir": "Atlantis-逃离亚特兰蒂斯/resource-pack",
-      "name": "Bearcade 逃离亚特兰蒂斯 HUD",
-      "description": "Bearcade 逃离亚特兰蒂斯 HUD:与对应行为包一对一分布的 JSON UI 记分板资源包",
+      "name": "Bearcade 逃离亚特兰蒂斯 RP",
+      "description": "Bearcade 逃离亚特兰蒂斯资源包:六色小人/船/鲨鱼鳍等实体模型与贴图",
       "headerUuid": "16a99e8f-8661-4b1d-95b9-bb359181f006",
       "moduleUuid": "c0a0dd5e-9925-402f-800e-78a6acbaec42",
       "minEngineVersion": [
@@ -896,8 +896,8 @@
       "id": "numclash_hud",
       "type": "resource",
       "dir": "NumberClash-数战数决/resource-pack",
-      "name": "Bearcade 数战数决 HUD",
-      "description": "Bearcade 数战数决 HUD:JSON UI 记分板 + 道具图标与物品贴图",
+      "name": "Bearcade 数战数决 RP",
+      "description": "Bearcade 数战数决资源包:道具图标与粒子贴图",
       "headerUuid": "0a001602-7173-4493-869e-b83cab87bd17",
       "moduleUuid": "80190a3e-3b7e-4193-b934-86c04134ab8a",
       "minEngineVersion": [
@@ -950,7 +950,7 @@
         4
       ],
       "name": "Bearcade 生化追击资源包",
-      "description": "Bearcade 生化追击 HUD 与灯塔镇枪械模型/动画/粒子/音效资源包",
+      "description": "Bearcade 生化追击资源包:灯塔镇枪械模型/动画/粒子/音效",
       "headerUuid": "e2fcce5e-ebdd-4d23-8829-9e21d60e63eb",
       "moduleUuid": "e08da76f-83ca-40e7-b6bb-5643a8c11906",
       "minEngineVersion": [

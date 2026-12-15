@@ -134,8 +134,7 @@ NumberClash-数战数决/
 │   ├── textures/item_texture.json  # 图标 atlas
 │   ├── textures/items/*.png        # 14 张 32×32 像素图标
 │   ├── textures/particle/numclash_spark.png  # 公用火花贴图(白色径向渐变)
-│   ├── particles/numclash_*.json   # 7 个粒子定义(加/减/乘/除/取反/对调/爆炸)
-│   └── ui/hud_screen.json          # 每玩家 JSON UI 记分板(完整原版副本,仅改 hud_title_text)
+│   └── particles/numclash_*.json   # 7 个粒子定义(加/减/乘/除/取反/对调/爆炸)
 ├── tools/                          # 图标/粒子/物品 JSON 生成与校验脚本(不随包分发)
 └── src/
     ├── config.ts                   # 静态配置 + 运行时配置默认值(场地/节奏/目标分/道具)

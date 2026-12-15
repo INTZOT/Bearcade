@@ -10,7 +10,7 @@
 | 游戏 ID | `atlantis`(维度 `bearcade:atlantis_1~2`、`bearcade:atlantis_template`) |
 | 房间 / 人数 | 2 房;每房 2~6 人;最少 2 人开局 |
 | 派对模式 | 不支持 |
-| 记分板 HUD | 已接入(配对 `atlantis_hud` 资源包,标题通道右侧竖排) |
+| 记分板 HUD | 已接入(公共 `hud` 包,标题通道右侧竖排;本包仅提供实体模型/贴图) |
 | 建图命令 | `/bearcade:atlantis_buildmap` |
 | 模型预览命令 | `/bearcade:atlantis_models`(开发用) |
 | 中途退出 | 对局不结束,随机代理接管;`/bearcade:atlantis_rejoin` 回归(见 §7.1) |
@@ -265,8 +265,7 @@ Atlantis-逃离亚特兰蒂斯/
 │   ├── models/entity/              # 10 个 Bedrock 几何体
 │   ├── textures/entity/atlantis/   # 实体贴图(调色板)
 │   ├── textures/items/             # 物品图标
-│   ├── textures/item_texture.json  # 物品图标 atlas
-│   └── ui/hud_screen.json          # 记分板 HUD
+│   └── textures/item_texture.json  # 物品图标 atlas
 ├── tools/
 │   ├── gen_board_layout.py         # 棋盘布局数据生成(输出 src/data/board-layout.json)
 │   ├── board_preview.py            # 棋盘俯视预览图
