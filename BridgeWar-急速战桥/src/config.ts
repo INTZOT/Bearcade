@@ -24,12 +24,14 @@ export const BRIDGE_WOOLS = [
 export const SPAWN_PROTECT_RADIUS = 1; // 出生点周边禁止放置的半径
 
 // ===== 场地坐标(待模板场地建好后填写) =====
-export const TEMPLATE_FROM = { x: -16, y: -64, z: -8 };
-export const TEMPLATE_TO = { x: 16, y: 319, z: 8 };
-export const ROOM_COPY_ORIGIN = { x: -16, y: -64, z: -8 };
-export const PREP_SPAWN = { x: 0, y: 0, z: 0 };
-export const TICKING_FROM = { x: -16, y: -1, z: -8 };
-export const TICKING_TO = { x: 16, y: 65, z: 8 };
+export const TEMPLATE_FROM = { x: -88, y: 45, z: -37 };
+export const TEMPLATE_TO = { x: 71, y: 97, z: 42 };
+export const ROOM_COPY_ORIGIN = { x: -88, y: 45, z: -37 };
+// Core 带队入房时会把 y 再 +0.5;桥面顶层方块 y=64(表面 65),
+// 因此这里写 64.5,传送后脚底正好落在 65,不会悬空/下坠
+export const PREP_SPAWN = { x: 0, y: 64.5, z: 0 };
+export const TICKING_FROM = { x: -88, y: 45, z: -37 };
+export const TICKING_TO = { x: 71, y: 97, z: 42 };
 export const STRUCTURE_ID = "bearcade:bridgewar_room";
 export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
 
@@ -37,12 +39,12 @@ export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
 // 注意:出生点必须在己方核心区之外,否则"进入己方核心区→传送回出生点"的逻辑
 // 会每 0.5 秒对出生点上的玩家反复触发(原地传送 + 刷屏)。
 // 红核心区 x∈[-16,-13]、蓝核心区 x∈[13,16],出生点取核心区内侧 1 格(x=∓12)。
-export const RED_SPAWN = { x: -12, y: 64, z: 0 };
-export const BLUE_SPAWN = { x: 12, y: 64, z: 0 };
-export const RED_CORE_FROM = { x: -16, y: 63, z: -4 };
-export const RED_CORE_TO = { x: -13, y: 66, z: 4 };
-export const BLUE_CORE_FROM = { x: 13, y: 63, z: -4 };
-export const BLUE_CORE_TO = { x: 16, y: 66, z: 4 };
+export const RED_SPAWN = { x: -26, y: 65, z: 0 };
+export const BLUE_SPAWN = { x: 27, y: 65, z: 0 };
+export const RED_CORE_FROM = { x: -35, y: 63, z: -2 };
+export const RED_CORE_TO = { x: -31, y: 67, z: 2 };
+export const BLUE_CORE_FROM = { x: 31, y: 63, z: -2 };
+export const BLUE_CORE_TO = { x: 35, y: 67, z: 2 };
 
 // 装备仓库实体所在维度(loadout.ts 使用);其余维度 ID 由共享运行时统一计算
 export const TEMPLATE_DIMENSION_ID = "bearcade:bridgewar_template";
@@ -67,3 +69,4 @@ export const BRIDGE_CONFIG_DEFAULTS: BridgeConfig = {
   blueCore: { from: BLUE_CORE_FROM, to: BLUE_CORE_TO },
   winScore: WIN_SCORE,
 };
+

@@ -440,7 +440,9 @@ export function initBridgeWar(getRuntime: () => MinigameRuntime): void {
         for (const player of players) {
           const team = teamOf(session, player.id);
           if (!team) continue;
-          if (player.location.y < -20) {
+          // 虚空判定跟随地图最低层(模板下沿 -10),不再写死 -20
+          const voidY = getBridgeConfig().mapBoundary.from.y - 10;
+          if (player.location.y < voidY) {
             player.kill();
             player.sendMessage("§c你掉入虚空,已被击杀");
             continue;
