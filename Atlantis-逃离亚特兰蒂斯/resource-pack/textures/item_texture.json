@@ -1,0 +1,42 @@
+{
+  "resource_pack_name": "bearcade_atlantis",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "bearcade_atlantis_tile_dolphin": {
+      "textures": "textures/items/tile_dolphin"
+    },
+    "bearcade_atlantis_tile_wind": {
+      "textures": "textures/items/tile_wind"
+    },
+    "bearcade_atlantis_tile_move_dragon": {
+      "textures": "textures/items/tile_move_dragon"
+    },
+    "bearcade_atlantis_tile_move_shark": {
+      "textures": "textures/items/tile_move_shark"
+    },
+    "bearcade_atlantis_tile_move_whale": {
+      "textures": "textures/items/tile_move_whale"
+    },
+    "bearcade_atlantis_tile_guard_shark": {
+      "textures": "textures/items/tile_guard_shark"
+    },
+    "bearcade_atlantis_tile_guard_whale": {
+      "textures": "textures/items/tile_guard_whale"
+    },
+    "bearcade_atlantis_logbook": {
+      "textures": "textures/items/logbook"
+    },
+    "bearcade_atlantis_action": {
+      "textures": "textures/items/action"
+    },
+    "bearcade_atlantis_boat_item": {
+      "textures": "textures/items/boat_item"
+    },
+    "bearcade_atlantis_step": {
+      "textures": "textures/items/step"
+    },
+    "bearcade_atlantis_token": {
+      "textures": "textures/items/token"
+    }
+  }
+}

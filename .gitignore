@@ -19,3 +19,8 @@ Reference-参考/
 # 远程部署流水线(本地/内网运维工具,不入库)
 scripts/deploy-server.mjs
 scripts/server/
+
+# 本地临时产物(导入本地游戏时补充)
+**/tools/.tmp/
+__pycache__/
+*.pyc

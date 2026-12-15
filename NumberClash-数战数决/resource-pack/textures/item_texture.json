@@ -1,0 +1,66 @@
+{
+  "resource_pack_name": "bearcade_numclash",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "bearcade_numclash_plus1": {
+      "textures": "textures/items/plus1"
+    },
+    "bearcade_numclash_plus2": {
+      "textures": "textures/items/plus2"
+    },
+    "bearcade_numclash_plus3": {
+      "textures": "textures/items/plus3"
+    },
+    "bearcade_numclash_plus5": {
+      "textures": "textures/items/plus5"
+    },
+    "bearcade_numclash_minus1": {
+      "textures": "textures/items/minus1"
+    },
+    "bearcade_numclash_minus2": {
+      "textures": "textures/items/minus2"
+    },
+    "bearcade_numclash_minus3": {
+      "textures": "textures/items/minus3"
+    },
+    "bearcade_numclash_minus5": {
+      "textures": "textures/items/minus5"
+    },
+    "bearcade_numclash_mul2": {
+      "textures": "textures/items/mul2"
+    },
+    "bearcade_numclash_mul3": {
+      "textures": "textures/items/mul3"
+    },
+    "bearcade_numclash_mul5": {
+      "textures": "textures/items/mul5"
+    },
+    "bearcade_numclash_div2": {
+      "textures": "textures/items/div2"
+    },
+    "bearcade_numclash_div3": {
+      "textures": "textures/items/div3"
+    },
+    "bearcade_numclash_div5": {
+      "textures": "textures/items/div5"
+    },
+    "bearcade_numclash_reflect10": {
+      "textures": "textures/items/reflect10"
+    },
+    "bearcade_numclash_reflect20": {
+      "textures": "textures/items/reflect20"
+    },
+    "bearcade_numclash_reflect50": {
+      "textures": "textures/items/reflect50"
+    },
+    "bearcade_numclash_reflect100": {
+      "textures": "textures/items/reflect100"
+    },
+    "bearcade_numclash_swap": {
+      "textures": "textures/items/swap"
+    },
+    "bearcade_numclash_mode": {
+      "textures": "textures/items/mode"
+    }
+  }
+}

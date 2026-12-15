@@ -1,0 +1,229 @@
+== JSON parse ==
+total json files: 87
+strict-json failures: 1
+  NON-STRICT: ui/hud_screen.json :: Expecting property name enclosed in double quotes: line 4 column 3 (char 27)
+  (files listed above are UI/JSONC files, engine-valid)
+
+== geometries ==
+  geometry.pursue_att_cxs          file=models/entity/attachable/cxs.geo.json         bones=  7 locators=5
+  geometry.pursue_att_hk416        file=models/entity/attachable/hk416.geo.json       bones= 14 locators=2
+  geometry.pursue_att_m249         file=models/entity/attachable/m249.geo.json        bones=  7 locators=4
+  geometry.pursue_att_m590         file=models/entity/attachable/m590.geo.json        bones= 13 locators=2
+  geometry.pursue_att_mp5          file=models/entity/attachable/mp5.geo.json         bones=  8 locators=2
+  geometry.b                       file=models/entity/b/b.json                        bones=  6 locators=0
+  geometry.b_hk416                 file=models/entity/b/b_hk416.json                  bones= 16 locators=6
+  geometry.b_hk416_m590            file=models/entity/b/b_hk416_m590.json             bones= 21 locators=8
+  geometry.b_hk416_mp5             file=models/entity/b/b_hk416_mp5.json              bones= 23 locators=8
+  geometry.b_m590                  file=models/entity/b/b_m590.json                   bones=  4 locators=0
+  geometry.b_m590_mp5              file=models/entity/b/b_m590_mp5.json               bones= 15 locators=4
+  geometry.b_mp5                   file=models/entity/b/b_mp5.json                    bones= 10 locators=2
+  geometry.cxs                     file=models/entity/cxs.geo.json                    bones= 24 locators=5
+  geometry.d                       file=models/entity/d.geo.json                      bones=  2 locators=0
+  geometry.fakearm                 file=models/entity/fakearm.geo.json                bones= 16 locators=0
+  geometry.cxs                     file=models/entity/guns/cxs.geo.json               bones= 24 locators=5
+  geometry.guns                    file=models/entity/guns/guns.json                  bones= 62 locators=13
+  geometry.hk416                   file=models/entity/guns/hk416.geo.json             bones= 44 locators=2
+  geometry.m249                    file=models/entity/guns/m249.geo.json              bones= 27 locators=4
+  geometry.m590                    file=models/entity/guns/m590.geo.json              bones= 57 locators=2
+  geometry.mp5                     file=models/entity/guns/mp5.geo.json               bones= 20 locators=2
+  geometry.loading                 file=models/entity/loading.geo.json                bones= 13 locators=0
+  geometry.p                       file=models/entity/p.geo.json                      bones= 24 locators=0
+  geometry.sight                   file=models/entity/sight.geo.json                  bones=  2 locators=0
+
+== duplicate locator deep scan (any json with locators) ==
+  none
+
+== animations ==
+  animation.cxs                              file=animations/cxs.animation.json                 bones=['SIGHT', 'ammo_left', 'citoricxs', 'leftArm', 'leftArmFake', 'rightArm', 'rightArmFake']
+  animation.cxs_hold                         file=animations/cxs.animation.json                 bones=['SIGHT', 'ammo_left', 'citoricxs', 'leftArm', 'leftArmFake', 'rightArm', 'rightArmFake']
+  animation.cxs_reload1                      file=animations/cxs.animation.json                 bones=['A', 'SIGHT', 'ammo_left', 'citoricxs', 'cxs_ammo1', 'cxs_ammo2', 'cxs_trip1', 'cxs_trip2']
+  animation.cxs_reload2                      file=animations/cxs.animation.json                 bones=['A', 'SIGHT', 'ammo_left', 'citoricxs', 'cxs_ammo2', 'cxs_trip1', 'fov', 'leftArm']
+  animation.cxs_aiming                       file=animations/cxs.animation.json                 bones=['SIGHT', 'ammo_left', 'citoricxs', 'leftArm', 'leftArmFake', 'rightArm', 'rightArmFake', 'sss']
+  animation.cxs_aim                          file=animations/cxs.animation.json                 bones=['SIGHT', 'ammo_left', 'citoricxs', 'leftArm', 'leftArmFake', 'rightArm', 'rightArmFake', 'sss']
+  animation.cxs_aimhold                      file=animations/cxs.animation.json                 bones=['SIGHT', 'ammo_left', 'citoricxs', 'leftArm', 'leftArmFake', 'rightArm', 'rightArmFake', 'sss']
+  animation.cxs_aimshoot                     file=animations/cxs.animation.json                 bones=['SIGHT', 'ammo_left', 'citoricxs', 'leftArm', 'leftArmFake', 'rightArm', 'rightArmFake', 'sss']
+  animation.cxs_aimdone                      file=animations/cxs.animation.json                 bones=['SIGHT', 'ammo_left', 'citoricxs', 'leftArm', 'leftArmFake', 'rightArm', 'rightArmFake', 'sss']
+  animation.cxs_shoot                        file=animations/cxs.animation.json                 bones=['SIGHT', 'ammo_left', 'citoricxs', 'leftArm', 'leftArmFake', 'rightArm', 'rightArmFake']
+  animation.cxs_back                         file=animations/cxs.animation.json                 bones=['SIGHT', 'ammo_left', 'citoricxs', 'leftArm', 'leftArmFake', 'rightArm', 'rightArmFake']
+  animation.hk416                            file=animations/hk416.animation.json               bones=['SIGHT', 'hk2', 'hk416', 'hk416_glow', 'hk416_handle', 'hk416_handle2', 'hk416_magleft', 'leftArm']
+  animation.hk416_hold                       file=animations/hk416.animation.json               bones=['SIGHT', 'hk2', 'hk416', 'hk416_glow', 'hk416_handle', 'hk416_magleft', 'leftArm', 'leftArmFake']
+  animation.hk416_shoot                      file=animations/hk416.animation.json               bones=['SIGHT', 'hk2', 'hk416', 'hk416_glow', 'hk416_handle', 'hk416_magleft', 'leftArm', 'leftArmFake']
+  animation.hk416_reload1                    file=animations/hk416.animation.json               bones=['SIGHT', 'fov', 'hk416', 'hk416_ammo', 'hk416_glow', 'hk416_handle', 'hk416_mag', 'hk416_mag2']
+  animation.hk416_reload2                    file=animations/hk416.animation.json               bones=['SIGHT', 'fov', 'hk2', 'hk416', 'hk416_glow', 'hk416_handle', 'hk416_mag', 'hk416_magleft']
+  animation.hk416_aim                        file=animations/hk416.animation.json               bones=['SIGHT', 'hk2', 'hk416', 'hk416_glow', 'hk416_handle', 'hk416_magleft', 'leftArm', 'leftArmFake']
+  animation.hk416_aiming                     file=animations/hk416.animation.json               bones=['SIGHT', 'hk2', 'hk416', 'hk416_handle', 'hk416_magleft', 'leftArm', 'leftArmFake', 'rightArm']
+  animation.hk416_emp2                       file=animations/hk416.animation.json               bones=['SIGHT', 'hk2', 'hk416', 'hk416_ammo', 'hk416_handle', 'hk416_magleft', 'leftArm', 'leftArmFake']
+  animation.hk416_emp                        file=animations/hk416.animation.json               bones=['SIGHT', 'hk2', 'hk416', 'hk416_ammo', 'hk416_glow', 'hk416_handle', 'hk416_magleft', 'leftArm']
+  animation.hk416_aimshoot                   file=animations/hk416.animation.json               bones=['SIGHT', 'fov', 'hk2', 'hk416', 'hk416_handle', 'hk416_magleft', 'leftArm', 'leftArmFake']
+  animation.hk416_back                       file=animations/hk416.animation.json               bones=['SIGHT', 'hk2', 'hk416', 'hk416_glow', 'hk416_handle', 'hk416_magleft', 'leftArm', 'leftArmFake']
+  animation.hk416_aimdone                    file=animations/hk416.animation.json               bones=['SIGHT', 'hk2', 'hk416', 'hk416_glow', 'hk416_handle', 'hk416_magleft', 'leftArm', 'leftArmFake']
+  animation.loading0                         file=animations/loading.animation.json             bones=['loading1', 'loading2']
+  animation.loading1                         file=animations/loading.animation.json             bones=['dot1', 'dot2', 'dot3', 'loading1', 'loading2', 'strip', 'strip2']
+  animation.loading2                         file=animations/loading.animation.json             bones=['a', 'b', 'dot1', 'dot2', 'dot3', 'loading1', 'loading2', 'strip']
+  animation.m249                             file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'rightArm', 'rightArmFake']
+  animation.m249_hold                        file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'rightArm', 'rightArmFake']
+  animation.m249_emp                         file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'm249_ammo', 'm249_mag', 'rightArm']
+  animation.m249_shoot                       file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'rightArm', 'rightArmFake']
+  animation.m249_reload1                     file=animations/m249.animation.json                bones=['SIGHT', 'fov', 'leftArm', 'leftArmFake', 'm249', 'm249_ammo', 'm249_handle2', 'm249_mag']
+  animation.m249_reload2                     file=animations/m249.animation.json                bones=['SIGHT', 'fov', 'leftArm', 'leftArmFake', 'm249', 'm249_ammo', 'm249_mag', 'm249_mag2']
+  animation.m249_emp2                        file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'm249_ammo', 'm249_mag', 'rightArm']
+  animation.m249_aimshoot                    file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'rightArm', 'rightArmFake', 'sss']
+  animation.m249_aiming                      file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'rightArm', 'rightArmFake', 'sss']
+  animation.m249_aim                         file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'rightArm', 'rightArmFake', 'sss']
+  animation.m249_back                        file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'rightArm', 'rightArmFake']
+  animation.m249_aim2                        file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'm249_ammo', 'm249_mag', 'rightArm']
+  animation.m249_aimdone                     file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'rightArm', 'rightArmFake', 'sss']
+  animation.m249_aimdone2                    file=animations/m249.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm249', 'm249_2', 'm249_ammo', 'm249_mag', 'rightArm']
+  animation.m590_reload1                     file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo4', 'm590_mag']
+  animation.m590_reload2                     file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo4', 'm590_cover']
+  animation.m590_reload3                     file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo4', 'm590_handle']
+  animation.m590_rrr                         file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo4', 'm590_handle']
+  animation.m590                             file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo4', 'm590_mag']
+  animation.m590_hold                        file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo4', 'm590_mag']
+  animation.m590_emp                         file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo', 'm590_ammo4']
+  animation.m590_shoot                       file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo', 'm590_ammo4']
+  animation.m590_aim                         file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo4', 'm590_mag']
+  animation.m590_aim2                        file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo', 'm590_ammo4']
+  animation.m590_aiming                      file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo4', 'm590_mag']
+  animation.m590_emp2                        file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo', 'm590_ammo4']
+  animation.m590_aimshoot                    file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo', 'm590_ammo4']
+  animation.m590_aimdone                     file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo4', 'm590_mag']
+  animation.m590_aimdone2                    file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo', 'm590_ammo4']
+  animation.m590_back                        file=animations/m590.animation.json                bones=['SIGHT', 'leftArm', 'leftArmFake', 'm2', 'm3', 'm590', 'm590_ammo4', 'm590_mag']
+  animation.m590_fast                        file=animations/m590.animation.json                bones=['SIGHT', 'all', 'ammo1', 'ammo2', 'ammo3', 'ammo4', 'ammo5', 'ammo6']
+  animation.mp5                              file=animations/mp5.animation.json                 bones=['SIGHT', 'leftArm', 'leftArmFake', 'mp5', 'mp5_glow', 'mp5_handle', 'mp5_mag2', 'rightArm']
+  animation.mp5_hold                         file=animations/mp5.animation.json                 bones=['SIGHT', 'leftArm', 'leftArmFake', 'mp5', 'mp5_glow', 'mp5_handle', 'mp5_mag2', 'rightArm']
+  animation.mp5_shoot                        file=animations/mp5.animation.json                 bones=['SIGHT', 'leftArm', 'leftArmFake', 'mp5', 'mp5_glow', 'mp5_handle', 'mp5_mag2', 'rightArm']
+  animation.mp5_reload1                      file=animations/mp5.animation.json                 bones=['SIGHT', 'leftArm', 'leftArmFake', 'mp5', 'mp5_bolt', 'mp5_glow', 'mp5_mag', 'mp5_mag2']
+  animation.mp5_reload2                      file=animations/mp5.animation.json                 bones=['SIGHT', 'leftArm', 'leftArmFake', 'mp5', 'mp5_glow', 'mp5_mag', 'mp5_mag2', 'rightArm']
+  animation.mp5_aim                          file=animations/mp5.animation.json                 bones=['SIGHT', 'leftArm', 'leftArmFake', 'mp5', 'mp5_glow', 'mp5_handle', 'mp5_mag2', 'rightArm']
+  animation.mp5_aiming                       file=animations/mp5.animation.json                 bones=['SIGHT', 'leftArm', 'leftArmFake', 'mp5', 'mp5_handle', 'mp5_mag2', 'rightArm', 'rightArmFake']
+  animation.mp5_aimdone                      file=animations/mp5.animation.json                 bones=['SIGHT', 'leftArm', 'leftArmFake', 'mp5', 'mp5_glow', 'mp5_handle', 'mp5_mag2', 'rightArm']
+  animation.mp5_aimshoot                     file=animations/mp5.animation.json                 bones=['SIGHT', 'leftArm', 'leftArmFake', 'mp5', 'mp5_handle', 'mp5_mag2', 'rightArm', 'rightArmFake']
+  animation.mp5_back                         file=animations/mp5.animation.json                 bones=['SIGHT', 'leftArm', 'leftArmFake', 'mp5', 'mp5_glow', 'mp5_handle', 'mp5_mag2', 'rightArm']
+  animation.p_open                           file=animations/p.animation.json                   bones=['fov', 'leftArm', 'leftArmFake', 'p', 'p0', 'p1', 'p2', 'p3']
+  animation.p_transition                     file=animations/p.animation.json                   bones=['fov', 'leftArm', 'leftArmFake', 'p', 'p0', 'p1', 'p2', 'p3']
+  animation.p_close                          file=animations/p.animation.json                   bones=['fov', 'leftArm', 'leftArmFake', 'p', 'p0', 'p1', 'p2', 'p3']
+  animation.p0                               file=animations/p.animation.json                   bones=['fov', 'leftArm', 'leftArmFake', 'p', 'p0', 'p1', 'p2', 'p3']
+  animation.p1                               file=animations/p.animation.json                   bones=['fov', 'leftArm', 'leftArmFake', 'p', 'p0', 'p1', 'p2', 'p3']
+  animation.p2                               file=animations/p.animation.json                   bones=['fov', 'leftArm', 'leftArmFake', 'p', 'p0', 'p1', 'p2', 'p3']
+  animation.p3                               file=animations/p.animation.json                   bones=['fov', 'leftArm', 'leftArmFake', 'p', 'p0', 'p1', 'p2', 'p3']
+  animation.p4                               file=animations/p.animation.json                   bones=['fov', 'leftArm', 'leftArmFake', 'p', 'p0', 'p1', 'p2', 'p3']
+  animation.p5                               file=animations/p.animation.json                   bones=['fov', 'leftArm', 'leftArmFake', 'p', 'p0', 'p1', 'p2', 'p3']
+  total animations: 76
+
+== animation controllers ==
+  controller.animation.cxs                   file=animation_controllers/cxs.animation_controllers.json
+  controller.animation.hk416                 file=animation_controllers/hk416.animation_controllers.json
+  controller.animation.m249                  file=animation_controllers/m249.animation_controllers.json
+  controller.animation.m590                  file=animation_controllers/m590.animation_controllers.json
+  controller.animation.mp5                   file=animation_controllers/mp5.animation_controllers.json
+
+== variables referenced by animation controllers ==
+  controller.animation.cxs: ['variable.attack_time']
+  controller.animation.hk416: ['variable.attack_time']
+  controller.animation.m249: ['variable.attack_time']
+  controller.animation.m590: ['variable.attack_time']
+  controller.animation.mp5: ['variable.attack_time']
+
+== query.is_item_name_any argument counts ==
+  arg-count histogram: {2: 203, 3: 2}
+  3+ ARG: animation_controllers/m590.animation_controllers.json: query.is_item_name_any('slot.hotbar',8,'bearcade:pursue_fast')
+  3+ ARG: animation_controllers/m590.animation_controllers.json: query.is_item_name_any('slot.hotbar',8,'bearcade:pursue_fast')
+
+== render controllers ==
+  controller.render.pursue_att_mp5             geometry=Geometry.default
+  controller.render.pursue_att_hk416           geometry=Geometry.default
+  controller.render.pursue_att_m249            geometry=Geometry.default
+  controller.render.pursue_att_m590            geometry=Geometry.default
+  controller.render.pursue_att_cxs             geometry=Geometry.default
+  controller.render.b_mp5                      geometry=Geometry.b_mp5
+  controller.render.b_hk416                    geometry=Geometry.b_hk416
+  controller.render.b_m590                     geometry=Geometry.b_m590
+  controller.render.b_hk416_mp5                geometry=Geometry.b_hk416_mp5
+  controller.render.b_hk416_m590               geometry=Geometry.b_hk416_m590
+  controller.render.b_m590_mp5                 geometry=Geometry.b_m590_mp5
+  controller.render.b                          geometry=Geometry.b
+  controller.render.cxs                        geometry=Geometry.cxs
+  controller.render.d                          geometry=Geometry.d
+  controller.render.fakearm                    geometry=Geometry.fakearm
+  controller.render.hk416                      geometry=Geometry.hk416
+  controller.render.loading                    geometry=Geometry.loading
+  controller.render.m249                       geometry=Geometry.m249
+  controller.render.m590                       geometry=Geometry.m590
+  controller.render.mp5                        geometry=Geometry.mp5
+  controller.render.p                          geometry=Geometry.p
+  controller.render.sight                      geometry=Geometry.sight
+
+== legacy client entity cross-reference ==
+  legacy entity identifiers checked; problems: 67
+    geometry[default] -> geometry.humanoid.custom MISSING
+    geometry[cape] -> geometry.cape MISSING
+    animations[humanoid_base_pose] -> animation.humanoid.base_pose (client animation MISSING; may be vanilla/behavior)
+    animations[look_at_target_ui] -> animation.player.look_at_target.ui (client animation MISSING; may be vanilla/behavior)
+    animations[look_at_target_default] -> animation.humanoid.look_at_target.default (client animation MISSING; may be vanilla/behavior)
+    animations[look_at_target_gliding] -> animation.humanoid.look_at_target.gliding (client animation MISSING; may be vanilla/behavior)
+    animations[look_at_target_swimming] -> animation.humanoid.look_at_target.swimming (client animation MISSING; may be vanilla/behavior)
+    animations[look_at_target_inverted] -> animation.player.look_at_target.inverted (client animation MISSING; may be vanilla/behavior)
+    animations[cape] -> animation.player.cape (client animation MISSING; may be vanilla/behavior)
+    animations[move.arms] -> animation.player.move.arms (client animation MISSING; may be vanilla/behavior)
+    animations[move.legs] -> animation.player.move.legs (client animation MISSING; may be vanilla/behavior)
+    animations[swimming] -> animation.player.swim (client animation MISSING; may be vanilla/behavior)
+    animations[swimming.no_right_arm] -> animation.player.swim.no_right_arm (client animation MISSING; may be vanilla/behavior)
+    animations[swimming.legs] -> animation.player.swim.legs (client animation MISSING; may be vanilla/behavior)
+    animations[crawling] -> animation.player.crawl (client animation MISSING; may be vanilla/behavior)
+    animations[crawling.no_right_arm] -> animation.player.crawl.no_right_arm (client animation MISSING; may be vanilla/behavior)
+    animations[crawling.legs] -> animation.player.crawl.legs (client animation MISSING; may be vanilla/behavior)
+    animations[riding.root] -> animation.player.riding.root (client animation MISSING; may be vanilla/behavior)
+    animations[riding.arms] -> animation.player.riding.arms (client animation MISSING; may be vanilla/behavior)
+    animations[riding.legs] -> animation.player.riding.legs (client animation MISSING; may be vanilla/behavior)
+    animations[holding] -> animation.player.holding (client animation MISSING; may be vanilla/behavior)
+    animations[holding_heavy_core] -> animation.player.holding_heavy_core (client animation MISSING; may be vanilla/behavior)
+    animations[brandish_spear] -> animation.humanoid.brandish_spear (client animation MISSING; may be vanilla/behavior)
+    animations[holding_spyglass] -> animation.humanoid.holding_spyglass (client animation MISSING; may be vanilla/behavior)
+    animations[charging] -> animation.humanoid.charging (client animation MISSING; may be vanilla/behavior)
+    animations[attack.positions] -> animation.player.attack.positions (client animation MISSING; may be vanilla/behavior)
+    animations[attack.rotations] -> animation.player.attack.rotations (client animation MISSING; may be vanilla/behavior)
+    animations[sneaking] -> animation.player.sneaking (client animation MISSING; may be vanilla/behavior)
+    animations[bob] -> animation.player.bob (client animation MISSING; may be vanilla/behavior)
+    animations[damage_nearby_mobs] -> animation.humanoid.damage_nearby_mobs (client animation MISSING; may be vanilla/behavior)
+    animations[bow_and_arrow] -> animation.humanoid.bow_and_arrow (client animation MISSING; may be vanilla/behavior)
+    animations[use_item_progress] -> animation.humanoid.use_item_progress (client animation MISSING; may be vanilla/behavior)
+    animations[skeleton_attack] -> animation.skeleton.attack (client animation MISSING; may be vanilla/behavior)
+    animations[sleeping] -> animation.player.sleeping (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_base_pose] -> animation.player.first_person.base_pose (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_empty_hand] -> animation.player.first_person.empty_hand (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_swap_item] -> animation.player.first_person.swap_item (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_shield_block] -> animation.player.first_person.shield_block (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_attack_rotation] -> animation.player.first_person.attack_rotation (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_vr_attack_rotation] -> animation.player.first_person.vr_attack_rotation (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_walk] -> animation.player.first_person.walk (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_map_hold] -> animation.player.first_person.map_hold (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_map_hold_attack] -> animation.player.first_person.map_hold_attack (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_map_hold_off_hand] -> animation.player.first_person.map_hold_off_hand (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_map_hold_main_hand] -> animation.player.first_person.map_hold_main_hand (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_crossbow_equipped] -> animation.player.first_person.crossbow_equipped (client animation MISSING; may be vanilla/behavior)
+    animations[third_person_crossbow_equipped] -> animation.player.crossbow_equipped (client animation MISSING; may be vanilla/behavior)
+    animations[third_person_bow_equipped] -> animation.player.bow_equipped (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_melee_spear_use] -> animation.player.first_person.melee_spear_use (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_melee_spear_hold] -> animation.player.first_person.melee_spear_hold (client animation MISSING; may be vanilla/behavior)
+    animations[first_person_melee_spear_attack] -> animation.player.first_person.melee_spear_attack (client animation MISSING; may be vanilla/behavior)
+    animations[third_person_melee_spear_use] -> animation.humanoid.melee_spear_use (client animation MISSING; may be vanilla/behavior)
+    animations[third_person_melee_spear_hold] -> animation.humanoid.melee_spear_hold (client animation MISSING; may be vanilla/behavior)
+    animations[third_person_melee_spear_attack] -> animation.player.melee_spear_attack (client animation MISSING; may be vanilla/behavior)
+    animations[crossbow_hold] -> animation.player.crossbow_hold (client animation MISSING; may be vanilla/behavior)
+    animations[shield_block_main_hand] -> animation.player.shield_block_main_hand (client animation MISSING; may be vanilla/behavior)
+    animations[shield_block_off_hand] -> animation.player.shield_block_off_hand (client animation MISSING; may be vanilla/behavior)
+    animations[tooting_goat_horn] -> animation.humanoid.tooting_goat_horn (client animation MISSING; may be vanilla/behavior)
+    animations[holding_brush] -> animation.humanoid.holding_brush (client animation MISSING; may be vanilla/behavior)
+    animations[brushing] -> animation.humanoid.brushing (client animation MISSING; may be vanilla/behavior)
+    render_controllers -> controller.render.player.first_person_spectator MISSING
+    render_controllers -> controller.render.player.third_person_spectator MISSING
+    render_controllers -> controller.render.player.first_person MISSING
+    render_controllers -> controller.render.player.third_person MISSING
+    render_controllers -> controller.render.player.map MISSING
+    render_controllers -> controller.render.player.first_person MISSING
+    render_controllers -> controller.render.player.third_person MISSING
+
+== locator consumers ==
+  (see animation controllers / behavior animations for locator usage)

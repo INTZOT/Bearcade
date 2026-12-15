@@ -1,0 +1,43 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "bearcade:atlantis_meeple_orange",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "bearcade",
+          "atlantis_piece"
+        ]
+      },
+      "minecraft:health": {
+        "value": 1024,
+        "max": 1024
+      },
+      "minecraft:collision_box": {
+        "width": 1.0,
+        "height": 1.8,
+        "correction": 0
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:persistent": {},
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "all",
+          "deals_damage": "no"
+        }
+      }
+    }
+  }
+}

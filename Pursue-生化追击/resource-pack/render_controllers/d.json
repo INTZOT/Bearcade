@@ -1,0 +1,16 @@
+{
+    "format_version": "1.8.0",
+    "render_controllers": {
+        "controller.render.d": {
+            "geometry": "Geometry.d",
+            "materials": [
+                {
+                    "d":"material.slime_outer"
+                }
+            ],
+            "textures": [
+                "Texture.guns"
+            ]
+        }
+    }
+}

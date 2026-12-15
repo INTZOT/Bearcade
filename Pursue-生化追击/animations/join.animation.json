@@ -1,0 +1,51 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.n": {
+			"loop": false,
+			"animation_length": 5,
+			"timeline": {
+				"4": [
+					"/tag @s remove bearcade:pursue_loading1"
+				]
+			}
+		},
+		"animation.in": {
+			"loop": false,
+			"animation_length": 2,
+			"timeline": {
+				"1.0": [
+					"/execute if entity @s[tag=!welcome] run gamerule sendcommandfeedback false",
+					"/execute if entity @s[tag=!welcome] run gamerule commandblockoutput false",
+					"/execute if entity @s[tag=!welcome] run scoreboard players set @s bearcade:pursue_mp5 0",
+					"/execute if entity @s[tag=!welcome] run scoreboard players set @s bearcade:pursue_hk416 0",
+					"/execute if entity @s[tag=!welcome] run scoreboard players set @s bearcade:pursue_m249 0",
+					"/execute if entity @s[tag=!welcome] run scoreboard players set @s bearcade:pursue_m590 0",
+					"/execute if entity @s[tag=!welcome] run scoreboard players set @s bearcade:pursue_cxs 0",
+					"/execute if entity @s[tag=!welcome] run scoreboard players set @s bearcade:pursue_mp5xxx 0",
+					"/execute if entity @s[tag=!welcome] run scoreboard players set @s bearcade:pursue_hk416xxx 0",
+					"/execute if entity @s[tag=!welcome] run scoreboard players set @s bearcade:pursue_m249xxx 0",
+					"/execute if entity @s[tag=!welcome] run scoreboard players set @s bearcade:pursue_m590xxx 0",
+					"/execute if entity @s[tag=!welcome] run scoreboard players set @s bearcade:pursue_cxsxxx 0",
+					"/execute if entity @s[tag=!welcome] run tellraw @s {\"rawtext\":[{\"translate\":\"welcome\"}]}",
+					"/give @s[tag=!welcome] bearcade:pursue_p"
+				],
+				"1.9": [
+					"/tag @a add welcome"
+				]
+			}
+		},
+		"animation.l": {
+			"loop": true,
+			"animation_length": 2,
+			"timeline": {
+				"0.0": [
+					"/playanimation @a[tag=bearcade:pursue_loading2] animation.loading2",
+					"/tag @a[tag=bearcade:pursue_loading2] remove bearcade:pursue_loading1",
+					"/playanimation @a[tag=bearcade:pursue_loading1] animation.loading1",
+					"/tag @a remove bearcade:pursue_loading2"
+				]
+			}
+		}
+	}
+}

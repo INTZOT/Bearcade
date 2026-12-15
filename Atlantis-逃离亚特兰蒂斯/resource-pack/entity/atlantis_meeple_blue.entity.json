@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bearcade:atlantis_meeple_blue",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/atlantis/meeple_blue"
+      },
+      "geometry": {
+        "default": "geometry.atlantis_meeple"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

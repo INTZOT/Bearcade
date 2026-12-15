@@ -1,0 +1,23 @@
+{
+    "format_version": "1.8.0",
+    "render_controllers": {
+        "controller.render.loading": {
+            "geometry": "Geometry.loading",
+            "materials": [
+                {
+                    "*": "Material.default",
+                    "dot1":"material.emmisive_alpha",
+                    "dot2":"material.emmisive_alpha",
+                    "dot3":"material.emmisive_alpha",
+                    "strip":"material.emmisive_alpha",
+                    "strip2":"material.emmisive_alpha",
+                    "a":"material.emmisive_alpha",
+                    "b":"material.emmisive_alpha"
+                }
+            ],
+            "textures": [
+                "Texture.loading"
+            ]
+        }
+    }
+}

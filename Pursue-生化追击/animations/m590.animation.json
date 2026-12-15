@@ -1,0 +1,168 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.m590default": {
+			"loop": false,
+			"animation_length": 0.1,
+			"timeline": {
+				"0.0": [
+				]
+			}
+		},
+		"animation.m590aiming": {
+			"loop": false,
+			"animation_length": 0.5,
+			"timeline": {
+				"0.4": [
+				]
+			}
+		},
+		"animation.m590_": {
+			"loop": false,
+			"animation_length": 1,
+			"timeline": {
+				"0": [
+					"/playsound back @s ~~~",
+					"/event entity @s bearcade:pursue_nogun"
+				]
+			}
+		},
+		"animation.m590": {
+			"loop": false,
+			"animation_length": 1.3,
+			"timeline": {
+				"0": [
+					"/playsound gun @a ~~~",
+					"/event entity @s bearcade:pursue_m590"
+				]
+			}
+		},
+		"animation.m590fast": {
+			"loop": false,
+			"animation_length": 2.75,
+			"timeline": {
+				"0": [
+					"/scoreboard players operation @s bearcade:pursue_m590xxx += @s bearcade:pursue_m590",
+					"/scoreboard players set @s bearcade:pursue_m590 0",
+					"/replaceitem entity @s slot.weapon.mainhand 0 bearcade:pursue_m590emp"
+				],
+				"2.6":[
+					"/scoreboard players set @s bearcade:pursue_m590 8",
+					"/replaceitem entity @s slot.weapon.mainhand 0 bearcade:pursue_m590",
+					"/replaceitem entity @s slot.hotbar 8 air"
+				]
+			}
+		},
+		"animation.m590reload1": {
+			"loop": false,
+			"animation_length": 0.9,
+			"timeline": {
+				"0": [
+					"/replaceitem entity @s[scores={bearcade:pursue_m590=..7,bearcade:pursue_m590xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_m590emp",
+					"/replaceitem entity @s[scores={bearcade:pursue_m590=..7,bearcade:pursue_m590xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_m590",
+					"/replaceitem entity @s[scores={bearcade:pursue_m590=8}] slot.weapon.mainhand 0 bearcade:pursue_m590",
+					"/replaceitem entity @s[scores={bearcade:pursue_m590=0,bearcade:pursue_m590xxx=..0}] slot.weapon.mainhand 0 bearcade:pursue_m590xxx"
+				]
+			}
+		},
+		"animation.m590reload2": {
+			"loop": true,
+			"animation_length": 0.38,
+			"timeline": {
+				"0.1": [
+				],
+				"0.33":[
+					"/scoreboard players add @s[scores={bearcade:pursue_m590=..7,bearcade:pursue_m590xxx=1..}] bearcade:pursue_m590 1",
+					"/scoreboard players add @s[scores={bearcade:pursue_m590=..7,bearcade:pursue_m590xxx=1..},hasitem={item=bearcade:pursue_m590emp,location=slot.weapon.mainhand}] bearcade:pursue_m590xxx -1",
+					"/replaceitem entity @s[scores={bearcade:pursue_m590=1..,bearcade:pursue_m590xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_m590",
+					"/replaceitem entity @s[scores={bearcade:pursue_m590=8}] slot.weapon.mainhand 0 bearcade:pursue_m590"
+				]
+			}
+		},
+		"animation.m590reload3": {
+			"loop": false,
+			"animation_length": 1.1,
+			"timeline": {
+				"0.0": [
+				]
+			}
+		},
+		"animation.m590shoot": {
+			"loop": false,
+			"animation_length": 1.05,
+			"timeline": {
+				"0.0": [
+					"/playsound m590shoot @a[r=32] ~~~",
+					"/playsound m590shoot2 @s",
+					"/event entity @s[scores={bearcade:pursue_m590=1..}] bearcade:pursue_m590shoot",
+					"/scoreboard players add @s[scores={bearcade:pursue_m590=1..}] bearcade:pursue_m590 -1",
+					"/replaceitem entity @s[scores={bearcade:pursue_m590=0,bearcade:pursue_m590xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_m590emp",
+					"/replaceitem entity @s[scores={bearcade:pursue_m590=0,bearcade:pursue_m590xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_m590xxx"
+				],
+				"0.3":[
+					"/playsound 12plastic @a ^-1^^ 0.5"
+				],
+				"0.5":[
+					"/playsound m590reload1 @a ~~~"
+				],
+				"0.6667":[
+					"/playsound m590reload2 @a ~~~"
+				],
+				"1.04": [
+				]
+			}
+		},
+		"animation.m590emp": {
+			"loop": false,
+			"animation_length": 0.1,
+			"timeline": {
+				"0.0": [
+					"/title @s actionbar §7空的 ！"
+				]
+			}
+		},
+		"animation.m590aim": {
+			"loop": false,
+			"animation_length": 0.5,
+			"timeline": {
+				"0.0": [
+				],
+				"0.42": [
+				]
+			}
+		},
+		"animation.m590aimdone": {
+			"loop": false,
+			"animation_length": 0.5,
+			"timeline": {
+				"0.0": [
+				],
+				"0.42": [
+				]
+			}
+		},
+		"animation.m590aimshoot": {
+			"loop": false,
+			"animation_length":1.0,
+			"timeline": {
+				"0.0": [
+					"/playsound m590shoot @a[r=32] ~~~",
+					"/playsound m590shoot2 @s",
+					"/event entity @s[scores={bearcade:pursue_m590=1..}] bearcade:pursue_m590shoot",
+					"/scoreboard players add @s[scores={bearcade:pursue_m590=1..}] bearcade:pursue_m590 -1",
+					"/replaceitem entity @s[scores={bearcade:pursue_m590=0,bearcade:pursue_m590xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_m590emp",
+					"/replaceitem entity @s[scores={bearcade:pursue_m590=0,bearcade:pursue_m590xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_m590xxx"
+				],
+				"0.3":[
+					"/playsound 12plastic @a ^-1^^ 0.5"
+				],
+				"0.5":[
+					"/playsound m590reload1 @a ~~~"
+				],
+				"0.6667":[
+					"/playsound m590reload2 @a ~~~"
+				]
+			}
+		}
+	}
+}

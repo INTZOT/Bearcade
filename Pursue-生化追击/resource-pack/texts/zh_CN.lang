@@ -1,0 +1,25 @@
+welcome=§7感谢使用附加包，所有资源请在§h武器栏§7获取。\n开始前请查看公告，了解游戏规则，祝你游玩愉快。
+
+item.bearcade:pursue_mp5=MP5冲锋枪\n\n§9§o§lPursuing
+item.bearcade:pursue_mp5emp=MP5冲锋枪\n\n§9§o§lPursuing
+item.bearcade:pursue_mp5xxx=MP5冲锋枪\n\n§9§o§lPursuing
+item.bearcade:pursue_hk416=HK416步枪\n\n§9§o§lPursuing
+item.bearcade:pursue_hk416emp=HK416步枪\n\n§9§o§lPursuing
+item.bearcade:pursue_hk416xxx=HK416步枪\n\n§9§o§lPursuing
+item.bearcade:pursue_m249=M249班用机枪\n\n§9§o§lPursuing
+item.bearcade:pursue_m249emp=M249班用机枪\n\n§9§o§lPursuing
+item.bearcade:pursue_m249xxx=M249班用机枪\n\n§9§o§lPursuing
+item.bearcade:pursue_m590=M590霰弹枪\n\n§9§o§lPursuing
+item.bearcade:pursue_m590emp=M590霰弹枪\n\n§9§o§lPursuing
+item.bearcade:pursue_m590xxx=M590霰弹枪\n\n§9§o§lPursuing
+item.bearcade:pursue_cxs=Citoricxs双管霰弹枪\n\n§9§o§lPursuing
+item.bearcade:pursue_cxsxxx=Citoricxs双管霰弹枪\n\n§9§o§lPursuing
+item.bearcade:pursue_cxsemp=Citoricxs双管霰弹枪\n\n§9§o§lPursuing
+item.bearcade:pursue_fast=快速装弹器\n§7M590专用\n放在§b快捷栏第9格§7生效\n\n§9§o§lPursuing
+item.bearcade:pursue_sight=关闭虚拟准星\n§7长按或右键生效\n\n§9§o§lPursuing
+item.bearcade:pursue_nosight=使用虚拟准星\n§7长按或右键生效\n§b需要关闭视角摇晃\n\n§9§o§lPursuing
+
+item.bearcade:pursue_p=简介\n§7左键/右键 翻页\n\n§9§o§lPursuing
+
+bearcade:pursue_item_group_name1=生化追击\n\n§9§o§lPursuing
+bearcade:pursue_item_group_name2= 

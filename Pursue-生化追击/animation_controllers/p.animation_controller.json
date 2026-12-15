@@ -1,0 +1,72 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.p": {
+      "initial_state": "p_open",
+      "states": {
+        "p_open": {
+          "animations": [
+            "p_open"
+          ],
+          "transitions": [
+            {
+              "p": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_p')&&query.all_animations_finished"
+            }
+          ]
+        },
+         "p_close": {
+          "animations": [
+            "p_close"
+          ],
+          "transitions": [
+            {
+              "p_open": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_p')"
+            }
+          ]
+        },
+        "p": {
+          "animations": [
+            "p"
+          ],
+          "transitions": [
+            {
+              "p_u": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_p')&&v.attack_time"
+            },
+            {
+              "p_d": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_p')&&query.is_using_item"
+            },
+            {
+              "p_close": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_p')"
+            }
+          ]
+        },
+        "p_u": {
+          "animations": [
+            "p_u"
+          ],
+          "transitions": [
+            {
+              "p": "query.all_animations_finished"
+            },
+            {
+              "p_close": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_p')"
+            }
+          ]
+        },
+        "p_d": {
+          "animations": [
+            "p_d"
+          ],
+          "transitions": [
+            {
+              "p": "query.all_animations_finished"
+            },
+            {
+              "p_close": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_p')"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

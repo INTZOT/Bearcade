@@ -1,0 +1,88 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "bearcade:pursue_bullet_m249",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "bullet","bullet:m249"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.01,
+        "height": 0.01
+      },
+      "minecraft:projectile": {
+        "uncertainty_base": 0,
+        "multiple_targets": false,
+        "on_hit": {
+          "impact_damage": {
+            "damage": 0,
+            "knockback": false,
+            "semi_random_diff_damage": false,
+            "destroy_on_hit": true
+          },
+          "stick_in_ground": {
+            "shake_time": 0.01
+          }
+        },
+        "power": 16,
+        "gravity": 0.01,
+        "anchor": 1,
+        "offset": [
+          0,
+          -0.1,
+          0
+        ],
+        "minecraft:physics": {
+          "has_collision": false
+        },
+        "minecraft:pushable": {
+          "is_pushable": false
+        },
+        "minecraft:conditional_bandwidth_optimization": {
+          "default_values": {
+            "max_optimized_distance": 80.0,
+            "max_dropped_ticks": 7,
+            "use_motion_prediction_hints": true
+          }
+        }
+      },
+      "minecraft:break_blocks": {
+        "breakable_blocks": [
+          "air"
+        ]
+      },
+      "minecraft:environment_sensor": {
+        "triggers": [
+          {
+            "filters": {
+              "test": "on_ground",
+              "operator": "==",
+              "value": true
+            },
+            "event": "as:onground"
+          }
+        ]
+      }
+    },
+    "events": {
+      "as:onground": {
+        "queue_command": {
+          "command": [
+            "particle bearcade:pursue_556mmhit ~~~",
+            "playsound 556faster @a[r=5] ~~~",
+            "playsound 556mmpassby @a ~~~",
+            "kill @s"
+          ]
+        }
+      }
+    }
+  }
+}

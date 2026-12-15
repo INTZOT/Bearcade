@@ -1,0 +1,5 @@
+VALIDATION REPORT
+NOTE: JSONC (engine-valid, contains comments): ui/hud_screen.json
+NOTE: strict JSON parse: 88 files scanned, 88 ok
+NOTE: query.is_item_name_any occurrences checked: 236
+NOTE: attachable definitions in load path: 15 (['pursue_cxs.json', 'pursue_cxsemp.json', 'pursue_cxsxxx.json', 'pursue_hk416.json', 'pursue_hk416emp.json', 'pursue_hk416xxx.json', 'pursue_m249.json', 'pursue_m249emp.json', 'pursue_m249xxx.json', 'pursue_m590.json', 'pursue_m590emp.json', 'pursue_m590xxx.json', 'pursue_mp5.json', 'pursue_mp5emp.json', 'pursue_mp5xxx.json'])

@@ -1,0 +1,95 @@
+{
+	"format_version": "1.19.0",
+	"animation_controllers": {
+		"controller.animation.m249": {
+			"initial_state": "outro",
+			"states": {
+				"outro": {
+					"animations":[{"m249_hold":"query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249xxx')"}],
+					"transitions": [
+						{"1": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"}
+					]
+				},
+				"1": {
+					"animations":["m249"],
+					"transitions": [
+						{"hold": "(query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp'))&&query.all_animations_finished"},
+						{"outro": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"}
+					]
+				},
+				"hold": {
+					"animations":[
+						{"m249_hold":"query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')"},
+						{"m249_emp":"query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249xxx')"}
+					],
+					"transitions": [
+						{"shoot": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&query.is_using_item"},
+						{"reload1": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"},
+						{"reload2": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&variable.attack_time"},
+						{"aim": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&query.is_sneaking"},
+						{"outro": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"}
+					]
+				},
+				"aim": {
+					"animations":["m249_aim"],
+					"transitions": [
+						{"aim_hold": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&query.all_animations_finished&&query.is_sneaking"},
+						{"outro": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"},
+						{"hold": "!query.is_sneaking"}
+					]
+				},
+				"aim_hold": {
+					"animations":[
+						{"m249_aiming":"query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')"},
+						{"m249_emp2":"query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249xxx')"}
+					],
+					"transitions": [
+						{"aim_shoot": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&query.is_using_item&&query.is_sneaking"},
+						{"aim_done": "(query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp'))&&!query.is_sneaking"},
+						{"outro": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"}
+					]
+				},
+				"aim_done": {
+					"animations":["m249_aimdone"],
+					"transitions": [
+						{"hold": "(query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')||query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp'))&&query.all_animations_finished"},
+						{"outro": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"}
+					]
+				},
+				"aim_shoot": {
+					"animations":[
+						"m249_aimshoot"
+				],
+					"transitions": [
+						{"aim_hold": "query.any_animation_finished||!query.is_using_item"},
+						{"outro": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"},
+						{"aim_done": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&query.all_animations_finished"}
+					]
+				},
+				"shoot": {
+					"animations":[
+						"m249_shoot"
+				],
+					"transitions": [
+						{"hold": "query.any_animation_finished||!query.is_using_item"},
+						{"outro": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"}
+					]
+				},
+				"reload1": {
+					"animations":["m249_reload1"],
+					"transitions": [
+						{"hold": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&query.all_animations_finished"},
+						{"outro": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"}
+					]
+				},
+				"reload2": {
+					"animations":["m249_reload2"],
+					"transitions": [
+						{"hold": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&query.all_animations_finished"},
+						{"outro": "!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249')&&!query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_m249emp')"}
+					]
+				}
+			}
+		}
+	}
+}

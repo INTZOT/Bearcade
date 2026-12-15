@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "bearcade:pursue_m249emp",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/guns"
+      },
+      "geometry": {
+        "default": "geometry.pursue_hide"
+      },
+      "render_controllers": [
+        "controller.render.pursue_hide"
+      ]
+    }
+  }
+}

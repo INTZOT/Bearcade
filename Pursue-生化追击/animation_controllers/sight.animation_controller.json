@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sight": {
+      "initial_state": "nosight",
+      "states": {
+        "nosight": {
+          "animations":[
+            "nosight"
+          ],
+          "transitions": [
+            {
+              "sight": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_nosight')&&query.is_using_item"
+            },
+            {
+              "nosight": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_sight')&&query.is_using_item"
+            }
+          ]
+        },
+        "sight": {
+          "animations": [
+            "sight"
+          ],
+          "transitions": [
+            {
+              "nosight": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_sight')&&query.is_using_item"
+            },
+            {
+              "sight": "query.is_item_name_any('slot.weapon.mainhand', 'bearcade:pursue_nosight')&&query.is_using_item"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

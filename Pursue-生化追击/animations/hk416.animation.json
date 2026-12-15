@@ -1,0 +1,146 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.hk416default": {
+			"loop": false,
+			"animation_length": 0.1,
+			"timeline": {
+				"0": [
+				]
+			}
+		},
+		"animation.hk416aiming": {
+			"loop": false,
+			"animation_length": 0.1,
+			"timeline": {
+				"0": [
+				]
+			}
+		},
+		"animation.hk416_": {
+			"loop": false,
+			"animation_length": 0.85,
+			"timeline": {
+				"0": [
+					"/playsound back @s ~~~",
+					"/event entity @s bearcade:pursue_nogun"
+				]
+			}
+		},
+		"animation.hk416": {
+			"loop": false,
+			"animation_length": 0.9,
+			"timeline": {
+				"0": [
+					"/playsound gun @a ~~~",
+					"/event entity @s bearcade:pursue_hk416"
+				],
+				"0.08":[
+				],
+				"0.82": [
+				]
+			}
+		},
+		"animation.hk416reload": {
+			"loop": false,
+			"animation_length": 3,
+			"timeline": {
+				"0": [
+					"/scoreboard players operation @s bearcade:pursue_hk416xxx += @s bearcade:pursue_hk416",
+					"/scoreboard players set @s bearcade:pursue_hk416 0",
+					"/replaceitem entity @s[scores={bearcade:pursue_hk416xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_hk416emp",
+					"/replaceitem entity @s[scores={bearcade:pursue_hk416xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_hk416xxx"
+				],
+				"2.9": [
+					"/scoreboard players operation @s[scores={bearcade:pursue_hk416xxx=1..29}] bearcade:pursue_hk416 = @s bearcade:pursue_hk416xxx",
+					"/scoreboard players set @s[scores={bearcade:pursue_hk416xxx=1..29}] bearcade:pursue_hk416xxx 0",
+					"/scoreboard players set @s[scores={bearcade:pursue_hk416xxx=30..}] bearcade:pursue_hk416 30",
+					"/scoreboard players add @s[scores={bearcade:pursue_hk416xxx=30..}] bearcade:pursue_hk416xxx -30",
+					"/replaceitem entity @s[scores={bearcade:pursue_hk416=1..}] slot.weapon.mainhand 0 bearcade:pursue_hk416"
+				]
+			}
+		},
+		"animation.hk416reload2": {
+			"loop": false,
+			"animation_length": 1.7,
+			"timeline": {
+				"0": [
+					"/scoreboard players operation @s bearcade:pursue_hk416xxx += @s bearcade:pursue_hk416",
+					"/scoreboard players set @s bearcade:pursue_hk416 0",
+					"/replaceitem entity @s[scores={bearcade:pursue_hk416xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_hk416emp",
+					"/replaceitem entity @s[scores={bearcade:pursue_hk416xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_hk416xxx"
+				],
+				"1.6": [
+					"/scoreboard players operation @s[scores={bearcade:pursue_hk416xxx=1..29}] bearcade:pursue_hk416 = @s bearcade:pursue_hk416xxx",
+					"/scoreboard players set @s[scores={bearcade:pursue_hk416xxx=1..29}] bearcade:pursue_hk416xxx 0",
+					"/scoreboard players set @s[scores={bearcade:pursue_hk416xxx=30..}] bearcade:pursue_hk416 30",
+					"/scoreboard players add @s[scores={bearcade:pursue_hk416xxx=30..}] bearcade:pursue_hk416xxx -30",
+					"/replaceitem entity @s[scores={bearcade:pursue_hk416=1..}] slot.weapon.mainhand 0 bearcade:pursue_hk416"
+				]
+			}
+		},
+		"animation.hk416shoot": {
+			"loop": true,
+			"animation_length": 0.1,
+			"timeline": {
+				"0.0": [
+					"/playsound 556mm @a ^-1^^",
+					"/playsound hk416shoot @a[r=32] ~~~",
+					"/playsound hk416shoot2 @s",
+					"/event entity @s[scores={bearcade:pursue_hk416=1..}] bearcade:pursue_hk416shoot",
+					"/scoreboard players add @s[scores={bearcade:pursue_hk416=1..}] bearcade:pursue_hk416 -1",
+					"/replaceitem entity @s[scores={bearcade:pursue_hk416=0,bearcade:pursue_hk416xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_hk416xxx",
+					"/replaceitem entity @s[scores={bearcade:pursue_hk416=0,bearcade:pursue_hk416xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_hk416emp"
+				],
+				"0.09": [
+				]
+			}
+		},
+		"animation.hk416emp": {
+			"loop": false,
+			"animation_length": 0.1,
+			"timeline": {
+				"0.0": [
+					"/title @s actionbar §7空的 ！"
+				]
+			}
+		},
+		"animation.hk416aim": {
+			"loop": false,
+			"animation_length": 0.5,
+			"timeline": {
+				"0.0": [
+				],
+				"0.42": [
+				]
+			}
+		},
+		"animation.hk416aimdone": {
+			"loop": false,
+			"animation_length": 0.3,
+			"timeline": {
+				"0.0": [
+				],
+				"0.22": [
+				]
+			}
+		},
+		"animation.hk416aimshoot": {
+			"loop": true,
+			"animation_length": 0.1,
+			"timeline": {
+				"0.0": [
+					"/playsound 556mm @s ^-1^^",
+					"/playsound hk416shoot @a[r=32] ~~~",
+					"/playsound hk416shoot2 @s",
+					"/event entity @s[scores={bearcade:pursue_hk416=1..}] bearcade:pursue_hk416shoot",
+					"/scoreboard players add @s[scores={bearcade:pursue_hk416=1..}] bearcade:pursue_hk416 -1",
+					"/replaceitem entity @s[scores={bearcade:pursue_hk416=0,bearcade:pursue_hk416xxx=0}] slot.weapon.mainhand 0 bearcade:pursue_hk416xxx",
+					"/replaceitem entity @s[scores={bearcade:pursue_hk416=0,bearcade:pursue_hk416xxx=1..}] slot.weapon.mainhand 0 bearcade:pursue_hk416emp"
+				],
+				"0.09": [
+				]
+			}
+		}
+	}
+}

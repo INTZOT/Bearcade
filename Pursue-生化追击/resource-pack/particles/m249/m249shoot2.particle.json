@@ -1,0 +1,55 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "bearcade:pursue_m249shoot2",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particle/particle"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 10
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.2
+			},
+			"minecraft:emitter_shape_box": {
+				"half_dimensions": [0, 0, 0.05],
+				"direction": [1, 0, 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.1,0.2)"
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation": "math.random(0,360)",
+				"rotation_rate": "math.random(20,200)"
+			},
+			"minecraft:particle_initial_speed": "math.random(0,5)*0.5",
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 8
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [0.06, 0.06],
+				"facing_camera_mode": "rotate_xyz",
+				"uv": {
+					"texture_width": 3480,
+					"texture_height": 2160,
+					"uv": [0, 0],
+					"uv_size": [1154, 1065]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age / v.particle_lifetime",
+					"gradient": {
+						"0.11": "#FFFFF4A9",
+						"0.37": "#B5FF7851",
+						"1.0": "#00000000"
+					}
+				}
+			}
+		}
+	}
+}

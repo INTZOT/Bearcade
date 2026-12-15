@@ -1,0 +1,128 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		
+		"animation.cxsaiming": {
+			"loop": false,
+			"animation_length": 0.1,
+			"timeline": {
+				"0": [
+				]
+			}
+		},
+		"animation.cxs_": {
+			"loop": false,
+			"animation_length": 0.5,
+			"timeline": {
+				"0": [
+					"/playsound back @s ~~~",
+					"/event entity @s bearcade:pursue_nogun"
+				]
+			}
+		},
+		"animation.cxs": {
+			"loop": false,
+			"animation_length": 0.5,
+			"timeline": {
+				"0": [
+					"/playsound gun @a ~~~",
+					"/event entity @s bearcade:pursue_cxs"
+				]
+			}
+		},
+		"animation.cxsreload": {
+			"loop": false,
+			"animation_length": 2.5,
+			"timeline": {
+				"0": [
+					"/replaceitem entity @s[scores={bearcade:pursue_cxsxxx=2..}] slot.weapon.mainhand 0 bearcade:pursue_cxsemp",
+					"/replaceitem entity @s[scores={bearcade:pursue_cxsxxx=..1}] slot.weapon.mainhand 0 bearcade:pursue_cxsxxx"
+				],
+				"2.4": [
+					"/scoreboard players set @s[scores={bearcade:pursue_cxsxxx=2..}] bearcade:pursue_cxs 2",
+					"/scoreboard players add @s[scores={bearcade:pursue_cxsxxx=2..}] bearcade:pursue_cxsxxx -2",
+					"/replaceitem entity @s[scores={bearcade:pursue_cxs=1..}] slot.weapon.mainhand 0 bearcade:pursue_cxs"
+				]
+			}
+		},
+		"animation.cxsreload2": {
+			"loop": false,
+			"animation_length": 2.25,
+			"timeline": {
+				"0": [
+					"/scoreboard players add @s[scores={bearcade:pursue_cxs=1}] bearcade:pursue_cxsxxx 1",
+					"/scoreboard players add @s[scores={bearcade:pursue_cxs=2}] bearcade:pursue_cxsxxx 2",
+					"/scoreboard players set @s bearcade:pursue_cxs 0",
+					"/replaceitem entity @s[scores={bearcade:pursue_cxsxxx=2..}] slot.weapon.mainhand 0 bearcade:pursue_cxsemp",
+					"/replaceitem entity @s[scores={bearcade:pursue_cxsxxx=..1}] slot.weapon.mainhand 0 bearcade:pursue_cxsxxx"
+				],
+				"2.15": [
+					"/scoreboard players set @s[scores={bearcade:pursue_cxsxxx=2..}] bearcade:pursue_cxs 2",
+					"/scoreboard players add @s[scores={bearcade:pursue_cxsxxx=2..}] bearcade:pursue_cxsxxx -2",
+					"/replaceitem entity @s[scores={bearcade:pursue_cxs=1..}] slot.weapon.mainhand 0 bearcade:pursue_cxs"
+				]
+			}
+		},
+		"animation.cxsshoot": {
+			"loop": false,
+			"animation_length": 0.55,
+			"timeline": {
+				"0.0": [
+					"/playsound 12n @s ^-1^^",
+					"/playsound m590shoot @a[r=32] ~~~",
+					"/playsound m590shoot2 @s",
+					"/event entity @s[scores={bearcade:pursue_cxs=1..}] bearcade:pursue_cxsshoot",
+					"/scoreboard players add @s[scores={bearcade:pursue_cxs=1..}] bearcade:pursue_cxs -1",
+					"/replaceitem entity @s[scores={bearcade:pursue_cxs=0,bearcade:pursue_cxsxxx=2..}] slot.weapon.mainhand 0 bearcade:pursue_cxsemp",
+					"/replaceitem entity @s[scores={bearcade:pursue_cxs=0,bearcade:pursue_cxsxxx=..1}] slot.weapon.mainhand 0 bearcade:pursue_cxsxxx"
+				],
+				"0.42": [
+				]
+			}
+		},
+		"animation.cxsemp": {
+			"loop": false,
+			"animation_length": 0.1,
+			"timeline": {
+				"0.0": [
+					"/title @s actionbar §7空的 ！"
+				]
+			}
+		},
+		"animation.cxsaim": {
+			"loop": false,
+			"animation_length": 0.4,
+			"timeline": {
+				"0.0": [
+				],
+				"0.32": [
+				]
+			}
+		},
+		"animation.cxsaimdone": {
+			"loop": false,
+			"animation_length": 0.4,
+			"timeline": {
+				"0.0": [
+				]
+			}
+		},
+		"animation.cxsaimshoot": {
+			"loop": false,
+			"animation_length": 0.55,
+			"timeline": {
+				"0.0": [
+					"/playsound 12n @s ^-1^^",
+					"/playsound m590shoot @a[r=32] ~~~",
+					"/playsound m590shoot2 @s",
+					"/event entity @s[scores={bearcade:pursue_cxs=1..}] bearcade:pursue_cxsshoot",
+					"/scoreboard players add @s[scores={bearcade:pursue_cxs=1..}] bearcade:pursue_cxs -1",
+					"/replaceitem entity @s[scores={bearcade:pursue_cxs=0,bearcade:pursue_cxsxxx=2..}] slot.weapon.mainhand 0 bearcade:pursue_cxsemp",
+					"/replaceitem entity @s[scores={bearcade:pursue_cxs=0,bearcade:pursue_cxsxxx=..1}] slot.weapon.mainhand 0 bearcade:pursue_cxsxxx"
+				],
+				"0.42": [
+				]
+			}
+		}
+	}
+}
