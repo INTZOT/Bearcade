@@ -81,6 +81,9 @@ runtime = new MinigameRuntime(
 
     tickingTo: TICKING_TO,
 
+    // 房间场地已在存档中预铺,加载时不做模板捕获/重置
+    resetRoomsOnLoad: false,
+
     structureId: STRUCTURE_ID,
 
     templateSpawn: TEMPLATE_SPAWN,

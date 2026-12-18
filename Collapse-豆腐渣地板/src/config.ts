@@ -22,11 +22,11 @@ export const PARTY_AVAILABLE = true;
 /** 场地中心(房间维度内,与模板场地对齐;占位,模板建好后核对) */
 export const ARENA_CENTER = { x: 0, z: 0 };
 /** 场地单层宽/深(默认 19×19 白色混凝土;多层由模板决定) */
-export const ARENA_SIZE = 19;
+export const ARENA_SIZE = 39;
 /** 顶层地板 y(占位,模板建好后填写;出生与塌陷检测基准) */
-export const TOP_Y = 65;
+export const TOP_Y = 64;
 /** 掉到该 y 以下视为淘汰 */
-export const VOID_Y = -20;
+export const VOID_Y = 48;
 /** PVP 开启延迟(开局后 60 秒) */
 export const PVP_DELAY_TICKS = 60 * 20;
 /** 塌陷每阶段持续 tick(1 秒 = 20 tick):黄→橙→红 各 1 秒,第 4 秒消失 */
@@ -43,14 +43,15 @@ export const STAGE_BLOCKS = [
 export const SPECTATE_ITEM = "minecraft:spyglass";
 
 // ===== 场地坐标(占位,模板维度建好场地后填写/核对) =====
-export const TEMPLATE_FROM = { x: -12, y: -64, z: -12 };
-export const TEMPLATE_TO = { x: 12, y: 319, z: 12 };
-export const ROOM_COPY_ORIGIN = { x: -12, y: -64, z: -12 };
-export const PREP_SPAWN = { x: 0, y: 0, z: 0 };
-export const TICKING_FROM = { x: -12, y: -1, z: -12 };
-export const TICKING_TO = { x: 12, y: 65, z: 12 };
+export const TEMPLATE_FROM = { x: -22, y: 64, z: -23 };
+export const TEMPLATE_TO = { x: 23, y: 88, z: 22 };
+export const ROOM_COPY_ORIGIN = { x: -22, y: 64, z: -23 };
+// 地板 y=64,Core 传送 y+0.5 => 脚底 65
+export const PREP_SPAWN = { x: 0, y: 64.5, z: 0 };
+export const TICKING_FROM = { x: -22, y: 63, z: -23 };
+export const TICKING_TO = { x: 23, y: 90, z: 22 };
 export const STRUCTURE_ID = "bearcade:collapse_room";
-export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
+export const TEMPLATE_SPAWN = { x: 0, y: 95, z: 0 };
 // 开局站位占位(实际按场地中心环形散开,见 game.ts)
 
 // ===== 运行时可配置项(供 /bearcade:config 修改,持久化优先) =====
@@ -87,3 +88,4 @@ export const COLLAPSE_CONFIG_DEFAULTS: CollapseConfig = {
     z: ARENA_CENTER.z + Math.floor(ARENA_SIZE / 2),
   },
 };
+
