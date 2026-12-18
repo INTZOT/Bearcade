@@ -29,15 +29,16 @@ export function targetScoreFor(playerCount: number): number {
 }
 
 // ===== 场地坐标(开发者配置) =====
-export const TEMPLATE_FROM = { x: -7, y: -64, z: -7 };
-export const TEMPLATE_TO = { x: 7, y: 319, z: 7 };
-export const ROOM_COPY_ORIGIN = { x: -7, y: -64, z: -7 };
-export const PREP_SPAWN = { x: 0, y: 0, z: 0 };
-export const TICKING_FROM = { x: -7, y: -1, z: -7 };
-export const TICKING_TO = { x: 7, y: 65, z: 7 };
+export const TEMPLATE_FROM = { x: -24, y: 64, z: -24 };
+export const TEMPLATE_TO = { x: 24, y: 127, z: 24 };
+export const ROOM_COPY_ORIGIN = { x: -24, y: 64, z: -24 };
+// 场地为 map_jzccl:底部平台在世界 y=74,Core 传送时 y+0.5 => 脚底 75
+export const PREP_SPAWN = { x: 0, y: 74.5, z: 0 };
+export const TICKING_FROM = { x: -24, y: 63, z: -24 };
+export const TICKING_TO = { x: 24, y: 128, z: 24 };
 export const STRUCTURE_ID = "bearcade:guessnbuild_room";
-export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
-export const ROUND_SPAWN = { x: 0, y: 64, z: 0 };
+export const TEMPLATE_SPAWN = { x: 0, y: 130, z: 0 };
+export const ROUND_SPAWN = { x: 0, y: 74.5, z: 0 };
 
 // ===== 运行时可配置项(供 /bearcade:config 修改,持久化优先) =====
 export interface GuessConfig {
@@ -49,3 +50,4 @@ export const GUESS_CONFIG_DEFAULTS: GuessConfig = {
   prepSpawn: PREP_SPAWN,
   roundSpawn: ROUND_SPAWN,
 };
+
