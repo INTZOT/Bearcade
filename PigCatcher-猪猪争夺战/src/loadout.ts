@@ -30,7 +30,7 @@ function teamTag(team: Team): string {
 /** 仓库实体在模板维度中的站位(四队错开,互不重叠) */
 function teamSpot(team: Team): { x: number; y: number; z: number } {
   const index = TEAMS.indexOf(team);
-  return { x: (index - 1.5) * 2, y: -60, z: 0 };
+  return { x: (index - 1.5) * 2, y: 91, z: 0 };
 }
 
 function loadoutEntity(team: Team): Entity | undefined {
