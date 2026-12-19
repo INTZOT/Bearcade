@@ -24,14 +24,14 @@ export const SPECTATE_ENABLED = false;
 export const PARTY_SPECTATE_ENABLED = false;
 
 // ===== 场地坐标(模板维度建好场地后可用 /bearcade:tmp sz trio 调整捕获范围) =====
-export const TEMPLATE_FROM = { x: -8, y: -64, z: -8 };
-export const TEMPLATE_TO = { x: 8, y: 319, z: 8 };
-export const ROOM_COPY_ORIGIN = { x: -8, y: -64, z: -8 };
-export const PREP_SPAWN = { x: 0, y: 0, z: 0 };
-export const TICKING_FROM = { x: -8, y: -1, z: -8 };
-export const TICKING_TO = { x: 8, y: 65, z: 8 };
+export const TEMPLATE_FROM = { x: -10, y: 43, z: -16 };
+export const TEMPLATE_TO = { x: 9, y: 85, z: 22 };
+export const ROOM_COPY_ORIGIN = { x: -10, y: 43, z: -16 };
+export const PREP_SPAWN = { x: 0, y: 64.5, z: 0 };
+export const TICKING_FROM = { x: -10, y: 43, z: -16 };
+export const TICKING_TO = { x: 9, y: 85, z: 22 };
 export const STRUCTURE_ID = "bearcade:trio_room";
-export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
+export const TEMPLATE_SPAWN = { x: 0, y: 72, z: 0 };
 
 // ===== 棋盘 =====
 export const BOARD_SIZE = 3;
@@ -60,8 +60,8 @@ export const MAX_ROUNDS = 5;
  * X/O 双方的开局站位(棋盘两侧面对面)。
  * 站在走道上:走道地板在 boardY-1 层,顶面即 boardY,因此 y 取 boardY。
  */
-export const START_POS_X = { x: 0, y: 63, z: -3 };
-export const START_POS_O = { x: 0, y: 63, z: 3 };
+export const START_POS_X = { x: 0, y: 63.5, z: -3 };
+export const START_POS_O = { x: 0, y: 63.5, z: 3 };
 
 // ===== 运行时可配置项(供 /bearcade:config 修改,动态属性持久化优先于代码默认值) =====
 export interface TrioConfig {
