@@ -45,6 +45,7 @@ import {
   PARTY_SPECTATE_ENABLED,
   PIECE_O,
   PIECE_X,
+  ROOM_COUNT,
   SPECTATE_ENABLED,
   TIMEOUT_LOSS_STREAK,
 } from "./config";
@@ -78,6 +79,9 @@ interface MatchState {
   /** 观战者(接口预留,SPECTATE_ENABLED 关闭时不启用) */
   spectators: Set<string>;
 }
+
+/** 低于此高度视为落入虚空,传送回棋盘中心上方 */
+const VOID_GUARD_Y = 40;
 
 type RoundResult =
   | { kind: "win"; mark: Mark }
@@ -639,6 +643,41 @@ export function isMatchRunning(roomId: number): boolean {
 // ================= 导出:钩子与主循环 =================
 
 export function initTrio(getRuntime: () => MinigameRuntime): void {
+  // 虚空保护 + 房间内持续虚弱/饱和(255 级,无粒子):准备与对局全程生效
+  system.runInterval(() => {
+    const runtime = getRuntime();
+    const cfg = getTrioConfig();
+    for (let roomId = 1; roomId <= ROOM_COUNT; roomId++) {
+      let players: Player[];
+      try {
+        players = runtime.roomPlayers(roomId);
+      } catch {
+        continue;
+      }
+      for (const player of players) {
+        try {
+          if (player.location.y < VOID_GUARD_Y) {
+            runtime.teleportPlayer(roomId, player, {
+              x: cfg.boardMinX + 1,
+              y: cfg.boardY + 1.5,
+              z: cfg.boardMinZ + 1,
+            });
+          }
+          player.addEffect("weakness", 60, {
+            amplifier: 255,
+            showParticles: false,
+          });
+          player.addEffect("saturation", 60, {
+            amplifier: 255,
+            showParticles: false,
+          });
+        } catch {
+          // 玩家可能刚好离开该房间维度
+        }
+      }
+    }
+  }, 20);
+
   system.runInterval(() => {
     const runtime = getRuntime();
     // 拷贝一份,避免迭代期间被 onBeforeReset 删除
@@ -718,6 +757,12 @@ export function makeTrioHooks(
       releaseObjective(objectiveId(roomId));
       for (const player of runtime.roomPlayers(roomId)) {
         clearHudTitle(player);
+        try {
+          player.removeEffect("weakness");
+          player.removeEffect("saturation");
+        } catch {
+          // 忽略
+        }
         try {
           player.setGameMode(GameMode.Adventure);
         } catch {
