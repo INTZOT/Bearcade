@@ -15,21 +15,21 @@ export const MAX_PLAYERS = 2;
 export const TEMPLATE_FROM = { x: -10, y: -64, z: -10 };
 export const TEMPLATE_TO = { x: 10, y: 319, z: 10 };
 export const ROOM_COPY_ORIGIN = { x: -10, y: -64, z: -10 };
-export const PREP_SPAWN = { x: 0, y: 0, z: 0 };
-export const TICKING_FROM = { x: -10, y: -1, z: -10 };
-export const TICKING_TO = { x: 10, y: 65, z: 10 };
+export const PREP_SPAWN = { x: 0, y: 61.5, z: 0 };
+export const TICKING_FROM = { x: -10, y: 40, z: -10 };
+export const TICKING_TO = { x: 10, y: 90, z: 10 };
 export const STRUCTURE_ID = "bearcade:go_room";
 
 // ===== 棋盘玩法配置 =====
-export const BOARD_Y = 63; // 棋盘方块所在 y(棋子位于 BOARD_Y + 1 = 64)
+export const BOARD_Y = 60; // 棋盘方块所在 y(棋子位于 BOARD_Y + 1 = 64)
 export const GRID_MIN = -9;
 export const GRID_MAX = 9; // 19×19
 export const STONE_BLACK = "bearcade:go_black_stone";
 export const STONE_WHITE = "bearcade:go_white_stone";
-export const START_POS_BLACK = { x: 0, y: 65, z: -1 };
-export const START_POS_WHITE = { x: 0, y: 65, z: 1 };
+export const START_POS_BLACK = { x: 0, y: 62, z: -1 };
+export const START_POS_WHITE = { x: 0, y: 62, z: 1 };
 
-export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
+export const TEMPLATE_SPAWN = { x: 0, y: 70, z: 0 };
 
 // ===== 规则常量 =====
 /** 黑贴目(目) */
