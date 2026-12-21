@@ -21,6 +21,7 @@ import { stripSectionCodes } from "../../shared/minigame-core/text";
 import type { MinigameRuntime } from "../../shared/minigame-core/runtime";
 import { getCChessConfig, openCChessConfig } from "./cchess-config";
 import {
+  BOARD_TRANSPOSED,
   COLS,
   defaultLayout,
   DRAW_ITEM,
@@ -29,6 +30,7 @@ import {
   OVERVIEW_TAG,
   PIECES,
   RESIGN_ITEM,
+  ROOM_COUNT,
   ROWS,
   SLOT_DRAW,
   SLOT_OPERATE,
@@ -62,6 +64,27 @@ const PIECE_NAMES: Record<PieceType, string> = {
   black_jiang: "将", black_shi: "士", black_xiang: "象", black_ma: "马",
   black_ju: "车", black_pao: "炮", black_zu: "卒",
 };
+
+/** 逻辑格(row,col) → 世界方块坐标(转置棋盘:行沿 x、列沿 z) */
+function cellToWorld(
+  cfg: ReturnType<typeof getCChessConfig>,
+  row: number,
+  col: number,
+): { x: number; z: number } {
+  return BOARD_TRANSPOSED
+    ? { x: cfg.gridMinX + row, z: cfg.gridMinZ + col }
+    : { x: cfg.gridMinX + col, z: cfg.gridMinZ + row };
+}
+
+function worldToCell(
+  cfg: ReturnType<typeof getCChessConfig>,
+  x: number,
+  z: number,
+): { row: number; col: number } {
+  return BOARD_TRANSPOSED
+    ? { row: x - cfg.gridMinX, col: z - cfg.gridMinZ }
+    : { row: z - cfg.gridMinZ, col: x - cfg.gridMinX };
+}
 
 function colorOf(piece: PieceType): Color {
   return piece.startsWith("red") ? "red" : "black";
@@ -361,8 +384,9 @@ function spawnCellFrame(
   effect: string,
 ): void {
   try {
-    const gx = col;
-    const gz = row;
+    const p = cellToWorld(getCChessConfig(), row, col);
+    const gx = p.x;
+    const gz = p.z;
     for (let t = 0; t <= 1.0001; t += 0.25) {
       dim.spawnParticle(effect, { x: gx + t, y, z: gz });
       dim.spawnParticle(effect, { x: gx + t, y, z: gz + 1 });
@@ -399,8 +423,13 @@ function spawnMarkers(
       .roomPlayers(roomId)
       .find((p) => p !== undefined && p.id === id);
     if (!player) continue;
-    const row = Math.floor(player.location.z) - cfg.gridMinZ;
-    const col = Math.floor(player.location.x) - cfg.gridMinX;
+    const cell = worldToCell(
+      cfg,
+      Math.floor(player.location.x),
+      Math.floor(player.location.z),
+    );
+    const row = cell.row;
+    const col = cell.col;
     if (!inBoard(row, col)) continue;
     spawnCellFrame(dim, col, row, cfg.boardY + 1 + 0.1, "minecraft:balloon_gas_particle");
   }
@@ -532,8 +561,7 @@ function operateCell(
     x = hit.block.location.x;
     z = hit.block.location.z;
   }
-  const col = x - cfg.gridMinX;
-  const row = z - cfg.gridMinZ;
+  const { row, col } = worldToCell(cfg, x, z);
   return inBoard(row, col) ? { row, col } : null;
 }
 
@@ -603,33 +631,33 @@ function applyMove(
   // 世界同步(保留源棋子的朝向:placement_direction 状态还原到目标格)
   const dim = runtime.roomDim(roomId);
   const stoneY = cfg.boardY + 1;
-  const gx = (c: number) => c + cfg.gridMinX;
-  const gz = (r: number) => r + cfg.gridMinZ;
+  const fromPos = cellToWorld(cfg, from.row, from.col);
+  const toPos = cellToWorld(cfg, to.row, to.col);
   system.run(() => {
     try {
       const fromBlock = dim.getBlock({
-        x: gx(from.col),
+        x: fromPos.x,
         y: stoneY,
-        z: gz(from.row),
+        z: fromPos.z,
       });
       const facing = fromBlock?.permutation.getState(
         "minecraft:facing_direction",
       );
       dim.setBlockType(
-        { x: gx(from.col), y: stoneY, z: gz(from.row) },
+        { x: fromPos.x, y: stoneY, z: fromPos.z },
         "minecraft:air",
       );
       if (typeof facing === "string") {
         // 保留源棋子朝向
         dim.setBlockPermutation(
-          { x: gx(to.col), y: stoneY, z: gz(to.row) },
+          { x: toPos.x, y: stoneY, z: toPos.z },
           BlockPermutation.resolve(pieceId(piece), {
             "minecraft:facing_direction": facing,
           }),
         );
       } else {
         dim.setBlockType(
-          { x: gx(to.col), y: stoneY, z: gz(to.row) },
+          { x: toPos.x, y: stoneY, z: toPos.z },
           pieceId(piece),
         );
       }
@@ -881,6 +909,28 @@ export function makeCchessHooks(
 
 export function initCChess(getRuntime: () => MinigameRuntime): void {
   const runtime = getRuntime();
+
+  // 虚空保护:房间内玩家掉到 y<40 时传回准备点(棋盘上方)
+  system.runInterval(() => {
+    const cfg = getCChessConfig();
+    for (let roomId = 1; roomId <= ROOM_COUNT; roomId++) {
+      let players: Player[];
+      try {
+        players = runtime.roomPlayers(roomId);
+      } catch {
+        continue;
+      }
+      for (const player of players) {
+        try {
+          if (player.location.y < 40) {
+            runtime.teleportPlayer(roomId, player, cfg.prepSpawn);
+          }
+        } catch {
+          // 忽略
+        }
+      }
+    }
+  }, 20);
 
   // 计时轮询(1s):当前玩家减时,超时判负;求和确认期间暂停
   system.runInterval(() => {
