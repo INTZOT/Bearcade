@@ -144,6 +144,44 @@ function arenaMenu(player: Player, runtime: MinigameRuntime): void {
         ),
     },
     {
+      label: "场地矩形半宽 X",
+      open: () =>
+        openIntEditor(
+          player,
+          "场地矩形半宽 X(格)",
+          cfg.arenaHalfX,
+          (value) => {
+            cfg.arenaHalfX = value;
+            persist();
+          },
+          {
+            min: 4,
+            max: 63,
+            hint: "场地矩形白区的 x 方向半宽",
+            back,
+          },
+        ),
+    },
+    {
+      label: "场地矩形半深 Z",
+      open: () =>
+        openIntEditor(
+          player,
+          "场地矩形半深 Z(格)",
+          cfg.arenaHalfZ,
+          (value) => {
+            cfg.arenaHalfZ = value;
+            persist();
+          },
+          {
+            min: 4,
+            max: 63,
+            hint: "场地矩形白区的 z 方向半深",
+            back,
+          },
+        ),
+    },
+    {
       label: "观战台坐标",
       open: () =>
         openVec3Editor(
