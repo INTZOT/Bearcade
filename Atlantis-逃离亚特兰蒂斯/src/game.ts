@@ -15,6 +15,7 @@ import type { MinigameRuntime } from "../../shared/minigame-core/runtime";
 import { clearHudTitle } from "../../shared/minigame-core/scoreboardHud";
 import { loadGameConfig, saveGameConfig } from "../../shared/minigame-core/configStore";
 import { FLOOR_Y, PREP_PLATFORM } from "./board-config";
+import { ROOM_COUNT } from "./config";
 import {
   ATLANTIS_CONFIG_DEFAULTS,
   ACTION_ITEM,
@@ -551,6 +552,29 @@ export function initAtlantis(): void {
 
   // 10 tick(0.5 秒)检查一次:防御超时、离线代理(每 ~10 tick 走一步)、HUD 等
   system.runInterval(tickRooms, AGENT_STEP_INTERVAL_TICKS);
+
+  // 房间维度内持续夜视:等待开局与对局期间都保持;离开维度后最多残留几秒
+  system.runInterval(() => {
+    for (let roomId = 1; roomId <= ROOM_COUNT; roomId++) {
+      let players: Player[];
+      try {
+        players = roomDimension(roomId).getPlayers();
+      } catch {
+        continue;
+      }
+      for (const player of players) {
+        try {
+          player.addEffect("minecraft:night_vision", 60, {
+            amplifier: 0,
+            showParticles: false,
+          });
+        } catch {
+          // 忽略单个玩家失败
+        }
+      }
+    }
+  }, 20);
+
   console.warn("[Bearcade atlantis] 玩法事件已注册");
 }
 
