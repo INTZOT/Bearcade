@@ -23,6 +23,46 @@ const {
   migrateLegacyNumberClashConfig,
 } = await import(moduleUrl);
 
+const arenaBuild = await build({
+  absWorkingDir: root,
+  entryPoints: ["NumberClash-数战数决/src/arena.ts"],
+  bundle: true,
+  format: "esm",
+  platform: "node",
+  write: false,
+});
+const arenaUrl = `data:text/javascript;base64,${Buffer.from(arenaBuild.outputFiles[0].text).toString("base64")}`;
+const { itemPads, bombSpawnPositions, raceSpawnPositions, inArena } = await import(arenaUrl);
+const tabletop = {
+  prepSpawn: { x: 0, y: 81, z: 21 },
+  arenaCenter: { x: 0, y: 80, z: 0 },
+  floorY: 80,
+  arenaRadius: 19,
+  arenaHalfX: 22,
+  arenaHalfZ: 17,
+  spectateSpot: { x: 0, y: 97, z: -30 },
+};
+
+test("the saved map's rectangular tabletop includes the real floor corners", () => {
+  assert.equal(inArena(tabletop, 22, 17), true);
+  assert.equal(inArena(tabletop, -22, -17), true);
+  assert.equal(inArena(tabletop, 22.6, 0), false);
+  assert.equal(inArena(tabletop, 0, 17.6), false);
+});
+
+test("tabletop spawns and refreshed items use standing height Y=81", () => {
+  const positions = [
+    ...itemPads(tabletop),
+    ...bombSpawnPositions(tabletop, 16),
+    ...raceSpawnPositions(tabletop, "red", 8),
+    ...raceSpawnPositions(tabletop, "blue", 8),
+  ];
+  assert.ok(positions.length > 30);
+  assert.ok(positions.every((position) => position.y === 81));
+  assert.ok(positions.every((position) => inArena(tabletop, position.x, position.z)));
+});
+
+
 test("registers a newer gameplay pack so old installed dev packs cannot shadow it", () => {
   const pack = packsConfig.packs.find((item) => item.id === "numclash");
   assert.deepEqual(pack?.version, [0, 0, 2]);

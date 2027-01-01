@@ -49,19 +49,19 @@ export interface Region {
 
 // ===== 场地坐标(待模板场地建好后填写) =====
 // 模板复制起始点/终点(引擎结构上限 64×384×64,纵向取满为 y -64~319)
-export const TEMPLATE_FROM = { x: -12, y: -64, z: -12 };
-export const TEMPLATE_TO = { x: 12, y: 319, z: 12 };
+export const TEMPLATE_FROM = { x: -72, y: 63, z: -55 };
+export const TEMPLATE_TO = { x: 82, y: 126, z: 57 };
 // 每个房间维度内放置场地的原点坐标(结构 from 角落在该位置)
-export const ROOM_COPY_ORIGIN = { x: -12, y: -64, z: -12 };
+export const ROOM_COPY_ORIGIN = { x: -72, y: 63, z: -55 };
 // 准备房间坐标:与场地位于同一房间维度的不同位置,随 game.register 上报给 Core
-export const PREP_SPAWN = { x: 0, y: 0, z: 0 };
+export const PREP_SPAWN = { x: 0, y: 91, z: 0 };
 // 常加载区域:只需覆盖实际内容,不要整列 384 层(节省每包 chunk 上限)
-export const TICKING_FROM = { x: -12, y: -1, z: -12 };
-export const TICKING_TO = { x: 12, y: 65, z: 12 };
+export const TICKING_FROM = { x: -72, y: 63, z: -55 };
+export const TICKING_TO = { x: 82, y: 126, z: 57 };
 // 从模板捕获的结构标识
 export const STRUCTURE_ID = "bearcade:pigcatcher_room";
 // 开发命令 /bearcade:tmp tp pigcatcher 进入模板维度的落点
-export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
+export const TEMPLATE_SPAWN = { x: 0, y: 95, z: 0 };
 // 开局站位(占位,实际按队伍出生点传送)
 
 // ===== 运行时可配置项(供 /bearcade:config 修改,持久化优先) =====
@@ -80,23 +80,23 @@ export interface PigConfig {
 }
 
 const TEAM_SPAWNS_DEFAULT: Record<Team, Vec3> = {
-  red: { x: -10, y: 65, z: 0 },
-  yellow: { x: 0, y: 65, z: -10 },
-  blue: { x: 10, y: 65, z: 0 },
-  green: { x: 0, y: 65, z: 10 },
+  red: { x: 0, y: 91, z: -12 },
+  yellow: { x: 12, y: 91, z: 0 },
+  blue: { x: 0, y: 91, z: 12 },
+  green: { x: -12, y: 91, z: 0 },
 };
 
 const CORES_DEFAULT: Record<Team, Region> = {
-  red: { from: { x: -10, y: 64, z: -2 }, to: { x: -7, y: 66, z: 2 } },
-  yellow: { from: { x: -2, y: 64, z: -10 }, to: { x: 2, y: 66, z: -7 } },
-  blue: { from: { x: 7, y: 64, z: -2 }, to: { x: 10, y: 66, z: 2 } },
-  green: { from: { x: -2, y: 64, z: 7 }, to: { x: 2, y: 66, z: 10 } },
+  red: { from: { x: -3, y: 90, z: -15 }, to: { x: 3, y: 93, z: -9 } },
+  yellow: { from: { x: 9, y: 90, z: -3 }, to: { x: 15, y: 93, z: 3 } },
+  blue: { from: { x: -3, y: 90, z: 9 }, to: { x: 3, y: 93, z: 15 } },
+  green: { from: { x: -15, y: 90, z: -3 }, to: { x: -9, y: 93, z: 3 } },
 };
 
 export const PIG_CONFIG_DEFAULTS: PigConfig = {
   prepSpawn: PREP_SPAWN,
   mapBoundary: { from: TEMPLATE_FROM, to: TEMPLATE_TO },
-  pigSpawn: { x: 0, y: 65, z: 0 },
+  pigSpawn: { x: 0, y: 91, z: 0 },
   pigInitialCount: PIG_INITIAL_COUNT,
   pigSpawnBatch: PIG_SPAWN_BATCH,
   pigRespawnIntervalTicks: PIG_RESPAWN_INTERVAL_TICKS,

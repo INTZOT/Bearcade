@@ -15,23 +15,25 @@ export const MAX_PLAYERS = 2;
 export const PARTY_AVAILABLE = false;
 
 // ===== 场地坐标(模板建好后按实际校准) =====
-export const TEMPLATE_FROM = { x: -7, y: -64, z: -7 };
-export const TEMPLATE_TO = { x: 7, y: 319, z: 7 };
-export const ROOM_COPY_ORIGIN = { x: -7, y: -64, z: -7 };
-export const PREP_SPAWN = { x: 0, y: 0, z: 0 };
-export const TICKING_FROM = { x: -7, y: -1, z: -7 };
-export const TICKING_TO = { x: 7, y: 65, z: 7 };
+export const TEMPLATE_FROM = { x: -43, y: 40, z: -44 };
+export const TEMPLATE_TO = { x: 44, y: 89, z: 27 };
+export const ROOM_COPY_ORIGIN = { x: -43, y: 40, z: -44 };
+export const PREP_SPAWN = { x: 0, y: 61.5, z: 0 };
+export const TICKING_FROM = { x: -43, y: 40, z: -44 };
+export const TICKING_TO = { x: 44, y: 89, z: 27 };
 export const STRUCTURE_ID = "bearcade:cchess_room";
-export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
+export const TEMPLATE_SPAWN = { x: 0, y: 70, z: 0 };
 
 // ===== 棋盘(9 列 × 10 行)=====
-export const BOARD_Y = 63; // 棋盘方块所在 y(棋子位于 boardY + 1)
-export const GRID_MIN_X = 0;
-export const GRID_MAX_X = 8; // 9 列
-export const GRID_MIN_Z = 0;
-export const GRID_MAX_Z = 9; // 10 行
-export const COLS = GRID_MAX_X - GRID_MIN_X + 1; // 9
-export const ROWS = GRID_MAX_Z - GRID_MIN_Z + 1; // 10
+export const BOARD_Y = 60; // 棋盘方块所在 y(棋子位于 boardY + 1)
+export const GRID_MIN_X = -5;
+export const GRID_MAX_X = 4; // 9 列
+export const GRID_MIN_Z = -4;
+export const GRID_MAX_Z = 4; // 10 行
+// 新图棋盘为转置布局(x 方向 10 行、z 方向 9 列),红方在 x 正侧
+export const BOARD_TRANSPOSED = true;
+export const COLS = 9;
+export const ROWS = 10;
 
 // 红方在 z 大侧(GRID_MAX_Z),黑方在 z 小侧(GRID_MIN_Z)
 export const RED_SIDE_Z = GRID_MAX_Z;
@@ -118,8 +120,8 @@ export const CCHESS_CONFIG_DEFAULTS: CChessConfig = {
   gridMaxX: GRID_MAX_X,
   gridMinZ: GRID_MIN_Z,
   gridMaxZ: GRID_MAX_Z,
-  redStart: { x: 4, y: 65, z: 7 },
-  blackStart: { x: 4, y: 65, z: 2 },
+  redStart: { x: 3, y: 61, z: 0 },
+  blackStart: { x: -4, y: 61, z: 0 },
   overviewHeight: 24,
   clockTicks: 10 * 60 * 20, // 默认每方 10 分钟
 };

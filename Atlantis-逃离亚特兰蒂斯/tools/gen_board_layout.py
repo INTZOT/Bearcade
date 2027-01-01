@@ -277,18 +277,18 @@ def interior_ids(cells: list[dict], rows: list[list[int]]) -> list[int]:
 
 
 def content_bounds(cells: list[dict]) -> dict:
-    """地图实际内容的包围盒(全部地板 + 1 格屏障圈 + 平台 1 格栏杆 + 灯柱)。"""
+    """棋盘/安全岛内容的包围盒(全部地板 + 1 格屏障圈 + 灯柱;不含准备平台)。"""
     min_x = min(cell["x0"] for cell in cells) - 1
     max_x = max(cell["x0"] for cell in cells) + CELL_SIZE - 1 + 1
     min_z = min(cell["z0"] for cell in cells) - 1
     max_z = max(cell["z0"] for cell in cells) + CELL_SIZE - 1 + 1
     return {
-        "x0": min(min_x, PREP_PLATFORM["x0"] - 1),
-        "x1": max(max_x, PREP_PLATFORM["x1"] + 1),
+        "x0": min_x,
+        "x1": max_x,
         "y0": FLOOR_Y - 1,
         "y1": LAMP_TOP_Y,
-        "z0": min(min_z, PREP_PLATFORM["z0"] - 1),
-        "z1": max(max_z, PREP_PLATFORM["z1"] + 1),
+        "z0": min_z,
+        "z1": max_z,
     }
 
 

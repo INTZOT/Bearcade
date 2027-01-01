@@ -57,6 +57,8 @@ runtime = new MinigameRuntime(
     roomCopyOrigin: ROOM_COPY_ORIGIN,
     tickingFrom: TICKING_FROM,
     tickingTo: TICKING_TO,
+    // 房间场地已预铺,加载时不做模板捕获/重置
+    resetRoomsOnLoad: false,
     structureId: STRUCTURE_ID,
     templateSpawn: TEMPLATE_SPAWN,
     lobbyDimensionId: LOBBY_DIMENSION_ID,
@@ -77,7 +79,7 @@ system.beforeEvents.startup.subscribe((event) => {
     event.customCommandRegistry.registerCommand(
       {
         name: "bearcade:numclash_buildmap",
-        description: "在模板维度生成数战数决场地(圆形竞技场+道具台+准备台+观战台)",
+        description: "在模板维度生成数战数决场地(矩形白区+屏障+准备台+观战台)",
         permissionLevel: CommandPermissionLevel.Any,
         cheatsRequired: false,
       },

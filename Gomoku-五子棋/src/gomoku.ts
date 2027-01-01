@@ -23,6 +23,7 @@ import {
 } from "../../shared/minigame-core/scoreboardHud";
 import { getGomokuConfig, openGomokuConfig } from "./gomoku-config";
 import {
+  ROOM_COUNT,
   STONE_BLACK,
   STONE_WHITE,
   type GomokuConfig,
@@ -699,6 +700,28 @@ function registerOverviewAimAssist(): void {
 export function initGomoku(getRuntime: () => MinigameRuntime): void {
   const runtime = getRuntime();
   registerOverviewAimAssist();
+
+  // 虚空保护:房间内玩家掉出地图(y<0)时传回准备点(棋盘上方)
+  system.runInterval(() => {
+    const cfg = getGomokuConfig();
+    for (let roomId = 1; roomId <= ROOM_COUNT; roomId++) {
+      let players: Player[];
+      try {
+        players = runtime.roomPlayers(roomId);
+      } catch {
+        continue;
+      }
+      for (const player of players) {
+        try {
+          if (player.location.y < 0) {
+            runtime.teleportPlayer(roomId, player, cfg.prepSpawn);
+          }
+        } catch {
+          // 忽略
+        }
+      }
+    }
+  }, 20);
 
   // 俯瞰选中格粒子提示(0.25s 轮询,跟随玩家脚下格)
   system.runInterval(() => {
