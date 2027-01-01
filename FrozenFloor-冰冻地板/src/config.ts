@@ -54,8 +54,6 @@ export interface FrozenFloorConfig {
   outerRadius: number;
   /** 每轮融化间隔(秒) */
   meltIntervalSeconds: number;
-  /** 融化动画时长(秒),期间逐块消失 */
-  meltAnimationSeconds: number;
   /** 总共融化次数 */
   meltTimes: number;
   /** 各阶段 [内半径, 外半径] 表(优先于 innerExpand/outerShrink) */
@@ -85,7 +83,6 @@ export const FROZENFLOOR_CONFIG_DEFAULTS: FrozenFloorConfig = {
   innerRadius: 6,
   outerRadius: 28,
   meltIntervalSeconds: 30,
-  meltAnimationSeconds: 3,
   meltTimes: 6,
   stageRadii: [[6, 28], [8, 25], [9, 23], [10, 21], [11, 19], [12, 17], [14, 17]],
   outerShrinkPerMelt: 2,

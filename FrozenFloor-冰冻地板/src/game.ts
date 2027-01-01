@@ -363,11 +363,8 @@ function processMelt(
   const cfg = getFrozenFloorConfig();
   const dim = runtime.roomDim(roomId);
   const ringY = Math.floor(cfg.ringY);
-  const totalTicks = Math.max(1, Math.round(cfg.meltAnimationSeconds * 20));
-  const total = session.meltQueue.length;
-  const batchSize = Math.max(1, Math.ceil(total / totalTicks));
-  const end = Math.min(total, session.meltIndex + batchSize);
-  for (let i = session.meltIndex; i < end; i++) {
+  // 一次性清掉本轮融化区域的整列冰层,避免动画批次或坐标偏差只削掉表面。
+  for (let i = 0; i < session.meltQueue.length; i++) {
     const pos = session.meltQueue[i];
     try {
       // 整圈 7 层冰一起清除(对应 icea~iceg 阶段)
@@ -394,16 +391,14 @@ function processMelt(
       // 忽略
     }
   }
-  session.meltIndex = end;
-  if (session.meltIndex >= total) {
-    session.melting = false;
-    session.meltStage++;
-    session.nextMeltTick = system.currentTick + cfg.meltIntervalSeconds * 20;
-    runtime.announce(
-      roomId,
-      `§a第 ${session.meltStage}/${cfg.meltTimes} 轮融化结束,场地已缩小!`,
-    );
-  }
+  session.meltIndex = session.meltQueue.length;
+  session.melting = false;
+  session.meltStage++;
+  session.nextMeltTick = system.currentTick + cfg.meltIntervalSeconds * 20;
+  runtime.announce(
+    roomId,
+    `§a第 ${session.meltStage}/${cfg.meltTimes} 轮融化结束,场地已缩小!`,
+  );
 }
 
 // ===== 观战维护 =====

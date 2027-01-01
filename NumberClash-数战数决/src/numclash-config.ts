@@ -30,6 +30,26 @@ export function getNumberClashConfig(): NumberClashConfig {
 
 export function loadNumberClashConfig(): void {
   cfg = loadGameConfig(GAME_ID, NUMBERCLASH_CONFIG_DEFAULTS);
+  // 旧版默认值把竞赛场地建在桌下(Y=64)。把尚未人工改动的旧坐标
+  // 迁移到桌面顶层(Y=80),避免动态属性继续覆盖新版默认值。
+  let migrated = false;
+  if (cfg.floorY === 64) {
+    cfg.floorY = 80;
+    migrated = true;
+  }
+  if (cfg.arenaCenter.y === 64) {
+    cfg.arenaCenter = { ...cfg.arenaCenter, y: 80 };
+    migrated = true;
+  }
+  if (cfg.prepSpawn.y === 65) {
+    cfg.prepSpawn = { ...cfg.prepSpawn, y: 81 };
+    migrated = true;
+  }
+  if (cfg.spectateSpot.y === 65) {
+    cfg.spectateSpot = { ...cfg.spectateSpot, y: 81 };
+    migrated = true;
+  }
+  if (migrated) persist();
 }
 
 function persist(): void {

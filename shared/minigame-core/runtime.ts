@@ -1031,26 +1031,33 @@ export class MinigameRuntime {
       } catch (error) {
         this.log(`房间 ${roomId} 结算清理钩子异常(继续送玩家回大厅)`, error);
       }
-      for (let attempt = 0; attempt < 3; attempt++) {
+      let returnAttempt = 0;
+      while (!playersReturned) {
         playersReturned = this.returnRoomPlayers(roomId);
         if (playersReturned) break;
-        if (attempt < 2) await system.waitTicks(20);
-      }
-      if (!playersReturned) {
-        this.log(
-          `房间 ${roomId} 自动退出重试后仍有玩家未返回大厅,先保留房间为初始化中`,
-        );
+        returnAttempt += 1;
+        if (returnAttempt === 1 || returnAttempt % 10 === 0) {
+          this.log(
+            `房间 ${roomId} 仍有玩家未返回大厅,继续自动退出重试(第 ${returnAttempt} 次)`,
+          );
+        }
+        await system.waitTicks(20);
       }
       if (playersReturned && this.config.resetArenaOnGameEnd === false) {
         // 静态场地只在 /tmp ap 时重建。
         resetOk = true;
-      } else if (playersReturned) {
-        for (let attempt = 1; attempt <= 2 && !resetOk; attempt++) {
+      } else {
+        let resetAttempt = 0;
+        while (!resetOk) {
+          resetAttempt += 1;
           try {
             await this.resetRoomsFromTemplate([roomId]);
             resetOk = true;
           } catch (error) {
-            this.log(`房间 ${roomId} 场地重置失败(第 ${attempt} 次)`, error);
+            if (resetAttempt === 1 || resetAttempt % 5 === 0) {
+              this.log(`房间 ${roomId} 场地重置失败,继续重试(第 ${resetAttempt} 次)`, error);
+            }
+            await system.waitTicks(20);
           }
         }
       }

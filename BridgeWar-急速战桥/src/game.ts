@@ -19,7 +19,6 @@ import {
 import { getBridgeConfig, openBridgeConfig } from "./bridge-config";
 import { applyLoadout, clearPlayerInventory } from "./loadout";
 import {
-  ROUND_END_DELAY_TICKS,
   BRIDGE_WOOLS,
   SPAWN_PROTECT_RADIUS,
 } from "./config";
@@ -36,6 +35,7 @@ interface Session {
   scores: { red: number; blue: number };
   target: number;
   roundActive: boolean;
+  placedBlocks: Set<string>;
 }
 
 const sessions = new Map<number, Session>();
@@ -117,6 +117,30 @@ function clearFieldEntities(
         `[Bearcade bridgewar] 清理实体失败(${entity.typeId})`,
         error,
       );
+    }
+  }
+}
+
+function clearPlacedBlocks(
+  runtime: MinigameRuntime,
+  roomId: number,
+  session: Session,
+): void {
+  const dim = runtime.roomDim(roomId);
+  for (const key of [...session.placedBlocks]) {
+    const [x, y, z] = key.split(",").map(Number);
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) {
+      session.placedBlocks.delete(key);
+      continue;
+    }
+    try {
+      const block = dim.getBlock({ x, y, z });
+      if (block && BRIDGE_WOOLS.includes(block.typeId)) {
+        dim.setBlockType({ x, y, z }, "minecraft:air");
+      }
+      session.placedBlocks.delete(key);
+    } catch (error) {
+      console.warn(`[Bearcade bridgewar] 清除本回合搭桥方块失败 ${key}`, error);
     }
   }
 }
@@ -218,8 +242,16 @@ async function startRound(
     return;
   }
   try {
+    clearPlacedBlocks(runtime, roomId, session);
     clearFieldEntities(runtime, roomId);
     await runtime.resetRoom(roomId);
+    // 玩家可能在异步复制模板时离开并触发结算;旧回合不可再把玩家拉回场内。
+    if (
+      runtime.getPhase(roomId) !== "running" ||
+      sessions.get(roomId) !== session
+    ) {
+      return;
+    }
     session.roundActive = true;
 
     for (const player of runtime.roomPlayers(roomId)) {
@@ -259,12 +291,12 @@ async function startRound(
   }
 }
 
-async function scoreRound(
+function scoreRound(
   runtime: MinigameRuntime,
   roomId: number,
   session: Session,
   team: Team,
-): Promise<void> {
+): void {
   if (!session.roundActive) return;
   session.roundActive = false;
   session.scores[team] += 1;
@@ -282,9 +314,33 @@ async function scoreRound(
     );
     return;
   }
-  system.runTimeout(() => {
-    void startRound(runtime, roomId, session);
-  }, ROUND_END_DELAY_TICKS);
+  system.run(() => {
+    if (
+      runtime.getPhase(roomId) !== "running" ||
+      sessions.get(roomId) !== session
+    ) {
+      return;
+    }
+    clearPlacedBlocks(runtime, roomId, session);
+    clearFieldEntities(runtime, roomId);
+    for (const player of runtime.roomPlayers(roomId)) {
+      const playerTeam = teamOf(session, player.id);
+      if (!playerTeam) continue;
+      player.setGameMode(GameMode.Survival);
+      runtime.teleportPlayer(roomId, player, teamSpawn(playerTeam));
+      player.setSpawnPoint({
+        dimension: runtime.roomDim(roomId),
+        x: teamSpawn(playerTeam).x,
+        y: teamSpawn(playerTeam).y,
+        z: teamSpawn(playerTeam).z,
+      });
+      applyLoadout(playerTeam, player);
+      setTeamName(player, playerTeam);
+    }
+    session.roundActive = true;
+    runtime.announce(roomId, "§a新回合开始!双方已回到出生点,桥面已清空。");
+    updateHud(runtime, roomId, session);
+  });
 }
 
 function assignTeams(players: Player[]): Session["teams"] {
@@ -317,6 +373,7 @@ export function makeGameHooks(
         scores: { red: 0, blue: 0 },
         target: getBridgeConfig().winScore,
         roundActive: false,
+        placedBlocks: new Set(),
       };
       sessions.set(roomId, session);
       ensureObjective(roomId, session.target);
@@ -336,6 +393,8 @@ export function makeGameHooks(
     },
     onBeforeReset(roomId) {
       const runtime = getRuntime();
+      const session = sessions.get(roomId);
+      if (session) clearPlacedBlocks(runtime, roomId, session);
       for (const player of runtime.roomPlayers(roomId)) {
         clearPlayerInventory(player);
         player.setGameMode(GameMode.Adventure);
@@ -378,6 +437,24 @@ export function makeGameHooks(
 }
 
 export function initBridgeWar(getRuntime: () => MinigameRuntime): void {
+  // 记录允许放置的红/蓝羊毛,得分后立即只清除本局搭出的桥。
+  world.afterEvents.playerPlaceBlock.subscribe((event) => {
+    const runtime = getRuntime();
+    const roomId = runtime.roomIdFromDimension(event.dimension.id);
+    if (roomId === undefined) return;
+    const session = sessions.get(roomId);
+    const block = event.block;
+    if (
+      !session?.roundActive ||
+      !BRIDGE_WOOLS.includes(block.typeId) ||
+      !inMapBoundary(block.location)
+    ) {
+      return;
+    }
+    const loc = block.location;
+    session.placedBlocks.add(`${Math.floor(loc.x)},${Math.floor(loc.y)},${Math.floor(loc.z)}`);
+  });
+
   // 死亡复活:回基地、回满血、应用装备
   world.afterEvents.playerSpawn.subscribe((event) => {
     const runtime = getRuntime();

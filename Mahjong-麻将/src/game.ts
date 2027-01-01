@@ -120,6 +120,18 @@ const SEAT_ASSIGN_ORDER = [0, 1, 2, 3];
 const SEAT_TO_WALL = [2, 1, 0, 3];
 
 const sessions = new Map<number, RoomSession>();
+const SATURATION_EFFECT = "minecraft:saturation";
+
+function applyMahjongSaturation(player: Player): void {
+  try {
+    player.addEffect(SATURATION_EFFECT, 40, {
+      amplifier: 0,
+      showParticles: false,
+    });
+  } catch (error) {
+    console.warn(`[Bearcade Mahjong] ${player.name} 的饱和效果刷新失败`, error);
+  }
+}
 
 function getSession(roomId: number): RoomSession | undefined {
   return sessions.get(roomId);
@@ -3417,6 +3429,9 @@ export function initMahjong(getRuntime: () => MinigameRuntime): void {
     const runtime = getRuntime();
     for (const [roomId, session] of sessions) {
       const players = physicalPlayers(runtime, roomId);
+      if (session.started) {
+        for (const player of players) applyMahjongSaturation(player);
+      }
       if (players.length === 0 && session.started) {
         runtime.endGame(roomId, "房间内没有玩家");
         continue;
@@ -3475,6 +3490,7 @@ export function makeMahjongHooks(
         player.setGameMode(
           session.presetName ? GameMode.Adventure : GameMode.Survival,
         );
+        applyMahjongSaturation(player);
         clearAllPlayerItems(player);
         giveItem(player, "minecraft:brick", "§e红砖·立牌");
         giveItem(player, "minecraft:netherbrick", "§e下界砖·暗牌");
@@ -3551,6 +3567,11 @@ export function makeMahjongHooks(
         }
         for (const player of runtime.roomPlayers(roomId)) {
           player.setGameMode(GameMode.Adventure);
+          try {
+            player.removeEffect(SATURATION_EFFECT);
+          } catch {
+            // Core 返回大厅时也会清理所有效果
+          }
           clearHudTitle(player);
         }
         clearSession(roomId);

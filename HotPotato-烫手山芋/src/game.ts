@@ -64,13 +64,15 @@ interface HotPotatoSession {
   fuseEndTick: number;
   nextPassTick: number;
   ended: boolean;
-  marker?: TextPrimitive;
+  markers: Map<string, TextPrimitive>;
+  originalNameTags: Map<string, string>;
   lastHudTick: number;
   lastActionbarTick: number;
   lastExplosionMessage: number;
 }
 
 const sessions = new Map<number, HotPotatoSession>();
+const speedEffectWarnings = new Set<string>();
 let getRuntimeRef: (() => MinigameRuntime) | undefined;
 let initialized = false;
 
@@ -186,9 +188,30 @@ function applyRoomEffects(player: Player, speedAmplifier?: number): void {
         amplifier: speedAmplifier,
         showParticles: false,
       });
+      const active = player.getEffect(SPEED_EFFECT);
+      if (!active || active.amplifier !== speedAmplifier) {
+        const key = `${player.id}:${speedAmplifier}`;
+        if (!speedEffectWarnings.has(key)) {
+          speedEffectWarnings.add(key);
+          console.warn(
+            `[Bearcade HotPotato] ${player.name} 的速度效果未按预期生效 (minecraft:speed, requested=${speedAmplifier}, active=${active?.amplifier ?? "none"})`,
+          );
+        }
+      } else {
+        speedEffectWarnings.delete(`${player.id}:${speedAmplifier}`);
+      }
     }
-  } catch {
-    // 忽略
+  } catch (error) {
+    if (speedAmplifier !== undefined) {
+      const key = `${player.id}:${speedAmplifier}`;
+      if (!speedEffectWarnings.has(key)) {
+        speedEffectWarnings.add(key);
+        console.warn(
+          `[Bearcade HotPotato] ${player.name} 的速度效果调用失败 (minecraft:speed, amplifier=${speedAmplifier})`,
+          error,
+        );
+      }
+    }
   }
 }
 
@@ -222,31 +245,89 @@ function currentFuseSeconds(session: HotPotatoSession): number {
 // 持有者红名标记
 // ============================================================
 
-function removeMarker(session: HotPotatoSession): void {
+function restoreNameTag(session: HotPotatoSession, playerId: string, player?: Player): void {
+  if (player) {
+    try {
+      player.nameTag = session.originalNameTags.get(playerId) ?? player.name;
+    } catch {
+      // 玩家可能已失效
+    }
+  }
+  session.originalNameTags.delete(playerId);
+}
+
+function removePlayerMarker(
+  session: HotPotatoSession,
+  playerId: string,
+  player?: Player,
+): void {
   try {
-    session.marker?.remove();
+    session.markers.get(playerId)?.remove();
   } catch {
     // 标记已失效
   }
-  session.marker = undefined;
+  session.markers.delete(playerId);
+  restoreNameTag(session, playerId, player);
 }
 
-function setHolderMarker(session: HotPotatoSession, player: Player): void {
-  removeMarker(session);
-  try {
-    const shape = new TextPrimitive(
-      { x: 0, y: 2.2, z: 0 },
-      `§c${displayName(player)}`,
-    );
-    shape.attachedTo = player;
-    shape.depthTest = false;
-    shape.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 };
-    shape.color = { red: 1, green: 0.2, blue: 0.2, alpha: 1 };
-    shape.scale = 0.8;
-    world.primitiveShapesManager.addText(shape, player.dimension);
-    session.marker = shape;
-  } catch (error) {
-    console.warn("[Bearcade HotPotato] 创建红名标记失败", error);
+function removeMarker(session: HotPotatoSession): void {
+  for (const [playerId, marker] of session.markers) {
+    try {
+      marker.remove();
+    } catch {
+      // 标记已失效
+    }
+    const player = world.getAllPlayers().find((candidate) => candidate.id === playerId);
+    restoreNameTag(session, playerId, player);
+  }
+  session.markers.clear();
+  for (const playerId of [...session.originalNameTags.keys()]) {
+    const player = world.getAllPlayers().find((candidate) => candidate.id === playerId);
+    restoreNameTag(session, playerId, player);
+  }
+}
+
+/** 用附着于玩家实体的 TextPrimitive 显示名字,潜行时也保持可见。 */
+function refreshPlayerMarkers(
+  session: HotPotatoSession,
+  players = safeRoomPlayers(session.roomId),
+): void {
+  const online = new Set(players.map((player) => player.id));
+  for (const [playerId] of session.markers) {
+    if (!online.has(playerId)) {
+      const player = world.getAllPlayers().find((candidate) => candidate.id === playerId);
+      removePlayerMarker(session, playerId, player);
+    }
+  }
+
+  for (const player of players) {
+    try {
+      let shape = session.markers.get(player.id);
+      if (!shape) {
+        session.originalNameTags.set(player.id, player.nameTag);
+        player.nameTag = "";
+        shape = new TextPrimitive(
+          { x: 0, y: 2.25, z: 0 },
+          displayName(player),
+        );
+        shape.attachedTo = player;
+        shape.depthTest = false;
+        shape.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 };
+        world.primitiveShapesManager.addText(shape, player.dimension);
+        session.markers.set(player.id, shape);
+      }
+      const isHolder = session.holderId === player.id;
+      const isAlive = session.alive.has(player.id);
+      shape.setText(displayName(player));
+      shape.color = isHolder
+        ? { red: 1, green: 0.2, blue: 0.2, alpha: 1 }
+        : isAlive
+          ? { red: 1, green: 1, blue: 1, alpha: 1 }
+          : { red: 0.65, green: 0.65, blue: 0.65, alpha: 1 };
+      shape.scale = isHolder ? 1.15 : 0.9;
+    } catch (error) {
+      console.warn(`[Bearcade HotPotato] 创建/更新 ${player.name} 的名字标记失败`, error);
+    }
   }
 }
 
@@ -314,7 +395,7 @@ function assignHolder(session: HotPotatoSession, player: Player): void {
   clearPotatoes(player);
   givePotatoes(player);
   applyRoomEffects(player, CHASER_SPEED);
-  setHolderMarker(session, player);
+  refreshPlayerMarkers(session);
 }
 
 function pickAlivePlayer(session: HotPotatoSession): Player | undefined {
@@ -475,9 +556,9 @@ function handlePlayerGone(session: HotPotatoSession, playerId: string): void {
   session.alive.delete(playerId);
   if (wasHolder) {
     session.holderId = undefined;
-    removeMarker(session);
   }
   const player = world.getAllPlayers().find((p) => p.id === playerId);
+  removePlayerMarker(session, playerId, player);
   if (player) {
     clearPotatoes(player);
     applyRoomEffects(player);
@@ -616,14 +697,18 @@ function startGame(roomId: number, players: Player[]): void {
   }
   const names = new Map<string, string>();
   const alive = new Set<string>();
+  const originalNameTags = new Map<string, string>();
   for (const player of players) {
     names.set(player.id, displayName(player));
+    originalNameTags.set(player.id, player.nameTag);
     alive.add(player.id);
   }
   const session: HotPotatoSession = {
     roomId,
     alive,
     names,
+    markers: new Map(),
+    originalNameTags,
     round: 1,
     fuseEndTick: system.currentTick,
     nextPassTick: 0,
@@ -633,6 +718,7 @@ function startGame(roomId: number, players: Player[]): void {
     lastExplosionMessage: -1,
   };
   sessions.set(roomId, session);
+  refreshPlayerMarkers(session, players);
 
   players.forEach((player, index) => {
     try {
@@ -754,6 +840,36 @@ export function initHotPotato(getRuntime: () => MinigameRuntime): void {
       if (Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) > cfg.passRange) {
         return;
       }
+
+      // 房间内会取消实际伤害,因此手动补足原版攻击的击退与受击反馈。
+      let dx = b.x - a.x;
+      let dz = b.z - a.z;
+      let horizontalLength = Math.hypot(dx, dz);
+      if (horizontalLength < 0.001) {
+        const look = attacker.getViewDirection();
+        dx = look.x;
+        dz = look.z;
+        horizontalLength = Math.hypot(dx, dz) || 1;
+      }
+      try {
+        target.applyKnockback(
+          { x: (dx / horizontalLength) * 0.48, z: (dz / horizontalLength) * 0.48 },
+          0.22,
+        );
+      } catch (error) {
+        console.warn("[Bearcade HotPotato] 攻击击退失败", error);
+      }
+      try {
+        target.dimension.playSound("game.player.hurt", target.location);
+        target.dimension.spawnParticle("minecraft:critical_hit_emitter", {
+          x: target.location.x,
+          y: target.location.y + 1,
+          z: target.location.z,
+        });
+      } catch (error) {
+        console.warn("[Bearcade HotPotato] 攻击反馈粒子/音效失败", error);
+      }
+
       assignHolder(session, target);
       session.nextPassTick = system.currentTick + cfg.passCooldownTicks;
       refreshHud(session, safeRoomPlayers(roomId));

@@ -23,14 +23,14 @@ export const PARTY_AVAILABLE = true;
 
 // ===== 场地坐标(模板维度建好场地后可用 /bearcade:tmp sz numclash 调整捕获范围) =====
 // 模板范围:圆形场地半径 20 + 北侧准备台 + 南侧观战台,45×11×61,单块结构不超限
-export const TEMPLATE_FROM = { x: -22, y: 60, z: -30 };
-export const TEMPLATE_TO = { x: 22, y: 70, z: 30 };
-export const ROOM_COPY_ORIGIN = { x: -22, y: 60, z: -30 };
-// 准备台(Core 入房传送点):北侧独立平台,顶面 y=64
-export const PREP_SPAWN = { x: 0, y: 65, z: 27 };
+export const TEMPLATE_FROM = { x: -22, y: 76, z: -30 };
+export const TEMPLATE_TO = { x: 22, y: 90, z: 30 };
+export const ROOM_COPY_ORIGIN = { x: -22, y: 76, z: -30 };
+// 准备台(Core 入房传送点):北侧独立平台,顶面 y=80
+export const PREP_SPAWN = { x: 0, y: 81, z: 27 };
 // 常加载区域:覆盖场地/准备台/观战台
-export const TICKING_FROM = { x: -22, y: -1, z: -30 };
-export const TICKING_TO = { x: 22, y: 70, z: 30 };
+export const TICKING_FROM = { x: -22, y: 64, z: -30 };
+export const TICKING_TO = { x: 22, y: 90, z: 30 };
 export const STRUCTURE_ID = "bearcade:numclash_room";
 // /bearcade:tmp tp numclash 的落点(场地中心上方)
 export const TEMPLATE_SPAWN = { x: 0, y: 86, z: 0 };
@@ -112,10 +112,10 @@ export interface NumberClashConfig {
 
 export const NUMBERCLASH_CONFIG_DEFAULTS: NumberClashConfig = {
   prepSpawn: PREP_SPAWN,
-  arenaCenter: { x: 0, y: 64, z: 0 },
-  floorY: 64,
+  arenaCenter: { x: 0, y: 80, z: 0 },
+  floorY: 80,
   arenaRadius: 19,
-  spectateSpot: { x: 0, y: 65, z: -27 },
+  spectateSpot: { x: 0, y: 81, z: -27 },
   defaultMode: "bomb",
 
   bombStartSeconds: 12,
