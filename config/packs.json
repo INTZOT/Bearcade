@@ -163,6 +163,12 @@
       "description": "Bearcade 急速战桥小游戏包(玩法已实现,可运行)",
       "headerUuid": "1f434015-345b-4a9a-926d-2c1da5a29681",
       "moduleUuid": "309f53e1-8d31-452f-8110-979ea9cb1a71",
+      "dataModuleUuid": "c4786d2b-6689-416f-a27f-8937988c473e",
+      "version": [
+        0,
+        0,
+        2
+      ],
       "minEngineVersion": [
         1,
         26,
