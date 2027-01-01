@@ -2,7 +2,7 @@
 // 数战数决运行时配置(/bearcade:config numclash)
 // 所有数值均可在游戏内调整并持久化(动态属性),对局进行中禁止修改。
 // ============================================================
-import { type Player } from "@minecraft/server";
+import { world, type Player } from "@minecraft/server";
 import type { MinigameRuntime } from "../../shared/minigame-core/runtime";
 import {
   loadGameConfig,
@@ -21,6 +21,10 @@ import {
   type ModeId,
   type NumberClashConfig,
 } from "./config";
+import {
+  isLegacyNumberClashTemplateBounds,
+  migrateLegacyNumberClashConfig,
+} from "./numclash-migration";
 
 let cfg: NumberClashConfig = { ...NUMBERCLASH_CONFIG_DEFAULTS };
 
@@ -29,27 +33,24 @@ export function getNumberClashConfig(): NumberClashConfig {
 }
 
 export function loadNumberClashConfig(): void {
-  cfg = loadGameConfig(GAME_ID, NUMBERCLASH_CONFIG_DEFAULTS);
-  // 旧版默认值把竞赛场地建在桌下(Y=64)。把尚未人工改动的旧坐标
-  // 迁移到桌面顶层(Y=80),避免动态属性继续覆盖新版默认值。
-  let migrated = false;
-  if (cfg.floorY === 64) {
-    cfg.floorY = 80;
-    migrated = true;
+  const migration = migrateLegacyNumberClashConfig(
+    loadGameConfig(GAME_ID, NUMBERCLASH_CONFIG_DEFAULTS),
+  );
+  cfg = migration.config;
+  if (migration.changed) persist();
+
+  // 已保存的旧默认模板范围会覆盖运行时的新版默认值。
+  const boundsKey = `bearcade:template_bounds_${GAME_ID}`;
+  try {
+    const raw = world.getDynamicProperty(boundsKey);
+    if (typeof raw !== "string") return;
+    if (isLegacyNumberClashTemplateBounds(raw)) {
+      world.setDynamicProperty(boundsKey, undefined);
+      console.warn("[Bearcade numclash] 已将旧桌底模板范围迁移到桌面");
+    }
+  } catch (error) {
+    console.warn("[Bearcade numclash] 检查旧模板范围失败", error);
   }
-  if (cfg.arenaCenter.y === 64) {
-    cfg.arenaCenter = { ...cfg.arenaCenter, y: 80 };
-    migrated = true;
-  }
-  if (cfg.prepSpawn.y === 65) {
-    cfg.prepSpawn = { ...cfg.prepSpawn, y: 81 };
-    migrated = true;
-  }
-  if (cfg.spectateSpot.y === 65) {
-    cfg.spectateSpot = { ...cfg.spectateSpot, y: 81 };
-    migrated = true;
-  }
-  if (migrated) persist();
 }
 
 function persist(): void {

@@ -124,8 +124,12 @@ system.beforeEvents.startup.subscribe((event) => {
 
 world.afterEvents.worldLoad.subscribe(() => {
   loadNumberClashConfig();
-  runtime.config.prepSpawn = getNumberClashConfig().prepSpawn;
+  const config = getNumberClashConfig();
+  runtime.config.prepSpawn = config.prepSpawn;
   runtime.initWorld();
+  console.warn(
+    `[Bearcade numclash] 比赛地板 Y=${config.floorY},玩家和道具 Y=${config.floorY + 1},模板 Y=${runtime.config.templateFrom.y}..${runtime.config.templateTo.y}`,
+  );
   runtime.initEvents();
   initNumClash(getRuntime);
 });

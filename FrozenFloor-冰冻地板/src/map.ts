@@ -5,6 +5,7 @@
 // ============================================================
 import { type Dimension } from "@minecraft/server";
 import { getFrozenFloorConfig } from "./frozenfloor-config";
+import { ICE_LAYER_COUNT } from "./config";
 
 const AIR = "minecraft:air";
 const BLUE_ICE = "minecraft:blue_ice";
@@ -63,15 +64,16 @@ export function buildFrozenFloorMap(dim: Dimension): void {
     ringY + 8,
   );
 
-  // 蓝冰环:两层厚,顶部为 ringY,下层为 ringY-1
+  // 与原地图一致的七层蓝冰环,顶层为 ringY。
   for (let x = cx - outer - 1; x <= cx + outer + 1; x++) {
     for (let z = cz - outer - 1; z <= cz + outer + 1; z++) {
       const dx = x - cx;
       const dz = z - cz;
       const dist = Math.sqrt(dx * dx + dz * dz);
       if (dist >= inner && dist <= outer) {
-        setBlock(dim, x, ringY - 1, z, BLUE_ICE);
-        setBlock(dim, x, ringY, z, BLUE_ICE);
+        for (let depth = 0; depth < ICE_LAYER_COUNT; depth++) {
+          setBlock(dim, x, ringY - depth, z, BLUE_ICE);
+        }
       }
     }
   }

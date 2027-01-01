@@ -581,6 +581,11 @@
       "description": "Bearcade 冰冻地板小游戏包(环形蓝冰场+雪球互怼,玩法已实现)",
       "headerUuid": "8978bb6f-80dc-4af8-8741-966304bf3e57",
       "moduleUuid": "29d75370-8955-4bb6-af46-58602e954737",
+      "version": [
+        0,
+        0,
+        2
+      ],
       "minEngineVersion": [
         1,
         26,
@@ -899,6 +904,11 @@
       "description": "Bearcade 数战数决小游戏包(数字炸弹淘汰赛 + 数字拔河/数字定值团队竞速,三种模式)",
       "headerUuid": "cce93bfd-8c92-4af5-b403-70578c62c0f8",
       "moduleUuid": "c4b321b9-5349-4017-9cb1-36e86657514c",
+      "version": [
+        0,
+        0,
+        2
+      ],
       "minEngineVersion": [
         1,
         26,

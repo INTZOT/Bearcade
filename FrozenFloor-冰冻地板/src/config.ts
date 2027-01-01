@@ -8,6 +8,8 @@ import type { Vec3 } from "../../shared/minigame-core/types";
 export const GAME_ID = "frozenfloor";
 export const DISPLAY_NAME = "冰冻地板";
 export const PACK_ID = "8978bb6f-80dc-4af8-8741-966304bf3e57";
+/** 原地图中的圆环有七层蓝冰,从 ringY-6 延伸到 ringY。 */
+export const ICE_LAYER_COUNT = 7;
 export const IPC_CHANNEL = "bearcade:ipc";
 export const LOBBY_DIMENSION_ID = "minecraft:overworld";
 

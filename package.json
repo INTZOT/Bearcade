@@ -10,6 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check": "node scripts/check-packs.mjs",
     "check:clips": "node scripts/allstars-audit-clips.mjs",
+    "test:frozenfloor": "node --test FrozenFloor-冰冻地板/tools/melt-geometry.test.mjs",
+    "test:numclash": "node --test NumberClash-数战数决/tools/template-height.test.mjs",
     "build": "node scripts/build.mjs",
     "package": "node scripts/package.mjs",
     "deploy": "node scripts/deploy.mjs",
