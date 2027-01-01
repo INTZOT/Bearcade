@@ -27,11 +27,10 @@ import {
 import { clearAllPlayerItems } from "../../shared/minigame-core/playerItems";
 import { getFrozenFloorConfig, openFrozenFloorConfig } from "./frozenfloor-config";
 import type { FrozenFloorConfig } from "./config";
+import { meltIceBand } from "./melt";
 
 const SNOWBALL_ITEM = "minecraft:snowball";
 const SPECTATE_ITEM = "minecraft:spyglass";
-const BLUE_ICE = "minecraft:blue_ice";
-const AIR = "minecraft:air";
 
 const SPEC_OWNER_TAG = "bearcade:ff_spec_owner";
 const SPEC_TARGET_TAG = "bearcade:ff_spec_target";
@@ -50,8 +49,6 @@ interface Session {
   meltStage: number;
   nextMeltTick: number;
   melting: boolean;
-  meltQueue: { x: number; z: number }[];
-  meltIndex: number;
 }
 
 const sessions = new Map<number, Session>();
@@ -303,107 +300,41 @@ function updateHud(
 
 // ===== 融化逻辑 =====
 
-function collectMeltPositions(
-  cfg: FrozenFloorConfig,
-  runtime: MinigameRuntime,
-  roomId: number,
-  session: Session,
-): { x: number; z: number }[] {
-  const dim = runtime.roomDim(roomId);
-  const centerX = Math.floor(cfg.arenaCenter.x);
-  const centerZ = Math.floor(cfg.arenaCenter.z);
-  const ringY = Math.floor(cfg.ringY);
-  const current = radiiAt(cfg, session.meltStage);
-  const next = radiiAt(cfg, session.meltStage + 1);
-  const minX = Math.floor(centerX - current.outer - 1);
-  const maxX = Math.ceil(centerX + current.outer + 1);
-  const minZ = Math.floor(centerZ - current.outer - 1);
-  const maxZ = Math.ceil(centerZ + current.outer + 1);
-  const positions: { x: number; z: number }[] = [];
-  for (let x = minX; x <= maxX; x++) {
-    for (let z = minZ; z <= maxZ; z++) {
-      const dx = x - centerX;
-      const dz = z - centerZ;
-      const dist = Math.sqrt(dx * dx + dz * dz);
-      if (dist < next.inner || dist > next.outer) {
-        try {
-          const block = dim.getBlock({ x, y: ringY, z });
-          if (block?.typeId === BLUE_ICE) {
-            positions.push({ x, z });
-          }
-        } catch {
-          // 忽略
-        }
-      }
-    }
-  }
-  return positions;
-}
-
-function startMelt(
-  runtime: MinigameRuntime,
-  roomId: number,
-  session: Session,
-): void {
-  const cfg = getFrozenFloorConfig();
-  session.melting = true;
-  session.meltIndex = 0;
-  session.meltQueue = collectMeltPositions(cfg, runtime, roomId, session);
-  runtime.announce(
-    roomId,
-    `§e第 ${session.meltStage + 1}/${cfg.meltTimes} 轮融化开始!场地正在收缩…`,
-  );
-}
-
 function processMelt(
   runtime: MinigameRuntime,
   roomId: number,
   session: Session,
 ): void {
   const cfg = getFrozenFloorConfig();
-  const dim = runtime.roomDim(roomId);
-  const ringY = Math.floor(cfg.ringY);
-  const totalTicks = Math.max(1, Math.round(cfg.meltAnimationSeconds * 20));
-  const total = session.meltQueue.length;
-  const batchSize = Math.max(1, Math.ceil(total / totalTicks));
-  const end = Math.min(total, session.meltIndex + batchSize);
-  for (let i = session.meltIndex; i < end; i++) {
-    const pos = session.meltQueue[i];
-    try {
-      // 整圈 7 层冰一起清除(对应 icea~iceg 阶段)
-      for (let dy = 0; dy < 7; dy++) {
-        dim.setBlockType({ x: pos.x, y: ringY - dy, z: pos.z }, AIR);
-      }
-      // 清掉冰面上方的雪/冰装饰,避免悬空
-      for (let dy = 1; dy <= 3; dy++) {
-        try {
-          const above = dim.getBlock({ x: pos.x, y: ringY + dy, z: pos.z });
-          if (
-            above &&
-            (above.typeId === "minecraft:snow_layer" ||
-              above.typeId === "minecraft:snow" ||
-              above.typeId === "minecraft:ice")
-          ) {
-            dim.setBlockType({ x: pos.x, y: ringY + dy, z: pos.z }, AIR);
-          }
-        } catch {
-          // 忽略
-        }
-      }
-    } catch {
-      // 忽略
-    }
-  }
-  session.meltIndex = end;
-  if (session.meltIndex >= total) {
-    session.melting = false;
-    session.meltStage++;
-    session.nextMeltTick = system.currentTick + cfg.meltIntervalSeconds * 20;
+  if (!session.melting) {
+    session.melting = true;
     runtime.announce(
       roomId,
-      `§a第 ${session.meltStage}/${cfg.meltTimes} 轮融化结束,场地已缩小!`,
+      `§e第 ${session.meltStage + 1}/${cfg.meltTimes} 轮融化开始!场地正在收缩…`,
     );
   }
+  try {
+    meltIceBand(
+      runtime.roomDim(roomId),
+      Math.floor(cfg.arenaCenter.x),
+      Math.floor(cfg.arenaCenter.z),
+      Math.floor(cfg.ringY),
+      radiiAt(cfg, session.meltStage),
+      radiiAt(cfg, session.meltStage + 1),
+    );
+  } catch (error) {
+    // 常加载区尚未就绪时重试同一轮,避免缺一段冰却仍宣告完成。
+    console.warn(`[Bearcade frozenfloor] 房间 ${roomId} 融化未完成,稍后重试`, error);
+    session.nextMeltTick = system.currentTick + 20;
+    return;
+  }
+  session.melting = false;
+  session.meltStage++;
+  session.nextMeltTick = system.currentTick + cfg.meltIntervalSeconds * 20;
+  runtime.announce(
+    roomId,
+    `§a第 ${session.meltStage}/${cfg.meltTimes} 轮融化结束,场地已缩小!`,
+  );
 }
 
 // ===== 观战维护 =====
@@ -564,8 +495,6 @@ export function makeFrozenFloorHooks(
         meltStage: 0,
         nextMeltTick: system.currentTick + cfg.meltIntervalSeconds * 20,
         melting: false,
-        meltQueue: [],
-        meltIndex: 0,
       };
       sessions.set(roomId, session);
 
@@ -655,12 +584,7 @@ export function initFrozenFloor(getRuntime: () => MinigameRuntime): void {
           }
         }
 
-        if (!session.melting && session.meltStage < cfg.meltTimes) {
-          if (system.currentTick >= session.nextMeltTick) {
-            startMelt(runtime, roomId, session);
-          }
-        }
-        if (session.melting) {
+        if (session.meltStage < cfg.meltTimes && system.currentTick >= session.nextMeltTick) {
           processMelt(runtime, roomId, session);
         }
 

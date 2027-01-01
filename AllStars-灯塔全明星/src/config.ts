@@ -24,19 +24,19 @@ export const PARTY_AVAILABLE = false;
 // 准备台:z=+20 附近 5×5 小平台(入房后落点,开局再被传进擂台)
 //
 // 模板复制起始点/终点(引擎结构上限 64×384×64;此处 29×17×30 远低于上限)
-export const TEMPLATE_FROM = { x: -14, y: 60, z: -6 };
-export const TEMPLATE_TO = { x: 14, y: 76, z: 23 };
+export const TEMPLATE_FROM = { x: -128, y: 60, z: -210 };
+export const TEMPLATE_TO = { x: 128, y: 234, z: 100 };
 // 每个房间维度内放置场地的原点坐标(结构 from 角落在该位置)
-export const ROOM_COPY_ORIGIN = { x: -14, y: 60, z: -6 };
+export const ROOM_COPY_ORIGIN = { x: -128, y: 60, z: -210 };
 // 准备房间坐标:与场地位于同一房间维度的不同位置,随 game.register 上报给 Core
-export const PREP_SPAWN = { x: 0, y: 65, z: 20 };
+export const PREP_SPAWN = { x: 0, y: 65, z: 16 };
 // 常加载区域:覆盖擂台 + 准备台即可,不要整列 384 层(节省每包 chunk 上限)
-export const TICKING_FROM = { x: -14, y: -1, z: -6 };
-export const TICKING_TO = { x: 14, y: 70, z: 23 };
+export const TICKING_FROM = { x: -14, y: 60, z: -6 };
+export const TICKING_TO = { x: 14, y: 76, z: 24 };
 // 从模板捕获的结构标识
 export const STRUCTURE_ID = "bearcade:allstars_room";
 // 开发命令 /bearcade:tmp tp allstars 进入模板维度的落点(擂台外、准备台上方)
-export const TEMPLATE_SPAWN = { x: 0, y: 72, z: 20 };
+export const TEMPLATE_SPAWN = { x: 0, y: 70, z: 20 };
 // 开局站位(1v1:双方各占一侧;模板场地建好后按实际擂台调整)
 export const START_POSITIONS = [
   { x: 2, y: 65, z: 0 },

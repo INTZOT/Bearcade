@@ -8,6 +8,8 @@ import type { Vec3 } from "../../shared/minigame-core/types";
 export const GAME_ID = "frozenfloor";
 export const DISPLAY_NAME = "冰冻地板";
 export const PACK_ID = "8978bb6f-80dc-4af8-8741-966304bf3e57";
+/** 原地图中的圆环有七层蓝冰,从 ringY-6 延伸到 ringY。 */
+export const ICE_LAYER_COUNT = 7;
 export const IPC_CHANNEL = "bearcade:ipc";
 export const LOBBY_DIMENSION_ID = "minecraft:overworld";
 
@@ -54,8 +56,6 @@ export interface FrozenFloorConfig {
   outerRadius: number;
   /** 每轮融化间隔(秒) */
   meltIntervalSeconds: number;
-  /** 融化动画时长(秒),期间逐块消失 */
-  meltAnimationSeconds: number;
   /** 总共融化次数 */
   meltTimes: number;
   /** 各阶段 [内半径, 外半径] 表(优先于 innerExpand/outerShrink) */
@@ -85,7 +85,6 @@ export const FROZENFLOOR_CONFIG_DEFAULTS: FrozenFloorConfig = {
   innerRadius: 6,
   outerRadius: 28,
   meltIntervalSeconds: 30,
-  meltAnimationSeconds: 3,
   meltTimes: 6,
   stageRadii: [[6, 28], [8, 25], [9, 23], [10, 21], [11, 19], [12, 17], [14, 17]],
   outerShrinkPerMelt: 2,

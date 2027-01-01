@@ -11,7 +11,7 @@
     "islandCount": 4,
     "zBase": -13,
     "templateFrom": {"x": -15, "y": 61, "z": -15},
-    "templateTo": {"x": 14, "y": 67, "z": 24}
+    "templateTo": {"x": 14, "y": 67, "z": 14}
   },
   "rows": [
     [0, 1, 2, 3, 4, 5, 6],

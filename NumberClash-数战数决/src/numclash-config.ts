@@ -2,7 +2,7 @@
 // 数战数决运行时配置(/bearcade:config numclash)
 // 所有数值均可在游戏内调整并持久化(动态属性),对局进行中禁止修改。
 // ============================================================
-import { type Player } from "@minecraft/server";
+import { world, type Player } from "@minecraft/server";
 import type { MinigameRuntime } from "../../shared/minigame-core/runtime";
 import {
   loadGameConfig,
@@ -21,6 +21,10 @@ import {
   type ModeId,
   type NumberClashConfig,
 } from "./config";
+import {
+  isLegacyNumberClashTemplateBounds,
+  migrateLegacyNumberClashConfig,
+} from "./numclash-migration";
 
 let cfg: NumberClashConfig = { ...NUMBERCLASH_CONFIG_DEFAULTS };
 
@@ -29,7 +33,24 @@ export function getNumberClashConfig(): NumberClashConfig {
 }
 
 export function loadNumberClashConfig(): void {
-  cfg = loadGameConfig(GAME_ID, NUMBERCLASH_CONFIG_DEFAULTS);
+  const migration = migrateLegacyNumberClashConfig(
+    loadGameConfig(GAME_ID, NUMBERCLASH_CONFIG_DEFAULTS),
+  );
+  cfg = migration.config;
+  if (migration.changed) persist();
+
+  // 已保存的旧默认模板范围会覆盖运行时的新版默认值。
+  const boundsKey = `bearcade:template_bounds_${GAME_ID}`;
+  try {
+    const raw = world.getDynamicProperty(boundsKey);
+    if (typeof raw !== "string") return;
+    if (isLegacyNumberClashTemplateBounds(raw)) {
+      world.setDynamicProperty(boundsKey, undefined);
+      console.warn("[Bearcade numclash] 已将旧桌底模板范围迁移到桌面");
+    }
+  } catch (error) {
+    console.warn("[Bearcade numclash] 检查旧模板范围失败", error);
+  }
 }
 
 function persist(): void {
@@ -139,6 +160,44 @@ function arenaMenu(player: Player, runtime: MinigameRuntime): void {
             min: 8,
             max: 63,
             hint: "建图时使用,改动后需重新 /bearcade:numclash_buildmap",
+            back,
+          },
+        ),
+    },
+    {
+      label: "场地矩形半宽 X",
+      open: () =>
+        openIntEditor(
+          player,
+          "场地矩形半宽 X(格)",
+          cfg.arenaHalfX,
+          (value) => {
+            cfg.arenaHalfX = value;
+            persist();
+          },
+          {
+            min: 4,
+            max: 63,
+            hint: "场地矩形白区的 x 方向半宽",
+            back,
+          },
+        ),
+    },
+    {
+      label: "场地矩形半深 Z",
+      open: () =>
+        openIntEditor(
+          player,
+          "场地矩形半深 Z(格)",
+          cfg.arenaHalfZ,
+          (value) => {
+            cfg.arenaHalfZ = value;
+            persist();
+          },
+          {
+            min: 4,
+            max: 63,
+            hint: "场地矩形白区的 z 方向半深",
             back,
           },
         ),

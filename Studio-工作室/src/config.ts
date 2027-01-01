@@ -61,6 +61,32 @@ export const START_POSITIONS: Vec3[] = [
   { x: 0, y: GROUND_Y, z: 4 },
 ];
 
+// 货架提供原木、石头和矿石,可合成这四档工具和两种火把。
+const TOOL_TARGET_NAMES = {
+  "minecraft:wooden_sword": "木剑",
+  "minecraft:wooden_pickaxe": "木镐",
+  "minecraft:wooden_axe": "木斧",
+  "minecraft:wooden_shovel": "木铲",
+  "minecraft:wooden_hoe": "木锄",
+  "minecraft:stone_sword": "石剑",
+  "minecraft:stone_pickaxe": "石镐",
+  "minecraft:stone_axe": "石斧",
+  "minecraft:stone_shovel": "石铲",
+  "minecraft:stone_hoe": "石锄",
+  "minecraft:iron_sword": "铁剑",
+  "minecraft:iron_pickaxe": "铁镐",
+  "minecraft:iron_axe": "铁斧",
+  "minecraft:iron_shovel": "铁铲",
+  "minecraft:iron_hoe": "铁锄",
+  "minecraft:golden_sword": "金剑",
+  "minecraft:golden_pickaxe": "金镐",
+  "minecraft:golden_axe": "金斧",
+  "minecraft:golden_shovel": "金铲",
+  "minecraft:golden_hoe": "金锄",
+  "minecraft:torch": "火把",
+  "minecraft:redstone_torch": "红石火把",
+};
+
 // ===== 默认题库(目标物品,可经 /bearcade:config studio 调整) =====
 export const DEFAULT_TARGET_ITEMS = [
   "minecraft:furnace",
@@ -70,6 +96,7 @@ export const DEFAULT_TARGET_ITEMS = [
   "minecraft:bucket",
   "minecraft:activator_rail",
   "minecraft:comparator",
+  ...Object.keys(TOOL_TARGET_NAMES),
 ] as const;
 
 // 默认原材料(货架上可挖掘采集的方块,可经 /bearcade:config studio 调整)
@@ -99,6 +126,7 @@ export const TARGET_ITEM_NAMES: Record<string, string> = {
   "minecraft:hopper": "漏斗",
   "minecraft:iron_door": "铁门",
   "minecraft:golden_apple": "金苹果",
+  ...TOOL_TARGET_NAMES,
 };
 
 // ===== 运行时配置(经 /bearcade:config studio 修改,持久化优先) =====

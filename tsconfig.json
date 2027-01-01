@@ -28,6 +28,7 @@
     "Go-围棋/src/**/*.ts",
     "Gomoku-五子棋/src/**/*.ts",
     "GuessNBuild-建筑猜猜乐/src/**/*.ts",
+    "HotPotato-烫手山芋/src/**/*.ts",
     "HungerGame-饥饿游戏/src/**/*.ts",
     "Knockback-击退战/src/**/*.ts",
     "LabEscape-实验室逃脱/src/**/*.ts",

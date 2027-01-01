@@ -2,6 +2,8 @@ import {
   world,
   system,
   EquipmentSlot,
+  ItemStack,
+  type Container,
   type Entity,
   type Player,
   type VanillaEntityIdentifier,
@@ -23,19 +25,15 @@ function teamTag(team: Team): string {
   return team === "red" ? "bearcade:bw_red_loadout" : "bearcade:bw_blue_loadout";
 }
 
-function loadoutEntity(team: Team): Entity | undefined {
-  const dimension = world.getDimension(TEMPLATE_DIMENSION_ID);
-  return dimension
-    .getEntities({ type: DUMMY_TYPE })
-    .find((entity) => entity.nameTag === teamTag(team));
-}
-
 /** 找不到仓库实体时当场重建(兜底);失败返回 undefined(不在此打日志,由调用方处理) */
 function ensureTeamEntity(team: Team): Entity | undefined {
-  const existing = loadoutEntity(team);
-  if (existing) return existing;
   try {
     const dimension = world.getDimension(TEMPLATE_DIMENSION_ID);
+    const tag = teamTag(team);
+    const existing = dimension
+      .getEntities({ type: DUMMY_TYPE })
+      .find((entity) => entity.nameTag === tag);
+    if (existing) return existing;
     const entity = dimension.spawnEntity(
       DUMMY_TYPE as VanillaEntityIdentifier,
       {
@@ -44,7 +42,7 @@ function ensureTeamEntity(team: Team): Entity | undefined {
         z: team === "red" ? -1 : 1,
       },
     );
-    entity.nameTag = teamTag(team);
+    entity.nameTag = tag;
     return entity;
   } catch {
     // 模板维度区块可能尚未加载(LocationInUnloadedChunkError),返回 undefined 交由上层重试
@@ -112,57 +110,64 @@ export function clearLoadout(team: Team): boolean {
   return true;
 }
 
+/** 补足一组本队羊毛,保留预设中已有的所有物品。 */
+function ensureTeamWool(team: Team, player: Player, inventory: Container): void {
+  const wool = team === "red" ? "minecraft:red_wool" : "minecraft:blue_wool";
+  const partialStacks: { slot: number; item: ItemStack }[] = [];
+  let missing = 64;
+  for (let slot = 0; slot < inventory.size; slot++) {
+    const item = inventory.getItem(slot);
+    if (item?.typeId !== wool) continue;
+    missing -= item.amount;
+    if (missing <= 0) return;
+    if (item.amount < item.maxAmount) partialStacks.push({ slot, item });
+  }
+
+  for (const { slot, item } of partialStacks) {
+    const amount = Math.min(missing, item.maxAmount - item.amount);
+    item.amount += amount;
+    inventory.setItem(slot, item);
+    missing -= amount;
+    if (missing === 0) return;
+  }
+
+  if (inventory.addItem(new ItemStack(wool, missing))) {
+    player.sendMessage("§c预设背包已满,无法补足本队羊毛;请联系管理员调整装备预设");
+  }
+}
+
 export function applyLoadout(team: Team, player: Player): void {
-  const entity = ensureTeamEntity(team);
-  // 仓库实体/容器不可用时:保留玩家当前物品(宁可不套装备,也不先清空背包导致空手开局)
-  if (!entity) {
-    console.warn(
-      `[Bearcade bridgewar] 装备仓库实体不可用(team=${team}),保留玩家物品`,
-    );
-    return;
-  }
-  const container = entity.getComponent("minecraft:inventory") as
-    | import("@minecraft/server").EntityInventoryComponent
-    | undefined;
-  if (!container?.container) {
-    console.warn(
-      `[Bearcade bridgewar] 装备仓库容器不可用(team=${team}),保留玩家物品`,
-    );
-    return;
-  }
   const playerInventory = player.getComponent("minecraft:inventory") as
     | import("@minecraft/server").EntityInventoryComponent
     | undefined;
+  const inventory = playerInventory?.container;
+  if (!inventory) return;
   const equippable = player.getComponent("minecraft:equippable") as
     | import("@minecraft/server").EntityEquippableComponent
     | undefined;
+  const storage = ensureTeamEntity(team)?.getComponent("minecraft:inventory")
+    ?.container;
+  if (!storage) {
+    console.warn(`[Bearcade bridgewar] 装备仓库不可用(team=${team}),使用默认装备`);
+  }
+  const preset = Array.from({ length: SLOT_OFFHAND + 1 }, (_, slot) =>
+    storage?.getItem(slot),
+  );
 
-  // 先清空,再按配置覆盖(未配置的队伍 = 空背包,配置即真实)
-  if (playerInventory?.container) {
-    for (let slot = 0; slot < INVENTORY_SLOTS; slot++) {
-      playerInventory.container.setItem(slot, undefined);
-    }
+  for (let slot = 0; slot < INVENTORY_SLOTS; slot++) {
+    inventory.setItem(slot, preset[slot]);
   }
-  if (equippable) {
-    equippable.setEquipment(EquipmentSlot.Head, undefined);
-    equippable.setEquipment(EquipmentSlot.Chest, undefined);
-    equippable.setEquipment(EquipmentSlot.Legs, undefined);
-    equippable.setEquipment(EquipmentSlot.Feet, undefined);
-    equippable.setEquipment(EquipmentSlot.Offhand, undefined);
-  }
+  equippable?.setEquipment(EquipmentSlot.Head, preset[SLOT_HELMET]);
+  equippable?.setEquipment(EquipmentSlot.Chest, preset[SLOT_CHEST]);
+  equippable?.setEquipment(EquipmentSlot.Legs, preset[SLOT_LEGGINGS]);
+  equippable?.setEquipment(EquipmentSlot.Feet, preset[SLOT_BOOTS]);
+  equippable?.setEquipment(EquipmentSlot.Offhand, preset[SLOT_OFFHAND]);
 
-  if (playerInventory?.container) {
-    for (let slot = 0; slot < INVENTORY_SLOTS; slot++) {
-      playerInventory.container.setItem(slot, container.container.getItem(slot));
-    }
+  if (!preset.some(Boolean)) {
+    inventory.setItem(0, new ItemStack("minecraft:stone_sword"));
+    inventory.setItem(1, new ItemStack("minecraft:shears"));
   }
-  if (equippable) {
-    equippable.setEquipment(EquipmentSlot.Head, container.container.getItem(SLOT_HELMET));
-    equippable.setEquipment(EquipmentSlot.Chest, container.container.getItem(SLOT_CHEST));
-    equippable.setEquipment(EquipmentSlot.Legs, container.container.getItem(SLOT_LEGGINGS));
-    equippable.setEquipment(EquipmentSlot.Feet, container.container.getItem(SLOT_BOOTS));
-    equippable.setEquipment(EquipmentSlot.Offhand, container.container.getItem(SLOT_OFFHAND));
-  }
+  ensureTeamWool(team, player, inventory);
 }
 
 /** 清空玩家全套物品(背包/盔甲/副手),统一走共享实现 */

@@ -881,10 +881,10 @@ export const CAMERA_ON_PERPENDICULAR = true;
 
 /**
  * [待调] ★取景半高(格) —— **直接决定"看着多远"**,调大 = 画面更远。
- * 6.5 ⇒ 画面可见高度约 13 格(角色约 3 格高 ≈ 屏高 23%)。
+ * 7.1 ⇒ 画面可见高度约 14.2 格,相比旧镜头略远一些。
  * 实机若仍嫌近/远,只改这一个数即可。
  */
-export const CAMERA_FRAME_HALF_HEIGHT = 6.5;
+export const CAMERA_FRAME_HALF_HEIGHT = 7.1;
 /** [待调] 两人分开时画面左右各留的余量(格):越大越早开始后退。 */
 export const CAMERA_FRAME_MARGIN_X = 5;
 /** [待调] 取景半宽下限(格):两人贴身时也不少于它。 */

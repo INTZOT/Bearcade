@@ -1,6 +1,6 @@
 {
   "name": "bearcade",
-  "version": "0.0.1",
+  "version": "0.0.5",
   "private": true,
   "type": "module",
   "description": "Bearcade 基岩版小游戏服务器(分包解耦 + 容器化房间)",
@@ -10,6 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check": "node scripts/check-packs.mjs",
     "check:clips": "node scripts/allstars-audit-clips.mjs",
+    "test:frozenfloor": "node --test FrozenFloor-冰冻地板/tools/melt-geometry.test.mjs",
+    "test:numclash": "node --test NumberClash-数战数决/tools/template-height.test.mjs",
     "build": "node scripts/build.mjs",
     "package": "node scripts/package.mjs",
     "deploy": "node scripts/deploy.mjs",

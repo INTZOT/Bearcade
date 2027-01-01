@@ -2,7 +2,7 @@
   "projectVersion": [
     0,
     0,
-    1
+    5
   ],
   "phase": "Beta",
   "packs": [
@@ -163,6 +163,7 @@
       "description": "Bearcade 急速战桥小游戏包(玩法已实现,可运行)",
       "headerUuid": "1f434015-345b-4a9a-926d-2c1da5a29681",
       "moduleUuid": "309f53e1-8d31-452f-8110-979ea9cb1a71",
+      "dataModuleUuid": "c4786d2b-6689-416f-a27f-8937988c473e",
       "minEngineVersion": [
         1,
         26,
@@ -181,7 +182,8 @@
       "packDependencies": [
         "core"
       ],
-      "type": "behavior"
+      "type": "behavior",
+      "dataModuleUuid": "c4786d2b-6689-416f-a27f-8937988c473e"
     },
     {
       "id": "snd5",
@@ -837,12 +839,7 @@
       "packDependencies": [
         "core"
       ],
-      "type": "behavior",
-      "version": [
-        0,
-        0,
-        2
-      ]
+      "type": "behavior"
     },
     {
       "id": "atlantis_hud",
@@ -858,12 +855,34 @@
         40
       ],
       "dependencies": [],
-      "packDependencies": [],
-      "version": [
-        0,
-        0,
-        2
-      ]
+      "packDependencies": []
+    },
+    {
+      "id": "hotpotato",
+      "dir": "HotPotato-烫手山芋",
+      "name": "Bearcade HotPotato",
+      "description": "Bearcade 烫手山芋小游戏包(追击传递马铃薯、引信淘汰与最后存活赛)",
+      "headerUuid": "0a76e7ce-7dd9-498c-9b0b-5f717766b55a",
+      "moduleUuid": "0cae5f79-9382-4452-97bb-8980f8d16a46",
+      "minEngineVersion": [
+        1,
+        26,
+        40
+      ],
+      "dependencies": [
+        {
+          "module_name": "@minecraft/server",
+          "version": "2.10.0-beta"
+        },
+        {
+          "module_name": "@minecraft/server-ui",
+          "version": "2.2.0-beta"
+        }
+      ],
+      "packDependencies": [
+        "core"
+      ],
+      "type": "behavior"
     },
     {
       "id": "numclash",
@@ -911,11 +930,6 @@
     {
       "id": "pursue",
       "dir": "Pursue-生化追击",
-      "version": [
-        0,
-        0,
-        4
-      ],
       "name": "Bearcade 生化追击",
       "description": "Bearcade 生化追击小游戏包(灯塔镇地图迁移、感染逃生、五职业枪械、阶段门禁与完整结算)",
       "headerUuid": "9a37e29b-e827-4822-9b85-692757f074b3",
@@ -944,11 +958,6 @@
       "id": "pursue_hud",
       "type": "resource",
       "dir": "Pursue-生化追击/resource-pack",
-      "version": [
-        0,
-        0,
-        4
-      ],
       "name": "Bearcade 生化追击资源包",
       "description": "Bearcade 生化追击资源包:灯塔镇枪械模型/动画/粒子/音效",
       "headerUuid": "e2fcce5e-ebdd-4d23-8829-9e21d60e63eb",

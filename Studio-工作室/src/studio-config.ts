@@ -11,6 +11,7 @@ import {
   openVec3Editor,
 } from "../../shared/minigame-core/configUi";
 import {
+  DEFAULT_TARGET_ITEMS,
   GAME_ID,
   STUDIO_CONFIG_DEFAULTS,
   type StudioConfig,
@@ -24,6 +25,14 @@ export function getStudioConfig(): StudioConfig {
 
 export function loadStudioConfig(): void {
   cfg = loadGameConfig(GAME_ID, STUDIO_CONFIG_DEFAULTS);
+  const legacyTargetItems = DEFAULT_TARGET_ITEMS.slice(0, 7);
+  if (
+    cfg.targetItems.length === legacyTargetItems.length &&
+    legacyTargetItems.every((id, index) => cfg.targetItems[index] === id)
+  ) {
+    // 只升级未自定义的旧版默认题库;管理员自行配置的题库保持原样。
+    cfg.targetItems = [...DEFAULT_TARGET_ITEMS];
+  }
 }
 
 function persist(): void {

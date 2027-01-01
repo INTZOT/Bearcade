@@ -167,11 +167,11 @@ export const PREP_CENTER = {
   z: (PREP_PLATFORM.z0 + PREP_PLATFORM.z1) / 2,
 } as const;
 
-/** Core 入房传送点(脚底 y = FLOOR_Y + 1,即站在平台地板上) */
+/** Core 入房传送点(脚底 y = FLOOR_Y + 1):新图放在棋盘中央 */
 export const PREP_SPAWN = {
-  x: PREP_CENTER.x,
+  x: 0,
   y: FLOOR_Y + 1,
-  z: PREP_CENTER.z,
+  z: 0,
 } as const;
 
 // ===== 模板 / 常加载范围 =====
@@ -189,28 +189,13 @@ export const CONTENT_MAX_Y = FLOOR_Y + 3; // 66:灯柱顶
 export const CONTENT_MIN_Z = FLOOR_MIN_Z - 1; // -13 -1 屏障 = -14
 export const CONTENT_MAX_Z = Math.max(FLOOR_MAX_Z + 1, PREP_PLATFORM.z1 + 1); // 12 +1 / 22 +1 = 23
 
-export const TEMPLATE_FROM = {
-  x: CONTENT_MIN_X - 1, // -14 -1 边距 = -15
-  y: CONTENT_MIN_Y - 1, // 62 -1 边距 = 61
-  z: CONTENT_MIN_Z - 1, // -14 -1 边距 = -15
-};
-export const TEMPLATE_TO = {
-  x: CONTENT_MAX_X + 1, // 13 +1 边距 = 14
-  y: CONTENT_MAX_Y + 1, // 66 +1 边距 = 67
-  z: CONTENT_MAX_Z + 1, // 23 +1 边距 = 24
-};
+// 新图(沉海神庙):模板只圈棋盘 + 安全岛(不含旧南侧准备平台),重置只恢复场地
+export const TEMPLATE_FROM = { x: -15, y: 61, z: -15 };
+export const TEMPLATE_TO = { x: 14, y: 67, z: 14 };
 
-/** 常加载区域:只覆盖实际内容(不含模板边距),节省每包 chunk 上限;已含全部安全岛与屏障 */
-export const TICKING_FROM = {
-  x: CONTENT_MIN_X,
-  y: CONTENT_MIN_Y,
-  z: CONTENT_MIN_Z,
-};
-export const TICKING_TO = {
-  x: CONTENT_MAX_X,
-  y: CONTENT_MAX_Y,
-  z: CONTENT_MAX_Z,
-};
+/** 常加载区域:覆盖新模板与南侧座位区 */
+export const TICKING_FROM = { x: -15, y: 61, z: -15 };
+export const TICKING_TO = { x: 14, y: 67, z: 23 };
 
 /** 开发命令 /bearcade:tmp tp atlantis 进入模板维度的落点(平台中心,脚底 y = 64) */
 export const TEMPLATE_SPAWN = {

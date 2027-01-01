@@ -152,25 +152,6 @@ export function openFrozenFloorConfig(
         ),
     },
     {
-      label: "融化动画时长(秒)",
-      open: () =>
-        openIntEditor(
-          player,
-          "融化动画时长(秒)",
-          cfg.meltAnimationSeconds,
-          (value) => {
-            cfg.meltAnimationSeconds = value;
-            persist();
-          },
-          {
-            min: 1,
-            max: 20,
-            hint: "每轮融化期间逐块消失的持续时间",
-            back: backTo(player, runtime),
-          },
-        ),
-    },
-    {
       label: "融化次数",
       open: () =>
         openIntEditor(

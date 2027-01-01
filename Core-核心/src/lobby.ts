@@ -15,6 +15,7 @@ import { clearAllPlayerItems } from "../../shared/minigame-core/playerItems";
 import { clearHudTitle } from "../../shared/minigame-core/scoreboardHud";
 import type { GameRegistry } from "./registry";
 import { openMainMenu } from "./ui";
+import { getLobbyDimension } from "../../shared/minigame-core/lobby";
 import { LOBBY_DIMENSION_ID } from "./types";
 
 export const CLOCK_ITEM = "minecraft:clock";
@@ -118,8 +119,9 @@ function initPlayerData(player: Player): void {
 function handleDimensionChange(
   registry: GameRegistry,
   event: PlayerDimensionChangeAfterEvent,
+  lobbyDimensionId: string,
 ): void {
-  if (event.toDimension.id === LOBBY_DIMENSION_ID) {
+  if (event.toDimension.id === lobbyDimensionId) {
     registry.unbindPlayer(event.player.id);
     // 契约:返回大厅强制数据初始化,再补发钟
     initPlayerData(event.player);
@@ -140,8 +142,11 @@ function handleDimensionChange(
   }
 }
 
-function handleSpawn(event: PlayerSpawnAfterEvent): void {
-  if (event.player.dimension.id === LOBBY_DIMENSION_ID) {
+function handleSpawn(
+  event: PlayerSpawnAfterEvent,
+  lobbyDimension: ReturnType<typeof getLobbyDimension>,
+): void {
+  if (event.player.dimension.id === lobbyDimension.id) {
     ensureClock(event.player);
   }
 
@@ -153,9 +158,9 @@ function handleSpawn(event: PlayerSpawnAfterEvent): void {
     const player = event.player;
     system.run(() => {
       try {
-        if (player.dimension.id !== LOBBY_DIMENSION_ID) {
+        if (player.dimension.id !== lobbyDimension.id) {
           player.teleport(world.getDefaultSpawnLocation(), {
-            dimension: world.getDimension(LOBBY_DIMENSION_ID),
+            dimension: lobbyDimension,
           });
         } else {
           initPlayerData(player);
@@ -176,10 +181,11 @@ function handleSpawn(event: PlayerSpawnAfterEvent): void {
 }
 
 export function initLobby(registry: GameRegistry): void {
+  const lobbyDimension = getLobbyDimension(LOBBY_DIMENSION_ID);
   world.afterEvents.itemUse.subscribe((event) => {
     const { source: player, itemStack } = event;
     if (itemStack.typeId !== CLOCK_ITEM) return;
-    if (player.dimension.id !== LOBBY_DIMENSION_ID) return;
+    if (player.dimension.id !== lobbyDimension.id) return;
     try {
       openMainMenu(player);
     } catch (error) {
@@ -188,11 +194,11 @@ export function initLobby(registry: GameRegistry): void {
   });
 
   world.afterEvents.playerDimensionChange.subscribe((event) => {
-    handleDimensionChange(registry, event);
+    handleDimensionChange(registry, event, lobbyDimension.id);
   });
 
   world.afterEvents.playerSpawn.subscribe((event) => {
-    handleSpawn(event);
+    handleSpawn(event, lobbyDimension);
   });
 
   world.afterEvents.playerLeave.subscribe((event) => {
@@ -201,8 +207,9 @@ export function initLobby(registry: GameRegistry): void {
 }
 
 export function ensureClockForAll(): void {
+  const lobbyDimensionId = getLobbyDimension(LOBBY_DIMENSION_ID).id;
   for (const player of world.getAllPlayers()) {
-    if (player.dimension.id === LOBBY_DIMENSION_ID) {
+    if (player.dimension.id === lobbyDimensionId) {
       ensureClock(player);
     }
   }
