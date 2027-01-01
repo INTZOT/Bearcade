@@ -65,7 +65,9 @@ test("tabletop spawns and refreshed items use standing height Y=81", () => {
 
 test("registers a newer gameplay pack so old installed dev packs cannot shadow it", () => {
   const pack = packsConfig.packs.find((item) => item.id === "numclash");
-  assert.deepEqual(pack?.version, [0, 0, 2]);
+  assert.ok(pack);
+  const [major, minor, patch] = pack.version ?? packsConfig.projectVersion;
+  assert.ok(major > 0 || minor > 0 || patch > 2);
 });
 
 test("moves legacy players, spawns, spectators, and refreshed items to the tabletop", () => {

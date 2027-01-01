@@ -488,7 +488,7 @@ Core 行为:校验通过后写入注册表,并持久化到世界动态属性 `be
 ## 6. 工程与发布
 
 - 每个包独立构建、独立发布为 `.mcpack`(行为包与一对一的 `<gameid>_hud` 资源包分别产出),`npm run package` 同时产出合并全部包的 `bearcade.mcaddon`,构建产物统一收集到根目录 `dist/packages/`;
-- **包版本统一管理**:所有包的 manifest 版本由 `config/packs.json` 的 `projectVersion` 统一写入(当前 **Beta v0.0.1**),日常迭代不逐包升 manifest 版本,直接构建覆盖部署;正式发版时才统一提升 `projectVersion`;
+- **包版本统一管理**:所有包的 manifest 版本由 `config/packs.json` 的 `projectVersion` 统一写入(当前 **Beta v0.0.5**)。日常开发可直接覆盖部署；发布 `.mcworld` 时,同时更新 `world_behavior_packs.json` 和 `world_resource_packs.json`,确保引用与随地图附带的 manifest 版本一致。
 - `npm run deploy` 部署到开发包目录:行为包 → `development_behavior_packs`,配对 `resource-pack/` → 还原为 `<游戏>-资源包` 后写入相邻的 `development_resource_packs`;Windows 使用 Levilauncher 1.26.42.01 默认路径,其他平台必须设置 `MC_DEV_PACKS`(资源包可用 `MC_DEV_RESOURCE_PACKS` 覆盖);世界重载或 `/reload` 后生效;
 - 游戏包 manifest 使用包依赖(`packDependencies`)声明依赖 `Core-核心`(header UUID + 版本),保证 Core 先加载;
 - 类型定义以仓库 `docs/` 为准(同步自 Beatorini 包内最新定义):当前为 `@minecraft/server` 2.10.0-beta.1.26.43-stable、`@minecraft/server-ui` 2.2.0-beta.1.26.43-stable、`@minecraft/common` 1.3.0、`@minecraft/vanilla-data` 1.26.40(对应 MC 1.26.42/1.26.43);该定义为预发布版本,启用时需匹配对应实验开关;manifest 依赖版本与 `min_engine_version` 必须与所选定义对齐;若改用稳定版,须先核对 API 差异;
