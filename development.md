@@ -81,7 +81,7 @@
 
 - **实体定义**:包内 `entities/*_loadout_dummy.json`——自定义实体,`is_summonable: true`,含 41 格 `minecraft:inventory`(36 背包 + 36~40 盔甲/副手槽)。**实体 id 必须全服唯一**(每包各自定义,如 `bearcade:bridgewar_loadout_dummy` / `bearcade:pigcatcher_loadout_dummy`,勿跨包复用同一 id);
 - **仓库实体**:生成在**模板维度**的固定站位(如 y=-60,按队错开),以 `nameTag` 标识队伍(如 `bearcade:pc_red_loadout`);worldLoad 初期区块可能未加载,生成需延迟重试(`ensureLoadoutEntities`);找不到时按需重建兜底;
-- **存取**:`saveLoadout(team, player)` 把玩家全套物品(背包/盔甲/副手)存入仓库实体;`applyLoadout(team, player)` 先清空玩家再整体覆盖;**未配置的队伍 = 空背包**(不兜底默认道具,保证配置即真实);
+- **存取**:`saveLoadout(team, player)` 把玩家全套物品(背包/盔甲/副手)存入仓库实体;`applyLoadout(team, player)` 先清空玩家再整体覆盖;战桥未配置队伍装备时发石剑、剪刀和本队羊毛,有预设时至少补足一组本队羊毛;
 - **接入**:包内 `src/loadout.ts` 实现存取(仿 `BridgeWar-急速战桥/src/loadout.ts`);`main.ts` worldLoad 时 `ensureLoadoutEntities()`;`/bearcade:config` 菜单加"XX队装备配置"(保存当前玩家装备/清空);开局与复活时按队伍 `applyLoadout`;
 - 依赖 §2.1 的 `entities/` 目录自动随包打包/部署,无需额外配置。
 

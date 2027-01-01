@@ -181,7 +181,13 @@
       "packDependencies": [
         "core"
       ],
-      "type": "behavior"
+      "type": "behavior",
+      "dataModuleUuid": "c4786d2b-6689-416f-a27f-8937988c473e",
+      "version": [
+        0,
+        0,
+        3
+      ]
     },
     {
       "id": "snd5",
