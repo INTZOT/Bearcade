@@ -129,6 +129,7 @@ function teamSpawn(team: Team) {
 function isInside(
   region: CoreRegion,
   location: { x: number; y: number; z: number },
+  extraHeight = 0,
 ): boolean {
   const x = Math.floor(location.x);
   const y = Math.floor(location.y);
@@ -137,7 +138,7 @@ function isInside(
     x >= region.from.x &&
     x <= region.to.x &&
     y >= region.from.y &&
-    y <= region.to.y &&
+    y <= region.to.y + extraHeight &&
     z >= region.from.z &&
     z <= region.to.z
   );
@@ -159,7 +160,8 @@ function isInProtectedZone(
   location: { x: number; y: number; z: number },
 ): boolean {
   const cfg = getBridgeConfig();
-  if (isInside(cfg.redCore, location) || isInside(cfg.blueCore, location)) {
+  // 得分要落进洞里,放置保护还要覆盖洞口和上方通行空间。
+  if (isInside(cfg.redCore, location, 3) || isInside(cfg.blueCore, location, 3)) {
     return true;
   }
   for (const spawn of [cfg.redSpawn, cfg.blueSpawn]) {

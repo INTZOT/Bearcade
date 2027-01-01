@@ -23,7 +23,7 @@ export const BRIDGE_WOOLS = [
 ]; // 玩家仅可放置这两种方块
 export const SPAWN_PROTECT_RADIUS = 1; // 出生点周边禁止放置的半径
 
-// ===== 场地坐标(待模板场地建好后填写) =====
+// ===== YSJ521 模板场地 =====
 export const TEMPLATE_FROM = { x: -88, y: 45, z: -37 };
 export const TEMPLATE_TO = { x: 71, y: 97, z: 42 };
 export const ROOM_COPY_ORIGIN = { x: -88, y: 45, z: -37 };
@@ -35,16 +35,13 @@ export const TICKING_TO = { x: 71, y: 97, z: 42 };
 export const STRUCTURE_ID = "bearcade:bridgewar_room";
 export const TEMPLATE_SPAWN = { x: 0, y: 100, z: 0 };
 
-// 队伍出生点与核心区(开发者配置,模板场地建好后核对)
-// 注意:出生点必须在己方核心区之外,否则"进入己方核心区→传送回出生点"的逻辑
-// 会每 0.5 秒对出生点上的玩家反复触发(原地传送 + 刷屏)。
-// 红核心区 x∈[-16,-13]、蓝核心区 x∈[13,16],出生点取核心区内侧 1 格(x=∓12)。
-export const RED_SPAWN = { x: -26, y: 65, z: 0 };
-export const BLUE_SPAWN = { x: 27, y: 65, z: 0 };
-export const RED_CORE_FROM = { x: -35, y: 63, z: -2 };
-export const RED_CORE_TO = { x: -31, y: 67, z: 2 };
-export const BLUE_CORE_FROM = { x: 31, y: 63, z: -2 };
-export const BLUE_CORE_TO = { x: 35, y: 67, z: 2 };
+// 出生点在各自信标上,得分只判定洞内的 3×3 区域。
+export const RED_SPAWN = { x: -29, y: 65, z: 0 };
+export const BLUE_SPAWN = { x: 29, y: 65, z: 0 };
+export const RED_CORE_FROM = { x: -34, y: 63, z: -1 };
+export const RED_CORE_TO = { x: -32, y: 64, z: 1 };
+export const BLUE_CORE_FROM = { x: 32, y: 63, z: -1 };
+export const BLUE_CORE_TO = { x: 34, y: 64, z: 1 };
 
 // 装备仓库实体所在维度(loadout.ts 使用);其余维度 ID 由共享运行时统一计算
 export const TEMPLATE_DIMENSION_ID = "bearcade:bridgewar_template";
