@@ -506,7 +506,8 @@ function eliminateHolder(session: HotPotatoSession): void {
   }
   session.alive.delete(holderId);
   session.holderId = undefined;
-  removeMarker(session);
+  // 只移除被淘汰者的实体名字,其余玩家的常亮名字继续保留。
+  removePlayerMarker(session, holderId, holder);
   try {
     runtime?.announce(roomId, `§e${message}`);
   } catch {
