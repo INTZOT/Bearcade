@@ -6,6 +6,7 @@
 // (命令回调运行在 restricted execution 上下文)。
 // ============================================================
 import { system, world, type Player } from "@minecraft/server";
+import { getLobbyDimension } from "../../shared/minigame-core/lobby";
 import { CORE_PACK_ID, IPC_CHANNEL, LOBBY_DIMENSION_ID } from "./types";
 import type { GameRegistry } from "./registry";
 
@@ -34,7 +35,7 @@ export function sendToGame(op: string, payload: unknown): void {
 export function teleportToLobby(player: Player): void {
   try {
     player.teleport(world.getDefaultSpawnLocation(), {
-      dimension: world.getDimension(LOBBY_DIMENSION_ID),
+      dimension: getLobbyDimension(LOBBY_DIMENSION_ID),
     });
   } catch (error) {
     console.warn("[Bearcade Core] 传送回大厅失败", error);

@@ -1,6 +1,9 @@
+import { MAIN_CITY_DIMENSION_ID } from "../../shared/minigame-core/lobby";
+
 export const IPC_CHANNEL = "bearcade:ipc";
 export const REGISTRY_KEY = "bearcade:registry";
-export const LOBBY_DIMENSION_ID = "minecraft:overworld";
+/** 当前 Bearcade 地图把大厅预铺在独立主城维度。 */
+export const LOBBY_DIMENSION_ID: string = MAIN_CITY_DIMENSION_ID;
 /** Core 包的 manifest header UUID,唯一常量定义在 shared/minigame-core/types.ts,这里只转发 */
 export { CORE_PACK_ID } from "../../shared/minigame-core/types";
 

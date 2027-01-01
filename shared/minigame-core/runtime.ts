@@ -7,6 +7,7 @@ import {
   type ScriptEventCommandMessageAfterEvent,
 } from "@minecraft/server";
 import { CustomForm, ObservableString } from "@minecraft/server-ui";
+import { getLobbyDimension } from "./lobby";
 import type { MinigameConfig, MinigameHooks } from "./types";
 import { CORE_PACK_ID, type Vec3 } from "./types";
 
@@ -281,10 +282,9 @@ export class MinigameRuntime {
       { length: this.config.roomCount },
       (_, index) => index + 1,
     );
-    // 运行中/倒计时中的房间禁止应用模板,防止替换正在对局的场地
+    // 倒计时、对局和结算期间禁止应用模板,防止打断自动退出。
     const active = roomIds.filter((roomId) => {
-      const phase = this.getState(roomId).phase;
-      return phase === "running" || phase === "pending";
+      return this.getState(roomId).phase !== "idle";
     });
     if (active.length > 0) {
       this.log(`应用模板被拒绝:房间 ${active.join(",")} 有进行中的对局`);
@@ -301,8 +301,7 @@ export class MinigameRuntime {
       // 串行队列只能保证删除/重建/放置不互相踩,不能避免这段状态竞态
       const blocked = await this.enqueueReset(async () => {
         const nowActive = roomIds.filter((roomId) => {
-          const phase = this.getState(roomId).phase;
-          return phase === "running" || phase === "pending";
+          return this.getState(roomId).phase !== "idle";
         });
         if (nowActive.length === 0) {
           await this.resetRoomsCore(roomIds);
@@ -321,7 +320,6 @@ export class MinigameRuntime {
         return;
       }
       // 应用模板后全部房间场地就绪(含此前初始化失败的房间,提供修复路径)。
-      // 同时把停留在 resetting 的房间状态恢复为 idle,否则失败重置经 ap 修复后仍永远显示初始化中。
       for (const roomId of roomIds) {
         this.ready.set(roomId, true);
         this.states.set(roomId, { phase: "idle" });
@@ -981,77 +979,103 @@ export class MinigameRuntime {
     if (state.phase === "resetting") return;
     state.pendingDeadlineTick = undefined;
     state.phase = "resetting";
-    // 立即上报:结束/重置期间房间不可加入(消除最长 5 秒"仍显示空闲可加入"的窗口)
-    this.sendRoomStatus();
-    this.announce(
-      roomId,
-      message ?? `§e对局结束(${reason}),即将返回大厅…`,
-    );
+    // 先排定自动退出,避免公告或读取房间玩家异常时流程没有后续。
     system.runTimeout(() => {
       void this.finishReset(roomId);
     }, this.config.endDelayTicks ?? 60);
+    // 立即上报:结束/重置期间房间不可加入(消除最长 5 秒"仍显示空闲可加入"的窗口)
+    this.sendRoomStatus();
+    try {
+      this.announce(
+        roomId,
+        message ?? `§e对局结束(${reason}),即将返回大厅…`,
+      );
+    } catch (error) {
+      this.log(`房间 ${roomId} 结束提示失败`, error);
+    }
+  }
+
+  private returnRoomPlayers(roomId: number): boolean {
+    try {
+      const players = this.roomPlayers(roomId);
+      if (players.length === 0) return true;
+      const dimension = getLobbyDimension(this.config.lobbyDimensionId);
+      const spawn = world.getDefaultSpawnLocation();
+      let allReturned = true;
+      for (const player of players) {
+        try {
+          player.teleport(spawn, { dimension });
+        } catch (error) {
+          allReturned = false;
+          this.log(`房间 ${roomId} 玩家回大厅失败`, error);
+        }
+        try {
+          player.onScreenDisplay.setActionBar("");
+        } catch {
+          // 玩家可能已经断线
+        }
+      }
+      return allReturned;
+    } catch (error) {
+      this.log(`房间 ${roomId} 自动退出失败`, error);
+      return false;
+    }
   }
 
   private async finishReset(roomId: number): Promise<void> {
-    try {
-      this.hooks.onBeforeReset?.(roomId);
-    } catch (error) {
-      this.log(`房间 ${roomId} 结算清理钩子异常(继续送玩家回大厅)`, error);
-    }
-
-    const lobbyDim = world.getDimension(
-      this.config.lobbyDimensionId ?? "minecraft:overworld",
-    );
-    const spawn = world.getDefaultSpawnLocation();
-    for (const player of this.roomPlayers(roomId)) {
-      try {
-        player.teleport(spawn, { dimension: lobbyDim });
-      } catch (error) {
-        this.log(`房间 ${roomId} 玩家回大厅失败`, error);
-      }
-      try {
-        // 统一清空准备阶段的 actionbar(人数/开局倒计时),避免残留到大厅或下一局
-        player.onScreenDisplay.setActionBar("");
-      } catch {
-        // 忽略
-      }
-    }
-
-    // 场地重置失败时重试一次;仍失败则保持"未就绪"(上报 initializing),
-    // 由管理员执行 /bearcade:tmp ap 修复,避免出现"场地未就绪却显示空闲可加入"
     let resetOk = false;
-    if (this.config.resetArenaOnGameEnd === false) {
-      // 死场景模式:场地不重建(静态,由玩法 onBeforeReset 清理实体/箱子),
-      // 场地仅由 /tmp ap 显式重建,避免超大模板每局捕获/放置的开销
-      resetOk = true;
-      this.log(`房间 ${roomId} 已结束(死场景,跳过场地重建)`);
-    } else {
-      for (let attempt = 1; attempt <= 2 && !resetOk; attempt++) {
-        try {
-          await this.resetRoomsFromTemplate([roomId]);
-          resetOk = true;
-        } catch (error) {
-          this.log(`房间 ${roomId} 场地重置失败(第 ${attempt} 次)`, error);
+    let playersReturned = false;
+    try {
+      try {
+        this.hooks.onBeforeReset?.(roomId);
+      } catch (error) {
+        this.log(`房间 ${roomId} 结算清理钩子异常(继续送玩家回大厅)`, error);
+      }
+      for (let attempt = 0; attempt < 3; attempt++) {
+        playersReturned = this.returnRoomPlayers(roomId);
+        if (playersReturned) break;
+        if (attempt < 2) await system.waitTicks(20);
+      }
+      if (!playersReturned) {
+        this.log(
+          `房间 ${roomId} 自动退出重试后仍有玩家未返回大厅,先保留房间为初始化中`,
+        );
+      }
+      if (playersReturned && this.config.resetArenaOnGameEnd === false) {
+        // 静态场地只在 /tmp ap 时重建。
+        resetOk = true;
+      } else if (playersReturned) {
+        for (let attempt = 1; attempt <= 2 && !resetOk; attempt++) {
+          try {
+            await this.resetRoomsFromTemplate([roomId]);
+            resetOk = true;
+          } catch (error) {
+            this.log(`房间 ${roomId} 场地重置失败(第 ${attempt} 次)`, error);
+          }
         }
       }
-    }
-    if (!resetOk) {
-      this.ready.set(roomId, false);
-      this.log(
-        `房间 ${roomId} 重置失败,保持初始化中;请执行 /bearcade:tmp ap ${this.config.gameId} 修复`,
-      );
-      this.sendRoomStatus();
-      return;
-    }
-    try {
-      this.hooks.onRoomReset?.(roomId);
+      if (resetOk) {
+        try {
+          this.hooks.onRoomReset?.(roomId);
+        } catch (error) {
+          this.log(`房间 ${roomId} 重置后钩子异常`, error);
+        }
+      }
     } catch (error) {
-      this.log(`房间 ${roomId} 重置后钩子异常`, error);
+      this.log(`房间 ${roomId} 结算流程异常`, error);
+    } finally {
+      // 即使场地恢复失败也结束旧对局,允许管理员用 /tmp ap 恢复房间。
+      this.ready.set(roomId, resetOk && playersReturned);
+      this.states.set(roomId, { phase: "idle" });
+      if (!playersReturned) {
+        this.log(`房间 ${roomId} 等待玩家完成回城后可用 /bearcade:tmp ap 恢复就绪`);
+      } else if (!resetOk) {
+        this.log(
+          `房间 ${roomId} 场地未就绪,请执行 /bearcade:tmp ap ${this.config.gameId} 修复`,
+        );
+      }
+      this.sendRoomStatus();
     }
-    this.ready.set(roomId, true);
-    this.states.set(roomId, { phase: "idle" });
-    this.log(`房间 ${roomId} 已重置`);
-    this.sendRoomStatus();
   }
 
   private tickGames(): void {

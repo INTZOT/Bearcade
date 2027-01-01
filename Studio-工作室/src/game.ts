@@ -406,33 +406,47 @@ function finalizeRound(
   }
 
   state.round++;
-  const nextRound = state.round;
   state.transitioning = true;
-  // 整房从模板重建:墙壁/地板/天花板、工作台/熔炉、货架与原材料一起复原。
-  // 场地内任意位置被挖掉的原材料方块都会补回(不再只补货架那几排),
-  // 熔炉内部、掉落物也随之清零,无需逐项手工复原。
-  clearDroppedItems(runtime.roomDim(roomId));
-  teleportPlayersToStart(runtime, roomId);
-  runtime.announce(roomId, `§7第 ${nextRound} 回合准备中:重置场地…`);
+  void prepareNextRound(roomId, state, cfg, runtime);
+}
 
-  const continueNextRound = () => {
-    state.transitioning = false;
-    // 期间对局可能已结束/房间已重置(startRound 会把玩家拉回场地),
-    // 只在本局仍是当前房间状态时继续下一回合
-    if (
-      roomStates.get(roomId) !== state ||
-      state.ended ||
-      !runtime.isRunning(roomId)
-    ) {
-      return;
+async function prepareNextRound(
+  roomId: number,
+  state: StudioRoomState,
+  cfg: StudioConfig,
+  runtime: MinigameRuntime,
+): Promise<void> {
+  // 等待重置期间,本局可能已被中止,不得再把玩家拉回场地。
+  const isCurrentGame = () =>
+    roomStates.get(roomId) === state &&
+    !state.ended &&
+    runtime.isRunning(roomId);
+  try {
+    clearDroppedItems(runtime.roomDim(roomId));
+    teleportPlayersToStart(runtime, roomId);
+    runtime.announce(roomId, `§7第 ${state.round} 回合准备中:重置场地…`);
+    try {
+      await runtime.resetRoom(roomId);
+    } catch (error) {
+      console.warn(`[Studio] 房间 ${roomId} 整房重置失败,1 秒后重试`, error);
+      await system.waitTicks(20);
+      if (!isCurrentGame()) return;
+      try {
+        await runtime.resetRoom(roomId);
+      } catch (retryError) {
+        // startRound 仍会清熔炉、补货架,让本局继续。
+        console.warn(`[Studio] 房间 ${roomId} 重试失败,仅恢复货架`, retryError);
+      }
     }
-    startRound(roomId, state, cfg, runtime);
-  };
-  void runtime.resetRoom(roomId).then(continueNextRound, (error) => {
-    // 回退路径:startRound 内部仍会 refillMaterials,保证货架原材料补回、本回合可继续
-    console.warn(`[Studio] 房间 ${roomId} 整房重置失败,回退为仅复原货架`, error);
-    continueNextRound();
-  });
+    if (isCurrentGame()) startRound(roomId, state, cfg, runtime);
+  } catch (error) {
+    console.warn(`[Studio] 房间 ${roomId} 无法准备下一回合`, error);
+    if (isCurrentGame()) {
+      runtime.endGame(roomId, "回合初始化失败");
+    }
+  } finally {
+    state.transitioning = false;
+  }
 }
 
 function tickRoom(roomId: number): void {
@@ -595,7 +609,7 @@ export function makeStudioHooks(
     },
     canBreak(event: PlayerBreakBlockBeforeEvent, roomId: number): boolean {
       const state = roomStates.get(roomId);
-      if (!state) return false;
+      if (!state || state.transitioning) return false;
       const cfg = getStudioConfig();
       const typeId = event.block.typeId;
       // 对局维度内:只要是原材料方块(原材料列表中的类型),位置不限都可挖掘;

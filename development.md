@@ -39,6 +39,7 @@
 | `Ctf-夺旗/` | 小游戏包 | 夺旗,红蓝两队夺旗 + 经济与商店 + TNT/搭桥,2 个房间(场地坐标仍为模板占位值,待建) |
 | `NewYearPig-杀年猪/` | 小游戏包 | 杀年猪,45×45 地皮限时刷动物击杀得分,4 个房间(`/bearcade:newyearpig_buildmap` 建地皮) |
 | `Studio-工作室/` | 小游戏包 | 工作室,7 回合合成交付 + 货架原材料 + 前三名得分,2 个房间(`/studio:build` 建图) |
+| `HotPotato-烫手山芋/` | 小游戏包 | 烫手山芋,速度 III 追击、速度 II 逃跑、引信淘汰,2 个房间(场地随地图预铺) |
 | `Trio-轮转井字棋/` | 小游戏包 | 轮转井字棋,3×3 三连取胜 + 每方最多 3 子(最老一子轮转虚化),三局两胜,2 个房间/2 人(`/bearcade:trio_buildmap` 建图) |
 | `TerritoryWar-领地战争/` | 小游戏包 | 领地战争,41×41 领地网格 + 拖尾迹圈地(洪水填充判封闭区) + 切断尾迹击杀,限时/无尽两种模式按领土占比排名,2 个房间/8 人(`/bearcade:territory_war_buildmap` 建图) |
 | `Toolkit-开发者工具/` | 工具包 | 纯工具不注册游戏:悬浮公告 /btd、物品属性编辑 /cis |
@@ -241,7 +242,7 @@ Core 只负责以下内容:
 - Core 为每个房间维护"已放行未确认"名额,校验按 `max(最近上报人数, 已放行数) < maxPlayers` 判断;
 - 游戏包下一次上报到达后,以上报人数为准,重置预留数;
 - 同一玩家同一时刻只处理一个入房请求,连点只生效一次。
-- Core 监听 `world.afterEvents.playerDimensionChange`(事件直接提供 `Player` 对象)维护 `玩家 → 房间` 绑定,玩家回到主世界时清除。
+- Core 监听 `world.afterEvents.playerDimensionChange`(事件直接提供 `Player` 对象)维护 `玩家 → 房间` 绑定,玩家回到大厅时清除。
 
 小游戏包必须遵守:
 
@@ -251,23 +252,24 @@ Core 只负责以下内容:
 
 ### 4.3 大厅与菜单协作
 
-- 主世界(overworld)是大厅维度,由 Core 管理,小游戏包不得占用大厅维度进行对局;
+- 当前目标地图将 `bearcade:maincity` 作为预铺主城维度,Core 默认在 startup 注册;共享房间运行时、Core 大厅、回城命令和断线重连均走同一个大厅解析逻辑。要部署到原版主世界作为大厅的存档,将 `Core-核心/src/types.ts` 中的 `LOBBY_DIMENSION_ID` 改为 `"minecraft:overworld"`,Core 就不会注册自定义主城,共享运行时也会回退到主世界;
 - 注意:当前 ScriptAPI 的 `Dimension.id` 返回**完整命名空间 ID**(如主世界为 `minecraft:overworld`),游戏包判断大厅/房间维度时必须以完整 ID 为准(`bearcade:gamename_n` 本身就是完整 ID);
-- 玩家进入主世界(进服或从房间返回)时,Core 自动发放「钟」物品:放入快捷栏第 1 格,并设置 `ItemLockMode.slot` 锁定(等价于 `minecraft:item_lock` 的 `lock_in_slot`),不可移动、不可丢弃;已有钟则不重复发放;
+- 玩家进入大厅(进服或从房间返回)时,Core 自动发放「钟」物品:放入快捷栏第 1 格,并设置 `ItemLockMode.slot` 锁定(等价于 `minecraft:item_lock` 的 `lock_in_slot`),不可移动、不可丢弃;已有钟则不重复发放;
 - 玩家在大厅使用「钟」物品后,Core 展示一级主菜单:基于 `@minecraft/server-ui` 的 **CustomForm(DDUI 数据驱动 UI)**,校验失败等反馈使用 MessageBox / MessageFormData;
 - 菜单路径:一级菜单 →「游戏列表」→ 二级菜单(游戏列表)→ 选择游戏 → 三级菜单(房间列表);
 - 三级菜单显示每个房间的 人数 / 最大人数 / 状态:Core **每 2 秒轮询**汇总最新上报,并通过 ObservableString 等可观察对象**实时更新已打开的菜单**;不可加入的房间用按钮禁用态(`ButtonOptions.disabled`)表达;
 - 菜单切换时先 `close()` 当前表单,再延迟 2 tick 打开新表单,避免 DDUI 连续显示问题(参考 Beatorini 实践);
 - 二级菜单的游戏信息来自小游戏包的注册消息,Core 收到注册后立即刷新;
 - 小游戏包不参与大厅菜单逻辑,只需保证注册与上报数据及时、准确。
+- Core 在 worldLoad 打开全局 `doTileDrops`,供工作室等依赖采集掉落物的玩法使用。
 
 ### 4.4 对局结束与送回大厅
 
 - 对局结束的触发时机由游戏包自行决定(胜负、超时、自定义规则);
-- 对局结束时,游戏包必须将房间内**所有剩余玩家**传送回主世界**默认出生点**(`world.getDefaultSpawnLocation()`),并立即上报该房间 `idle`(如需重置,先置 `initializing`,重置完成后再报 `idle`);
+- 对局结束时,共享运行时将房间内**所有剩余玩家**传送回大厅维度的**世界默认出生点**(`world.getDefaultSpawnLocation()`),并上报房间状态。结算中显示 `initializing`,场地就绪后报 `idle`;若场地重建连续失败,旧对局仍会结束,可用 `/bearcade:tmp ap <gamename>` 恢复场地就绪状态;
 - **强制兜底**:对局进行中房间人数归零时,游戏包必须立即终止对局、重置房间并上报,不得让房间停留在 `running`;
-- 玩家回到主世界后,由 Core 自动补发钟物品,玩家可再次通过菜单加入房间;
-- Core 不负责接送玩家回大厅,只负责玩家回到主世界后的发放与绑定清理。
+- 玩家回到大厅后,由 Core 自动补发钟物品,玩家可再次通过菜单加入房间;
+- Core 在玩家回到大厅后清理玩家数据和房间绑定。
 
 **手动强制中止与重置(强制要求)**:
 

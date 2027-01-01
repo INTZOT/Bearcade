@@ -7,13 +7,31 @@ import { initDevPanel, refreshDevViews } from "./devenv";
 import { initCommands } from "./commands";
 import { broadcastPartyMode, loadPartyMode } from "./party";
 import { loadGameAccess } from "./access";
+import { LOBBY_DIMENSION_ID } from "./types";
+import { MAIN_CITY_DIMENSION_ID } from "../../shared/minigame-core/lobby";
 
 const POLL_INTERVAL_TICKS = 40; // 2 秒
 
 let registry: GameRegistry | undefined;
 initCommands(() => registry);
 
+if (LOBBY_DIMENSION_ID === MAIN_CITY_DIMENSION_ID) {
+  system.beforeEvents.startup.subscribe(({ dimensionRegistry }) => {
+    try {
+      dimensionRegistry.registerCustomDimension(MAIN_CITY_DIMENSION_ID);
+    } catch (error) {
+      console.warn("[Bearcade Core] 主城维度注册失败", error);
+    }
+  });
+}
+
 world.afterEvents.worldLoad.subscribe(() => {
+  // 工作室挖掘货架材料依赖原版方块掉落。
+  try {
+    world.gameRules.doTileDrops = true;
+  } catch (error) {
+    console.warn("[Bearcade Core] 无法启用方块掉落", error);
+  }
   loadPartyMode();
   loadGameAccess();
   // 等游戏包加载后广播一次当前派对状态,并请求一次重注册

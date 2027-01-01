@@ -605,7 +605,21 @@ function canWin(hand: string[], melds: MeldEntry[] = []): boolean {
   return false;
 }
 
-function readyTiles(hand: string[], melds: MeldEntry[] = []): string[] {
+function readyTiles(
+  hand: string[],
+  melds: MeldEntry[] = [],
+  requireHeldYao = false,
+): string[] {
+  // 胡幺不解幺:枚举和牌前,手牌或副露中必须已经有一、九或红中。
+  const heldTiles = [...hand, ...meldTiles(melds)];
+  if (
+    requireHeldYao &&
+    !heldTiles.some(
+      (t) => t === "mahjong_e1" || /^mahjong_[abc][19]$/.test(t),
+    )
+  ) {
+    return [];
+  }
   const results: string[] = [];
   const candidates = new Set<string>(MUDANJIANG_TILE_SET);
   for (const t of candidates) {
@@ -622,13 +636,14 @@ function uniqueTiles(hand: string[]): string[] {
 function readyDiscards(
   hand: string[],
   melds: MeldEntry[] = [],
+  requireHeldYao = false,
 ): string[] {
   const result: string[] = [];
   for (const t of uniqueTiles(hand)) {
     const idx = hand.indexOf(t);
     const rest = [...hand];
     rest.splice(idx, 1);
-    if (readyTiles(rest, melds).length > 0) result.push(t);
+    if (readyTiles(rest, melds, requireHeldYao).length > 0) result.push(t);
   }
   return result;
 }
@@ -639,6 +654,7 @@ function canChiTingWithNeed(
   tileId: string,
   need: string[],
   melds: MeldEntry[] = [],
+  requireHeldYao = false,
 ): boolean {
   const rest = [...hand];
   for (const t of need) {
@@ -651,7 +667,7 @@ function canChiTingWithNeed(
     ...melds,
     { location: { x: 0, y: 0, z: 0 }, tileId, tiles: [need[0], need[1], tileId] },
   ];
-  return readyDiscards(rest, newMelds).length > 0;
+  return readyDiscards(rest, newMelds, requireHeldYao).length > 0;
 }
 
 /** 吃牌后(claimed 不入手,只从手牌移除 need)是否还有一张可打出的牌能听 */
@@ -659,9 +675,10 @@ function canChiTingWith(
   hand: string[],
   tileId: string,
   melds: MeldEntry[] = [],
+  requireHeldYao = false,
 ): boolean {
   return chiOptions(hand, tileId).some((need) =>
-    canChiTingWithNeed(hand, tileId, need, melds),
+    canChiTingWithNeed(hand, tileId, need, melds, requireHeldYao),
   );
 }
 
@@ -1086,7 +1103,11 @@ function canDeclareTingAfterDiscard(
   if (!session.openedPlayers.has(playerId)) return false;
   const hand = session.hands.get(playerId) ?? [];
   if (hand.length < 4) return false;
-  return readyTiles(hand, session.melds.get(playerId) ?? []).length > 0;
+  return readyTiles(
+    hand,
+    session.melds.get(playerId) ?? [],
+    session.presetName === "mudanjiang",
+  ).length > 0;
 }
 
 function discardTile(
@@ -1378,7 +1399,11 @@ function advanceMudanjiangTurn(session: RoomSession, runtime: MinigameRuntime): 
   if (session.tingSeats.has(session.currentTurnSeat)) {
     session.tingDiscards.set(
       playerId,
-      readyDiscards(hand, session.melds.get(playerId) ?? []),
+      readyDiscards(
+        hand,
+        session.melds.get(playerId) ?? [],
+        session.presetName === "mudanjiang",
+      ),
     );
   }
   if (
@@ -1459,8 +1484,8 @@ function declareTing(
   }
   const hand = session.hands.get(player.id) ?? [];
   const melds = session.melds.get(player.id) ?? [];
-  const readyNow = readyTiles(hand, melds);
-  const discards = readyDiscards(hand, melds);
+  const readyNow = readyTiles(hand, melds, true);
+  const discards = readyDiscards(hand, melds, true);
   if (readyNow.length === 0 && discards.length === 0) {
     player.sendMessage("§c当前手牌还没有听牌");
     return;
@@ -1486,7 +1511,7 @@ function declareTing(
       const idx = hand.indexOf(d);
       const rest = [...hand];
       rest.splice(idx, 1);
-      for (const w of readyTiles(rest, melds)) waits.add(w);
+      for (const w of readyTiles(rest, melds, true)) waits.add(w);
     }
   }
   session.tingSeats.add(seat);
@@ -1561,7 +1586,13 @@ function giveTingItemIfReady(
   if (seat < 0) return;
   if (session.tingSeats.has(seat)) return;
   const hand = session.hands.get(playerId) ?? [];
-  if (readyDiscards(hand, session.melds.get(playerId) ?? []).length > 0) {
+  if (
+    readyDiscards(
+      hand,
+      session.melds.get(playerId) ?? [],
+      session.presetName === "mudanjiang",
+    ).length > 0
+  ) {
     giveItem(player, "mahjong:mahjong_action_ting", "§e听");
   }
 }
@@ -1699,7 +1730,14 @@ function beginActionPhase(
     // 禁止手把一:只剩 4 张及以下手牌时,不能再吃/碰/明杠/吃听
     const canClaim = hand.length > 4;
     // 吃听可以吃任意一家打出的牌;普通吃只能吃下家
-    const canChiTing = canClaim && canChiTingWith(hand, tileId, melds);
+    const canChiTing =
+      canClaim &&
+      canChiTingWith(
+        hand,
+        tileId,
+        melds,
+        session.presetName === "mudanjiang",
+      );
     const cnt = hand.filter((t) => t === tileId).length;
     const canPeng = canClaim && cnt >= 2;
     const canGang = canClaim && cnt >= 3;
@@ -2082,6 +2120,7 @@ function handlePresetAction(
           tileId,
           need,
           session.melds.get(player.id) ?? [],
+          true,
         ),
       );
       if (usable.length === 0) {
@@ -2160,13 +2199,13 @@ function performChi(
   maybeReplaceDora(session, runtime);
   if (session.autoSort) refreshPlayerHandDisplay(session, runtime, player.id);
   if (isChiTing) {
-    const discards = readyDiscards(hand, melds);
+    const discards = readyDiscards(hand, melds, true);
     const waits = new Set<string>();
     for (const d of discards) {
       const idx = hand.indexOf(d);
       const rest = [...hand];
       rest.splice(idx, 1);
-      for (const w of readyTiles(rest, melds)) waits.add(w);
+      for (const w of readyTiles(rest, melds, true)) waits.add(w);
     }
     session.tingSeats.add(playerSeatIndex(session, player.id));
     session.tingDiscards.set(player.id, discards);

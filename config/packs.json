@@ -866,6 +866,33 @@
       ]
     },
     {
+      "id": "hotpotato",
+      "dir": "HotPotato-烫手山芋",
+      "name": "Bearcade HotPotato",
+      "description": "Bearcade 烫手山芋小游戏包(追击传递马铃薯、引信淘汰与最后存活赛)",
+      "headerUuid": "0a76e7ce-7dd9-498c-9b0b-5f717766b55a",
+      "moduleUuid": "0cae5f79-9382-4452-97bb-8980f8d16a46",
+      "minEngineVersion": [
+        1,
+        26,
+        40
+      ],
+      "dependencies": [
+        {
+          "module_name": "@minecraft/server",
+          "version": "2.10.0-beta"
+        },
+        {
+          "module_name": "@minecraft/server-ui",
+          "version": "2.2.0-beta"
+        }
+      ],
+      "packDependencies": [
+        "core"
+      ],
+      "type": "behavior"
+    },
+    {
       "id": "numclash",
       "dir": "NumberClash-数战数决",
       "name": "Bearcade 数战数决",
